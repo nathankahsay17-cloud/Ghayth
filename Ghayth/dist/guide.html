@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ghayth | Walkthrough</title><link rel="stylesheet" href="workspace.css">
+<style>
+.guide{max-width:980px;margin:auto;padding:30px 18px}.guide video{width:100%;height:auto;aspect-ratio:8/5;border-radius:9px;background:#163e34;display:block}.guide h1{font-size:2.1rem;margin:20px 0 8px}.guide p{color:var(--sub);margin:8px 0 16px}.editions,.chapter-links,.downloads{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.editions{margin:14px 0}.editions a[aria-current="true"]{background:#173e34;border-color:#173e34;color:white}.chapter-links{margin:12px 0}.chapter-links button{background:transparent;border:0;border-bottom:1px solid #c5d4c9;color:#264f42;padding:4px 0;margin-right:7px}.chapter-links time{font-variant-numeric:tabular-nums;font-weight:650}.guide a:focus-visible,.guide button:focus-visible{outline:3px solid #a97429;outline-offset:3px}
+</style>
+</head>
+<body><main class="guide">
+<a class="button" href="index.html">Open Ghayth</a>
+<h1>Ghayth walkthrough</h1>
+<p>Follow a Liwa grower from an hourly weather forecast to a meter reading. See how the farm plans irrigation, decides when to request a tanker, and tests where one more generator would help.</p>
+<nav class="editions" aria-label="Choose video length">
+<a id="edition-full" class="button" href="media/walkthrough.mp4" data-edition="full" aria-current="true">Full walkthrough · 1:41</a>
+<a id="edition-short" class="button" href="media/demo.mp4" data-edition="short">Competition cut · 1:00</a></nav>
+<video id="film" aria-label="Ghayth full walkthrough" controls playsinline preload="metadata" poster="media/walkthrough-poster.jpg">
+<source id="picture" src="media/walkthrough.mp4" type="video/mp4"><track id="subtitles" kind="captions" src="media/walkthrough.vtt" srclang="en" label="English">
+<a href="media/walkthrough.mp4">Watch the full MP4</a>
+</video>
+<nav class="chapter-links" id="chapters" aria-label="Jump to a chapter">
+<button type="button" data-time="18.042"><time>0:18</time> Tanker deadline</button>
+<button type="button" data-time="31.875"><time>0:32</time> Weather and yield</button>
+<button type="button" data-time="44.38"><time>0:44</time> Harvest schedule</button>
+<button type="button" data-time="53.53"><time>0:54</time> Irrigation</button>
+<button type="button" data-time="59.584"><time>1:00</time> Generator placement</button>
+<button type="button" data-time="74.75"><time>1:15</time> Solar cooling</button>
+<button type="button" data-time="87.34"><time>1:27</time> Field readings</button>
+</nav>
+<p id="seek-status" role="status" hidden></p>
+<p>The demonstration uses a saved weather forecast and simulated equipment. The dashboard also supports fresh forecasts and operator-entered meter readings.</p>
+<div class="downloads"><a id="download" class="button" href="media/walkthrough.mp4" download>Download video</a><a id="caption-file" class="button" href="media/walkthrough.vtt" download>Download English captions</a></div>
+</main>
+<script>
+const film=document.getElementById('film');
+const statusText=document.getElementById('seek-status');
+let seekSequence=0, bufferedFile, objectURL='', controller;
+const editions={full:{base:'walkthrough',name:'full walkthrough'},short:{base:'demo',name:'competition cut'}};
+function selectEdition(){
+  const key=location.hash==='#short'?'short':'full',item=editions[key],base='media/'+item.base;
+  for(const link of document.querySelectorAll('[data-edition]')){
+    if(link.dataset.edition===key)link.setAttribute('aria-current','true');
+    else link.removeAttribute('aria-current');
+  }
+  document.getElementById('chapters').hidden=key!=='full';
+  if(document.getElementById('picture').getAttribute('src')===base+'.mp4')return;
+  ++seekSequence;controller?.abort();bufferedFile=null;statusText.hidden=true;
+  film.pause();film.removeAttribute('src');
+  if(objectURL){URL.revokeObjectURL(objectURL);objectURL='';}
+  film.setAttribute('aria-label','Ghayth '+item.name);film.poster=base+'-poster.jpg';
+  document.getElementById('picture').src=base+'.mp4';
+  document.getElementById('subtitles').src=base+'.vtt';
+  document.getElementById('download').href=base+'.mp4';
+  document.getElementById('caption-file').href=base+'.vtt';
+  film.load();
+}
+for(const link of document.querySelectorAll('[data-edition]'))link.addEventListener('click',event=>{
+  if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+  event.preventDefault();location.hash=link.dataset.edition;
+});
+document.getElementById('chapters').addEventListener('click',async event=>{
+  const button=event.target.closest('[data-time]');if(!button)return;
+  const target=Number(button.dataset.time),request=++seekSequence;
+  try{
+    const canSeek=film.seekable.length&&film.seekable.end(film.seekable.length-1)>=target;
+    if(!canSeek&&!objectURL&&/^https?:$/.test(location.protocol)){
+      // Basic static servers can serve the MP4 without supporting range requests.
+      // Its in-memory copy then provides the same chapter seeking as a local file.
+      statusText.textContent='Loading the video for chapter playback…';statusText.hidden=false;
+      if(!bufferedFile){
+        controller=new AbortController();
+        bufferedFile=fetch(document.getElementById('picture').src,{signal:controller.signal})
+          .then(response=>{if(!response.ok)throw Error('Video unavailable');return response.blob();});
+      }
+      const data=await bufferedFile;if(request!==seekSequence)return;
+      objectURL=URL.createObjectURL(data);film.src=objectURL;film.load();
+    }
+    if(request!==seekSequence)return;
+    const playChapter=()=>{
+      if(request!==seekSequence)return;statusText.hidden=true;
+      film.currentTime=target;film.play().catch(()=>film.focus());
+    };
+    if(film.readyState>=1)playChapter();else film.addEventListener('loadedmetadata',playChapter,{once:true});
+  }catch{
+    if(request!==seekSequence)return;
+    bufferedFile=null;statusText.textContent='Open the video download to play this chapter.';statusText.hidden=false;
+  }
+});
+window.addEventListener('hashchange',selectEdition);
+selectEdition();
+</script></body></html>

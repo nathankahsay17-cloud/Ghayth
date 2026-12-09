@@ -1,0 +1,33 @@
+{
+  "source": "Open-Meteo Forecast API",
+  "licence": "CC BY 4.0",
+  "dataLicence": "https://creativecommons.org/licenses/by/4.0/",
+  "docs": "https://open-meteo.com/en/docs",
+  "retrievedAt": "2026-12-08T06:17:55Z",
+  "request": "https://api.open-meteo.com/v1/forecast?latitude=23.13%2C23.65%2C23.30&longitude=53.78%2C53.71%2C53.59&hourly=temperature_2m%2Crelative_humidity_2m%2Cdew_point_2m%2Csurface_pressure%2Cshortwave_radiation%2Cet0_fao_evapotranspiration%2Cprecipitation&current=temperature_2m%2Crelative_humidity_2m&timezone=Asia%2FDubai&start_date=2026-12-08&end_date=2026-12-10",
+  "timezone": "Asia/Dubai (UTC+04:00)",
+  "files": [
+    "forecast-extended-2026-12-08.json"
+  ],
+  "sites": [
+    {
+      "id": "liwa",
+      "label": "Liwa farm pilot point",
+      "latitude": 23.13,
+      "longitude": 53.78
+    },
+    {
+      "id": "zayed",
+      "label": "Madinat Zayed pilot point",
+      "latitude": 23.65,
+      "longitude": 53.71
+    },
+    {
+      "id": "reserve",
+      "label": "Illustrative desert reserve pilot point",
+      "latitude": 23.3,
+      "longitude": 53.59
+    }
+  ],
+  "dataStatus": "Saved model forecast issued for 8\u201310 Dec 2026; show as dated snapshot when used. Coordinates returned by Open-Meteo represent forecast grid cells. Pilot placement is illustrative."
+}
