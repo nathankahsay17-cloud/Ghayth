@@ -4,7 +4,7 @@
 
 **[Full farm walkthrough · 1:41](dist/media/walkthrough.mp4?raw=true)** · Team Wasl · Tatweer Environment
 
-The full film follows a Liwa farmer from the weather forecast through harvest scheduling, irrigation and the meter ledger. It demonstrates how delivery time changes a tanker deadline, how a full tank changes generator placement, and how overnight cooling losses affect grid demand. [Full English captions](dist/media/walkthrough.vtt) · [Competition captions](dist/media/demo.vtt)
+The full film follows a Liwa farmer from the weather forecast through harvest scheduling, irrigation and the meter ledger. It demonstrates how delivery time changes a tanker deadline, how a full tank changes generator placement, and how overnight cooling losses affect grid demand. 
 
 Ghayth helps an Al Dhafra water operator decide which atmospheric water generator to run, when to run it, and how much collected water can go to a palm or Ghaf plot. The prototype compares three illustrative pilot sites using actual hourly Open-Meteo forecasts. The simulated equipment profile is adjustable. Field readings and forecast estimates have separate ledgers.
 
