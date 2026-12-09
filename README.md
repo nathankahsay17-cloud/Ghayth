@@ -34,7 +34,7 @@ The impact comparison models equivalent delivery volumes, diesel combustion and 
 
 [Model assumptions and sources](docs/model.md) · [Weather request and retrieval metadata](docs/provenance.json) · [Offline map and licences](dist/map/ATTRIBUTION.md)
 
-## Your plan
+## Our plan
 
 We will build Ghayth to help Al Dhafra growers decide when to harvest water from the air, when to irrigate and when to call a backup tanker. Our prototype combines hourly weather at three sites with tank levels, crop demand and electricity use. A farmer can simulate a dry night and see the latest safe ordering time under those assumptions. An operator can place one spare generator on a map, compare the additional litres each site can use and see the recommendation change when a tank fills. A solar cooling experiment shows how overnight heat loss changes the grid electricity the generator could save.
 
