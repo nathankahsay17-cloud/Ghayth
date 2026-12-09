@@ -1,6 +1,6 @@
 # Ghayth · غيث
 
-[![Watch the one-minute Ghayth walkthrough](dist/media/demo-poster.jpg)](dist/media/demo.mp4?raw=true)
+[![Watch the full Ghayth walkthrough](dist/media/walkthrough-poster.jpg)](dist/media/walkthrough.mp4?raw=true)
 
 **[Full farm walkthrough · 1:41](dist/media/walkthrough.mp4?raw=true)** · Team Wasl · Tatweer Environment
 
