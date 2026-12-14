@@ -2,7 +2,7 @@
 
 [![Watch the full Ghayth walkthrough](readme-video.jpg)](dist/media/walkthrough.mp4?raw=true)
 
-**[▶ Watch video · Full farm walkthrough · 1:41](dist/media/walkthrough.mp4?raw=true)** · Team Wasl · Tatweer Environment
+**[▶ Watch video · Full farm walkthrough](dist/media/walkthrough.mp4?raw=true)** · Team Wasl · Tatweer Environment
 
 The full film follows a Liwa farmer from the weather forecast through harvest scheduling, irrigation and the meter ledger. It demonstrates how delivery time changes a tanker deadline, how a full tank changes generator placement, and how overnight cooling losses affect grid demand. 
 
