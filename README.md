@@ -1,5 +1,9 @@
 # Ghayth · غيث
 
+**[Open the interactive Ghayth demo](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/index.html)** · [Run it locally](#run-it)
+
+On a phone, tablet or computer, use a current browser. If the preview host shows a notice, choose **Open the page**. This third-party preview runs the public files from GitHub. Use sample data only.
+
 [![Watch the full Ghayth walkthrough](readme-video.jpg)](dist/media/walkthrough.mp4?raw=true)
 
 **[▶ Watch video · Full farm walkthrough](dist/media/walkthrough.mp4?raw=true)** · Team Wasl · Tatweer Environment
@@ -10,13 +14,18 @@ Ghayth helps an Al Dhafra water operator decide which atmospheric water generato
 
 ## Run it
 
-From the extracted repository run:
+**Quick start.** On GitHub choose **Code → Download ZIP**. Extract the entire ZIP, then open `dist/index.html` in a browser. Keep the folders together. The offline map, 8 December 2026 forecast snapshot and walkthrough are included. This mode works without Python, Node.js or an API key.
 
-```sh
-python3 -m http.server 4173 --directory dist
-```
+**Refresh the forecast or jump between video chapters.** Use Python 3.9 or newer. Open a terminal in the extracted folder containing `serve.py` and `dist`. Run the command for your computer.
 
-Open [the local dashboard](http://localhost:4173). For an offline presentation, open `dist/index.html` directly. The map, forecast snapshot and video are included. HTTP mode also requests a fresh forecast. A dated, authentic 8 December 2026 forecast is the fallback when the service is unavailable.
+| Computer | Command |
+| --- | --- |
+| Windows PowerShell or Command Prompt | `py -3 serve.py` or `python serve.py` |
+| macOS or Linux terminal | `python3 serve.py` |
+
+Open [the local dashboard](http://127.0.0.1:4173/). Keep the terminal open and press **Ctrl+C** when finished. This server runs on your computer only and supports video seeking. If your browser cannot play the video, open `dist/media/walkthrough.mp4` in a media player.
+
+The online dashboard requests hourly data from Open-Meteo. Check the forecast label and date before using the figures. **Saved forecast** means the dashboard is using saved data. Equipment output, costs and tanker deadlines are estimates.
 
 ## Try the pilot
 
@@ -42,8 +51,12 @@ We will first record tank levels, generator output, power use and actual tanker 
 
 ## Verify
 
+For an optional check, run this command from the repository root with Node.js 22.13 or newer.
+
 ```sh
-node --test tests/*.cjs
+node --test "tests/*.cjs"
 ```
 
 The tests cover physical production limits, storage, Dubai-local scheduling, source data quality, irrigation timing, water balance, and carbon calculations. The hero image is an original generated illustration of the landscape.
+
+**Optional desktop check on GitHub.** A maintainer can choose **Actions → Desktop compatibility → Run workflow** on the default branch. This runs the tests, starts the local server and checks the dashboard and video on Windows, macOS and Ubuntu. It runs only when requested. It does not contact a paid provider, deploy the site or test physical phones.
