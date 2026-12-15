@@ -2,8 +2,6 @@
 
 **[Open the interactive Ghayth demo](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/index.html)** · [Run it locally](#run-it)
 
-On a phone, tablet or computer, use a current browser. If the preview host shows a notice, choose **Open the page**. This third-party preview runs the public files from GitHub. Use sample data only.
-
 [![Watch the full Ghayth walkthrough](readme-video.jpg)](dist/media/walkthrough.mp4?raw=true)
 
 **[▶ Watch video · Full farm walkthrough](dist/media/walkthrough.mp4?raw=true)** · Team Wasl · Tatweer Environment
