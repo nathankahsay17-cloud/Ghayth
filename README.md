@@ -1,6 +1,6 @@
 # Ghayth · غيث
 
-**[Open website](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/index.html)**
+**[Open demo website](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/index.html)**
 
 [![Watch the full Ghayth walkthrough](readme-video.jpg)](dist/media/walkthrough.mp4?raw=true)
 
