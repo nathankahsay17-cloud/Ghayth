@@ -4,13 +4,11 @@
 
 Can a farmer in Liwa collect ten litres of water by 8 am for two dirhams? Ghayth compares hourly weather, electricity costs and available tank space. It shows the trade-off between waiting for better conditions and calling a backup tanker.
 
-### [▶ Watch the full walkthrough · 4:04](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/guide.html)
+### [▶ Watch the full walkthrough · 4:04](dist/media/walkthrough.mp4?raw=true)
 
-[![Play the Ghayth film with chapter navigation and captions](readme-video.jpg)](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/guide.html)
+[![Play the Ghayth film with chapter navigation and captions](readme-video.jpg)](dist/media/walkthrough.mp4?raw=true)
 
-**[Try the demo in English](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/index.html?lang=en)** · **[جرّب النسخة العربية](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/index.html?lang=ar)** · [شاهد الشرح بالعربية](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/guide.html?lang=ar) · [Download the MP4](dist/media/walkthrough.mp4?raw=true)
-
-[0:33 AI farm assistant](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/guide.html?chapter=4) · [1:01 Tanker deadline](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/guide.html?chapter=5) · [1:15 Sensor alerts](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/guide.html?chapter=6) · [2:28 AI bill review](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/guide.html?chapter=12) · [3:40 Forecast accuracy](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/guide.html?chapter=16)
+[Download the MP4](dist/media/walkthrough.mp4?raw=true)
 
 The film shows the working interface with saved weather, sample meter readings and simulated AI and sensor responses. The WhatsApp conversation is illustrated. The demo links above open a static copy of the `main` branch. For accounts and private integrations, run the server below.
 
