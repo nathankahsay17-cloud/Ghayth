@@ -12,8 +12,6 @@ Can a farmer in Liwa collect ten litres of water by 8 am for two dirhams? Ghayth
 
 The film shows the working interface with saved weather, sample meter readings and simulated AI and sensor responses. The WhatsApp conversation is illustrated. The demo links above open a static copy of the `main` branch. For accounts and private integrations, run the server below.
 
-**[Start](#run-locally) · [Farm walkthrough](#try-the-farm-assistant) · [OpenAI](#connect-openai) · [Hosting](#host-the-server) · [WhatsApp](#connect-whatsapp-business) · [Devices](#connect-a-sensor) · [Troubleshooting](#troubleshooting)**
-
 ## Run locally
 
 1. Download the repository with **Code → Download ZIP**, then extract it. Install [Node.js 24](https://nodejs.org/en/download) on macOS, Windows or Linux.
