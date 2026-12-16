@@ -8,8 +8,9 @@ const clock=t=>t?t.slice(11,16):'—';
 const srcLabel={saved:'Saved forecast',live:'Live forecast',cached:'Cached forecast'};
 const icons=['palm','camp','leaf'];
 const pageText={
+ advisor:['Planning · Al Dhafra','Farm assistant','Choose a water target and compare the cost of running now or waiting for better conditions.','Open harvest planner','sliders','planner'],
  scenarios:['Water operations · Planning','Water scenarios','Test tanker timing, generator placement and solar cooling across Al Dhafra.','Open harvest planner','sliders','planner'],
- overview:['Water operations · Al Dhafra','Atmospheric water grid','Plan when to collect water from the air across Liwa farms, desert camps and native trees.','Open harvest planner','sliders','planner'],
+ overview:['Water operations · Al Dhafra','Atmospheric water grid','Plan when to collect water from the air across Liwa farms, desert camps and native trees.','Ask about my farm','sliders','advisor'],
  planner:['Water operations · Simulation','Harvest scheduling','Balance water yield, power use and tank capacity across the next 24 forecast hours.','Network overview','grid','overview'],
  ledger:['Water operations · Field records','Water impact ledger','Compare field readings, displaced delivery volumes and estimated transport emissions.','Add meter reading','plus','add']
 };
@@ -19,13 +20,15 @@ const baseSpecs=[
  ['stock','Opening tank level (L)',0,1000000,.1],['capacity','Tank capacity (L)',1,1000000,.1]
 ];
 const extraSpecs=[
- ['pv','Solar array peak (kW)',0,10000,.1],['tariff','Grid rate (AED/kWh)',0,100,.01],['cop','Cooling COP',.1,12,.1],['efficiency','Capture efficiency (0–1)',0,1,.01],['rated','Maximum yield (L/h)',.01,10000,.01],
+ ['pv','Solar array peak (kW)',0,10000,.1],['tariff','Grid rate (AED/kWh)',0,100,.0001],['cop','Cooling COP',.1,12,.1],['efficiency','Capture efficiency (0–1)',0,1,.01],['rated','Maximum yield (L/h)',.01,10000,.01],
  ['reserve','Protected tank reserve (L)',0,1000000,.1],['dateArea','Date palm wetting area (m²)',0,100000,.1],['ghafArea','Ghaf wetting area (m²)',0,100000,.1],['dateK','Date palm crop coefficient',0,2,.01],['ghafK','Ghaf crop coefficient',0,2,.01],['irrEff','Irrigation efficiency (0–1)',.01,1,.01],
  ['tanker','Delivery tanker volume (L)',1,1000000,1],['km','Delivery round trip (km)',0,5000,.1],['diesel','Tanker use (L/100 km)',0,250,.1],['gridFactor','Grid factor (kg CO₂/kWh)',0,2,.01]
 ];
 const specs=baseSpecs.concat(extraSpecs);
 let config=load('ghayth-profiles-v1',{});if(!config||Array.isArray(config)||typeof config!=='object')config={};
-function profile(s){const out={...defaults};for(const [k,,min,max] of specs){const v=config[s.id]?.[k];if(Number.isFinite(v)&&v>=min&&v<=max)out[k]=v;}out.stock=Math.min(out.stock,out.capacity);out.reserve=Math.min(out.reserve,out.capacity);return out;}
+function base(s){const out={...defaults};for(const [k,,min,max] of specs){const v=config[s.id]?.[k];if(Number.isFinite(v)&&v>=min&&v<=max)out[k]=v;}out.stock=Math.min(out.stock,out.capacity);out.reserve=Math.min(out.reserve,out.capacity);return out;}
+let prefs=load('ghayth-prefs-v2',{})||{};
+function profile(s){return FarmDecisions.config(base(s),prefs[s.id]);}
 let records=load('ghayth-meter-v1',[]);if(!Array.isArray(records))records=[];
 const cached=load('ghayth-forecast-v1',null);
 let weather=cached&&validateWeather(cached.data)?cached.data:GhaythSnapshot;
@@ -39,7 +42,7 @@ function selectOptions(){return sites.map((s,i)=>'<option value="'+i+'">'+esc(s.
 function displayPage(v,resetScroll=false){
  page=Object.hasOwn(pageText,v)?v:'overview';nav(page);
  const [k,h,sub,btn,ico]=pageText[page];el('hero-kicker').textContent=k;el('hero-title').textContent=h;el('hero-sub').textContent=sub;el('hero-action').innerHTML=icon(ico)+esc(btn);el('metrics').hidden=page!=='overview';
- if(page==='overview'){drawOverview();setTimeout(()=>map?.invalidateSize(),50);}else if(page==='planner'){drawForm();drawSchedule();}else if(page==='scenarios'){GhaythScenarios.show(weather,sites.map(profile),current,source);}else drawLedger();
+ if(page==='overview'){drawOverview();setTimeout(()=>map?.invalidateSize(),50);}else if(page==='planner'){drawForm();drawSchedule();}else if(page==='scenarios'){GhaythScenarios.show(weather,sites.map(profile),current,source);}else if(page==='advisor'){farm.show();}else drawLedger();
  if(resetScroll)window.scrollTo(0,0);
 }
 function go(v){if(location.hash.slice(1)!==v){location.hash=v;}else displayPage(v,true);}
@@ -70,9 +73,9 @@ function drawChart(p){
  const pts=[];hours.forEach((h,i)=>{const x=x0+i*col+col/2,y=y0-(y0-y1)*h.liters/top;svg+='<rect x="'+(x-col*.3)+'" y="'+y+'" width="'+(col*.60)+'" height="'+(y0-y)+'" fill="'+(h.chosen?'#2d7556':'#a9c5aa')+'" rx="2"><title>'+esc(h.time)+' · '+format(h.liters,2)+' L/h · '+h.rh+'% RH</title></rect>';pts.push(x+','+(y0-(y0-y1)*h.rh/100));if(i%4===0||i===hours.length-1)svg+='<text x="'+x+'" y="157" text-anchor="middle" font-size="11" fill="#5b6e60">'+clock(h.time)+'</text>';});
  el('chart').innerHTML=svg+'<polyline fill="none" stroke="#ac8544" stroke-width="2.5" points="'+pts.join(' ')+'"/></svg>';
 }
-function setSite(i){if(!Number.isInteger(i)||!sites[i])return;current=i;displayPage(page);}
+function setSite(i){if(!Number.isInteger(i)||!sites[i])return;current=i;farm.save();displayPage(page);}
 function drawForm(){
- const s=sites[current],c=profile(s);el('planner-site').value=String(current);el('profile-heading').textContent=s.name;el('plan-error').hidden=true;
+ const s=sites[current],c=base(s);el('planner-site').value=String(current);el('profile-heading').textContent=s.name;el('plan-error').hidden=true;
  const controls=a=>a.map(([k,label,min,max,step])=>field(label,'p-'+k,c[k],'number','min="'+min+'" max="'+max+'" step="'+step+'" required')).join('');
  el('main-fields').innerHTML=controls(baseSpecs);el('extra-fields').innerHTML=controls(extraSpecs);
 }
@@ -98,15 +101,17 @@ el('meter-form').addEventListener('submit',e=>{
  if(error){el('meter-error').textContent=error;el('meter-error').hidden=false;return;}
  const equivalent=replaced/c.tanker,baseline=equivalent*c.km*c.diesel/100*2.697,net=baseline-gridUse*c.gridFactor;
  const row={id:id(),at:new Date().toISOString(),site:s.name,ref,opening,closing,replaced,gridUse,tanker:c.tanker,km:c.km,diesel:c.diesel,gridFactor:c.gridFactor,equivalent,baseline,net};
- const updated=[...records,row];if(!save('ghayth-meter-v1',updated)){notice('Browser storage is unavailable. The reading could not be saved.');return;}records=updated;el('meter-modal').close();drawLedger();notice('Meter reading recorded.');
+ const updated=[...records,row];if(!farm.save(updated)){notice('Browser storage is unavailable. The reading could not be saved.');return;}records=updated;el('meter-modal').close();drawLedger();notice('Meter reading recorded.');
 });
-el('export-meter').onclick=()=>{if(!records.length)return;const keys=Object.keys(records[0]);csv('ghayth-meter-ledger.csv',[keys,...records.map(r=>keys.map(k=>r[k]))]);};
-el('plan-form').onsubmit=e=>{e.preventDefault();const c=Object.fromEntries(specs.map(([k])=>[k,+el('p-'+k).value]));if(c.stock>c.capacity||c.reserve>c.capacity){el('plan-error').textContent='Opening stock and protected reserve must each fit in this tank.';el('plan-error').hidden=false;return;}config[sites[current].id]=c;save('ghayth-profiles-v1',config);el('plan-error').hidden=true;makePlans();drawSchedule();notice('Harvest plan updated for '+sites[current].name+'.');};
-el('reset-profile').onclick=()=>{delete config[sites[current].id];save('ghayth-profiles-v1',config);makePlans();drawForm();drawSchedule();notice('Default profile restored.');};
+el('export-meter').onclick=()=>{if(!records.length)return;const keys=Object.keys(records[0]);
+ const titles={id:'رقم القراءة',at:'وقت التسجيل بالتوقيت العالمي',site:'الموقع',ref:'المرجع',opening:'القراءة الابتدائية باللتر',closing:'القراءة النهائية باللتر',replaced:'المياه المستبدلة باللتر',gridUse:'استهلاك الشبكة بالكيلوواط ساعة',tanker:'سعة الصهريج باللتر',km:'مسافة الرحلة بالكيلومتر',diesel:'استهلاك الديزل باللتر لكل 100 كم',gridFactor:'معامل انبعاثات الشبكة',equivalent:'ما يعادل حمولات الصهاريج',baseline:'انبعاثات النقل المرجعية',net:'صافي فرق الانبعاثات'};
+ const columns=SiteLanguage.rtl()?keys.map(k=>titles[k]||k):keys;csv('ghayth-meter-ledger.csv',[columns,...records.map(r=>keys.map(k=>k==="site"?SiteLanguage.local(r[k]):r[k]))]);};
+el('plan-form').onsubmit=e=>{e.preventDefault();const c=Object.fromEntries(specs.map(([k])=>[k,+el('p-'+k).value]));if(c.stock>c.capacity||c.reserve>c.capacity){el('plan-error').textContent='Opening stock and protected reserve must each fit in this tank.';el('plan-error').hidden=false;return;}config[sites[current].id]=c;farm.save();el('plan-error').hidden=true;makePlans();drawSchedule();notice('Harvest plan updated for '+sites[current].name+'.');};
+el('reset-profile').onclick=()=>{delete config[sites[current].id];farm.save();makePlans();drawForm();drawSchedule();notice('Default profile restored.');};
 async function refresh(silent=false){
- if(busy)return;busy=true;el('refresh').disabled=true;const guard=new AbortController(),timeout=setTimeout(()=>guard.abort(),10000);
+ if(busy)return;busy=true;el('refresh').disabled=true;const guard=new AbortController(),timeout=setTimeout(()=>guard.abort(),24000);
  const params=new URLSearchParams({latitude:sites.map(s=>s.lat).join(','),longitude:sites.map(s=>s.lon).join(','),hourly:'temperature_2m,relative_humidity_2m,dew_point_2m,surface_pressure,shortwave_radiation,et0_fao_evapotranspiration,precipitation',current:'temperature_2m,relative_humidity_2m',timezone:'Asia/Dubai',forecast_days:'3'});
- try{const r=await fetch('https://api.open-meteo.com/v1/forecast?'+params,{signal:guard.signal,cache:'no-store'});if(!r.ok)throw Error('weather');const d=await r.json();if(!validateWeather(d))throw Error('data');weather=d;fetchedAt=new Date().toISOString();source='live';save('ghayth-forecast-v1',{data:d,at:fetchedAt});makePlans();statusText();if(page==='overview')drawOverview();if(page==='planner')drawSchedule();if(page==='ledger')drawLedger();if(page==='scenarios')GhaythScenarios.show(weather,sites.map(profile),current,source);if(!silent)notice('Open-Meteo forecast refreshed.');}
+ try{await Portal.ready;const opt={signal:guard.signal,cache:'no-store'};let r;if(Portal.online)try{r=await fetch('/api/forecast',opt);}catch{}if(!r?.ok)r=await fetch('https://api.open-meteo.com/v1/forecast?'+params,opt);if(!r.ok)throw Error('weather');const d=await r.json();if(!validateWeather(d))throw Error('data');weather=d;fetchedAt=new Date().toISOString();source='live';save('ghayth-forecast-v1',{data:d,at:fetchedAt});makePlans();statusText();if(page==='overview')drawOverview();if(page==='planner')drawSchedule();if(page==='ledger')drawLedger();if(page==='advisor')farm.weatherUpdate();if(page==='scenarios')GhaythScenarios.show(weather,sites.map(profile),current,source);if(!silent)notice('Open-Meteo forecast refreshed.');}
  catch{if(!silent)notice('Weather service unavailable. Showing the dated '+srcLabel[source==='live'?'cached':source].toLowerCase()+'.');if(source==='live'){source='cached';statusText();if(page==='overview')drawOverview();}}
  finally{clearTimeout(timeout);busy=false;el('refresh').disabled=false;}
 }
@@ -114,5 +119,11 @@ el('scenario-site').innerHTML=el('planner-site').innerHTML=el('meter-site').inne
 el('hero-action').onclick=()=>{const target=pageText[page][5];if(target==='add')openMeter();else go(target);};
 el('meter-close').onclick=()=>el('meter-modal').close();el('meter-add').onclick=openMeter;el('refresh').onclick=()=>refresh();
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>go(b.dataset.view));window.addEventListener('hashchange',()=>displayPage(location.hash.slice(1),true));
+const farm=FarmTools({
+ get current(){return current;},get weather(){return weather;},get source(){return srcLabel[source];},get prefs(){return prefs;},get page(){return page;},base,profile,go,
+ change(values){Object.assign(config[sites[current].id]??={},values);makePlans();},
+ set(i){current=i;},snapshot(){return {active:sites[current].id,profiles:config,prefs,records};},
+ restore(s){config=s.profiles||{};prefs=s.prefs||{};records=Array.isArray(s.records)?s.records.filter(v=>v&&typeof v.ref==='string'&&typeof v.site==='string'):[];current=Math.max(0,sites.findIndex(v=>s.active===v.id));makePlans();displayPage(page);}
+});
 dec();makePlans();statusText();displayPage(location.hash.slice(1));if(location.protocol!=='file:')refresh(true);
 })();

@@ -1,0 +1,13 @@
+{
+  "name": "ghayth-farms",
+  "version": "3.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node server/local.mjs",
+    "test": "node --test tests/*.cjs tests/*.mjs",
+    "check:media": "node server/restore.mjs --verify-assets"
+  }
+}
