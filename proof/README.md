@@ -2,43 +2,43 @@
 
 A grower in Liwa wants to protect a 15 L reserve. Running a generator when solar power is available can cost less, but a late harvest can leave the farm short. Ghayth shows when the grower needs a backup plan.
 
-**Try a dry night.** Open `dist/index.html` from the downloaded repository, choose **Water scenarios → Simulate a dry night** and leave the opening balance at 27 L. At 1 L per hour and zero harvest, the tank reaches 15 L at 08:00. A six-hour delivery needs a request by **02:00**. Move delivery time to four hours and the deadline changes to **04:00**. This is the latest theoretical request time. It assumes on-time delivery and includes no safety margin.
+Open `dist/index.html` and select **Water scenarios → Simulate a dry night**. A tank starting at 27 L at 8 pm loses 1 L every hour. With no collection overnight, it reaches the 15 L reserve at 8 am. For a tanker that takes six hours, the latest request time is **2 am**. Change the journey to four hours and the deadline moves to **4 am**. Both times assume a punctual delivery with no safety margin.
 
-## What does it cost to miss fewer litres?
+## How much does it cost to reduce the water shortfall?
 
 In **Water scenarios**, select **Liwa · Compare cost and water supply**. You can also open `dist/priority/index.html` from the extracted project. Change the daily target between 5 and 15 L. Switch between December, January or both, then pick a date to compare operating hours.
 
-**Historical simulation · 1 December 2025 to 31 January 2026.** With a daily goal of 10 L, the two-forecast schedule reduced total unmet demand by 39.9 L compared with the GFS grid-cost schedule. It cost an extra AED 24.66 in modelled electricity. That is about AED 0.62 per litre of unmet demand avoided, excluding all other costs. A farm can compare that figure with its own backup option.
+From **1 December 2025 to 31 January 2026**, the model aimed to collect 10 L each day. Using two forecasts reduced the shortfall by **39.9 L** compared with the GFS grid cost schedule. The extra electricity cost **AED 24.66**, or about AED 0.62 for each litre of shortfall avoided. This estimate excludes equipment, maintenance and delivery costs.
 
 | Schedule | Days reaching 10 L | Total shortfall, L | Grid cost, AED |
 | --- | ---: | ---: | ---: |
 | Grid cost per litre, GFS | 18 / 62 | 148.99 | 86.25 |
 | Grid cost per litre, IFS | 19 / 62 | 141.21 | 82.27 |
-| Fixed 06:00–14:00 | 21 / 62 | 172.78 | 82.75 |
+| Fixed 06:00 to 14:00 | 21 / 62 | 172.78 | 82.75 |
 | Target using GFS alone | 26 / 62 | 133.18 | 114.69 |
 | Target using both forecasts | 24 / 62 | 109.11 | 110.91 |
 
-The single-forecast target reached 10 L on two more days. The combined plan left fewer litres uncovered overall. Neither met the target every day, so the backup decision still matters.
+GFS alone reached the 10 L target on 26 days. Using both forecasts reached it on 24 days but left the farm short by fewer litres in total. Both schedules still need a backup supply.
 
 ![Liwa's cost and water comparison for a 10 L target](priorities.png)
 
-**Calculation.** The [new rule](../dist/priority/plan.js) averages the two hourly yield forecasts and applies the solar power cap to their mean irradiance. It chooses up to eight whole hours with the lowest predicted electricity cost that reach the daily goal. If that goal is infeasible, it chooses the greatest predicted yield. Its single-forecast comparison applies the same objective using GFS alone. Both are compared with the original cost-per-litre schedules and a fixed timer. These are separate historical experiments. Neither the current farm profile nor the live planner is changed.
+The [scheduling algorithm](../dist/priority/plan.js) averages the hourly yield estimates from GFS and IFS and caps solar output using their mean irradiance. It selects the least expensive combination of up to eight whole hours that meets the target. If no combination works, it selects the highest predicted yield. The GFS target schedule uses the same rule with one forecast.
 
-For each day the simulation sums the positive difference between the target and that day’s modelled output. It does not credit surpluses across days. Weather and cost assumptions follow the monthly test below. The simulation prompted exploration of several scheduling rules. This is an exploratory comparison across two adjacent months, not an independent field trial.
+Each simulated day starts with the same tank level. A surplus on one day cannot erase a shortfall on another. Both months use the equipment and tariff assumptions below. The comparison runs separately from the live planner and uses modelled weather. No field measurements enter the calculation.
 
 Run `node proof/priority-check.mjs` with Node.js 24 from the repository root to rebuild the inputs in memory and verify the displayed data. The saved December inputs are listed below. The extra January files contain [GFS](january/gfs.json), [IFS](january/ifs.json) and the [historical reference](january/reference.json). The corresponding [GFS query](https://previous-runs-api.open-meteo.com/v1/forecast?latitude=23.13&longitude=53.78&hourly=temperature_2m_previous_day1%2Crelative_humidity_2m_previous_day1%2Cdew_point_2m_previous_day1%2Csurface_pressure_previous_day1%2Cshortwave_radiation_previous_day1%2Cet0_fao_evapotranspiration_previous_day1%2Cprecipitation_previous_day1&timezone=Asia%2FDubai&start_date=2026-01-01&end_date=2026-02-01&models=gfs_global), [IFS query](https://previous-runs-api.open-meteo.com/v1/forecast?latitude=23.13&longitude=53.78&hourly=temperature_2m_previous_day1%2Crelative_humidity_2m_previous_day1%2Cdew_point_2m_previous_day1%2Csurface_pressure_previous_day1%2Cshortwave_radiation_previous_day1%2Cet0_fao_evapotranspiration_previous_day1%2Cprecipitation_previous_day1&timezone=Asia%2FDubai&start_date=2026-01-01&end_date=2026-02-01&models=ecmwf_ifs025) and [historical query](https://archive-api.open-meteo.com/v1/archive?latitude=23.13&longitude=53.78&hourly=temperature_2m%2Crelative_humidity_2m%2Cdew_point_2m%2Csurface_pressure%2Cshortwave_radiation%2Cet0_fao_evapotranspiration%2Cprecipitation&timezone=Asia%2FDubai&start_date=2026-01-01&end_date=2026-02-01) extend to 1 February for the last solar reading. The same attribution and data licence apply.
 
 ## How much difference does scheduling make?
 
-[Download the interactive comparison](compare.html?raw=true) and open it in a browser, or double-click `proof/compare.html` after extracting the repository. Change the forecast, the start hour or the day. No account or API key is needed.
+[Download the interactive comparison](compare.html?raw=true) and open it in a browser, or open `proof/compare.html` after extracting the repository. Change the forecast, the start hour or the day. No account or API key is needed.
 
-**31-day simulation near Liwa, 1–31 December 2025.** Ghayth with GFS needed 5.6% less grid electricity than a 06:00 timer while producing 0.4% less water. That timer reached 10 L on three more days. If daily supply matters most, this difference matters more than the AED 2.38 reduction in grid cost.
+In **December 2025**, scheduling with GFS used 5.6% less grid electricity and collected 0.4% less water than starting at 06:00 every day. The fixed timer reached 10 L on three additional days. The GFS schedule saved AED 2.38 in electricity for the month.
 
 | Schedule | Run hours | Water, L | Grid, kWh | Grid cost, AED | Days reaching 10 L |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Fixed 00:00–08:00 | 248 | 296.2 | 295.0 | 82.61 | 13 |
-| Fixed 06:00–14:00 | 248 | 278.1 | 151.0 | 42.29 | 14 |
-| Fixed 08:00–16:00 | 248 | 237.8 | 113.5 | 31.79 | 6 |
+| Fixed 00:00 to 08:00 | 248 | 296.2 | 295.0 | 82.61 | 13 |
+| Fixed 06:00 to 14:00 | 248 | 278.1 | 151.0 | 42.29 | 14 |
+| Fixed 08:00 to 16:00 | 248 | 237.8 | 113.5 | 31.79 | 6 |
 | Ghayth with GFS | 240 | 277.1 | 142.5 | 39.91 | 11 |
 | Ghayth with ECMWF IFS | 248 | 274.1 | 135.6 | 37.96 | 13 |
 
@@ -48,16 +48,16 @@ Run `node proof/priority-check.mjs` with Node.js 24 from the repository root to 
 
 ## What this measures
 
-- Each UAE calendar day starts with the same tank state and an eight-hour operating limit. The [farm model](../dist/model.js) selects hours using the forecast only. A fixed timer repeats at the same local time daily. Hours crossing midnight count toward their actual calendar day.
-- Each selected hour is then scored against the same historical weather series. Every scheduled hour draws 1.2 kWh, even when condensation fails. A 1.8 kW solar array offsets some electricity at the time of operation. Grid electricity costs AED 0.28/kWh. See the [equipment assumptions](../docs/model.md).
-- The 10 L threshold is evaluated at day-end. The scheduler optimises grid cost per litre and can miss a daily target. Startup losses, equipment cost, maintenance, storage across days and tanker fees are excluded. This is one simulated month with no field measurements.
-- The historical reference and the forecasts can share weather-model inputs. The comparison tests scheduling behaviour rather than sensor accuracy. The next field check would compare predicted litres, kWh and time to reserve with metered readings from a real unit.
+1. Each day starts with the same tank level and an operating limit of eight hours. The [farm model](../dist/model.js) uses only the forecast when assigning hours. Fixed timers repeat at the same local time. Hours that cross midnight count on the day they occur.
+2. The same historical weather series is used to score each schedule. Every scheduled hour draws 1.2 kWh, including hours that produce no water. A 1.8 kW solar array supplies part of that energy. The [model](../docs/model.md) prices grid power at AED 0.28 per kWh.
+3. The daily target is 10 L by midnight. This comparison minimises grid cost per litre. It excludes startup losses, equipment and maintenance costs, carryover storage and tanker fees.
+4. The reference weather and the forecasts can share inputs. A field comparison would need metered water and energy readings and the time the tank actually reached its reserve.
 
-## A separate decision with a deadline
+## Can the farm collect 10 L by 8 am?
 
 On the [8 December 2026 example](../docs/provenance.json), the Farm assistant estimates **8.72 L** by 08:00 with AED 2. Waiting until 10:00 yields **10.12 L** for AED 1.95. Raising the budget to AED 2.37 yields **10.05 L** by 08:00. The example uses a different time window from the monthly comparison.
 
-The default full-day plan on that snapshot assigns 2.637 kg CO₂ to grid electricity and 0.074 kg to a proportional delivery volume. The model estimates **2.56 kg more CO₂** with grid-powered harvesting in that case. This comparison does not establish a cancelled tanker trip or emissions credit.
+The default schedule for that day assigns 2.637 kg CO₂ to grid electricity and 0.074 kg to a proportional delivery volume. The model estimates **2.56 kg more CO₂** when the generator draws power from the grid in that case. This comparison does not establish a cancelled tanker trip or emissions credit.
 
 ## Reproduce the results
 
@@ -67,7 +67,7 @@ From the Ghayth repository root with Node.js 24, run the following command. The 
 node proof/check.mjs
 ```
 
-Use `node proof/check.mjs --csv` to print the daily rows. Totals use unrounded values. The model is from [Ghayth 8334d40](https://github.com/nathankahsay17-cloud/Ghayth/tree/8334d406cc578017e04b969bc228d4878551da5a).
+Use `node proof/check.mjs --csv` to print the daily rows. Totals use unrounded values. [Model revision 8334d40](https://github.com/nathankahsay17-cloud/Ghayth/tree/8334d406cc578017e04b969bc228d4878551da5a).
 
 ### Weather inputs
 

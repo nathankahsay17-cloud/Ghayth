@@ -3,8 +3,8 @@
 const {el,esc,icon,dec,nav,metric,fact,field,load,save,notice,csv,id}=WaslUI;
 const {sites,defaults,validateWeather,planSite}=GhaythModel;
 const format=(v,d=1)=>Number(v).toLocaleString('en-GB',{minimumFractionDigits:d,maximumFractionDigits:d});
-const short=t=>t?new Intl.DateTimeFormat('en-GB',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'UTC',hourCycle:'h23'}).format(new Date(t+'Z')):'—';
-const clock=t=>t?t.slice(11,16):'—';
+const short=t=>t?new Intl.DateTimeFormat('en-GB',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'UTC',hourCycle:'h23'}).format(new Date(t+'Z')):'Not available';
+const clock=t=>t?t.slice(11,16):'Not available';
 const srcLabel={saved:'Saved forecast',live:'Live forecast',cached:'Cached forecast'};
 const icons=['palm','camp','leaf'];
 const pageText={
@@ -20,8 +20,8 @@ const baseSpecs=[
  ['stock','Opening tank level (L)',0,1000000,.1],['capacity','Tank capacity (L)',1,1000000,.1]
 ];
 const extraSpecs=[
- ['pv','Solar array peak (kW)',0,10000,.1],['tariff','Grid rate (AED/kWh)',0,100,.0001],['cop','Cooling COP',.1,12,.1],['efficiency','Capture efficiency (0–1)',0,1,.01],['rated','Maximum yield (L/h)',.01,10000,.01],
- ['reserve','Protected tank reserve (L)',0,1000000,.1],['dateArea','Date palm wetting area (m²)',0,100000,.1],['ghafArea','Ghaf wetting area (m²)',0,100000,.1],['dateK','Date palm crop coefficient',0,2,.01],['ghafK','Ghaf crop coefficient',0,2,.01],['irrEff','Irrigation efficiency (0–1)',.01,1,.01],
+ ['pv','Solar array peak (kW)',0,10000,.1],['tariff','Grid rate (AED/kWh)',0,100,.0001],['cop','Cooling COP',.1,12,.1],['efficiency','Capture efficiency (0 to 1)',0,1,.01],['rated','Maximum yield (L/h)',.01,10000,.01],
+ ['reserve','Protected tank reserve (L)',0,1000000,.1],['dateArea','Date palm wetting area (m²)',0,100000,.1],['ghafArea','Ghaf wetting area (m²)',0,100000,.1],['dateK','Date palm crop coefficient',0,2,.01],['ghafK','Ghaf crop coefficient',0,2,.01],['irrEff','Irrigation efficiency (0 to 1)',.01,1,.01],
  ['tanker','Delivery tanker volume (L)',1,1000000,1],['km','Delivery round trip (km)',0,5000,.1],['diesel','Tanker use (L/100 km)',0,250,.1],['gridFactor','Grid factor (kg CO₂/kWh)',0,2,.01]
 ];
 const specs=baseSpecs.concat(extraSpecs);
@@ -60,7 +60,7 @@ function drawOverview(){
  drawChart(p);el('chart-caption').textContent=short(p.start)+' to '+short(p.end)+' UAE · Generic unit, '+format(c.airflow,0)+' m³/h airflow and '+format(c.coil,0)+' °C coil. Output is a model estimate.';
  const ir=p.irrigation;
  const plant=(name,alloc,need)=>'<div class="plant-row"><span>'+name+'</span><progress max="'+Math.max(need,.01)+'" value="'+alloc+'" aria-label="'+name+' allocation"></progress><strong>'+format(alloc)+' / '+format(need)+' L</strong></div>';
- el('irrigation').innerHTML=plant('Date palms',ir.dateAllocated,ir.dateNeed)+plant('Ghaf trees',ir.ghafAllocated,ir.ghafNeed)+'<p class="hint">Planned dispatch '+(ir.window?short(ir.window)+' UAE':'—')+' · '+format(ir.unmet)+' L demand unfilled · '+format(c.reserve)+' L tank reserve.</p>';
+ el('irrigation').innerHTML=plant('Date palms',ir.dateAllocated,ir.dateNeed)+plant('Ghaf trees',ir.ghafAllocated,ir.ghafNeed)+'<p class="hint">Planned dispatch '+(ir.window?short(ir.window)+' UAE':'pending')+' · '+format(ir.unmet)+' L demand unfilled · '+format(c.reserve)+' L tank reserve.</p>';
  showMap();
 }
 function drawChart(p){

@@ -75,8 +75,8 @@ function local(text){
 }
 function brief(model,decision,intent,ar,opts={}){
  const {ref:p,cfg,hours}=model;
- const f=x=>Number(x).toFixed(2),dt=x=>x?.replace('T',' ')||'—';
- const w=windows(decision.chosen).map(h=>dt(h.time)+'–'+h.end.slice(11)).join(' · ');
+ const f=x=>Number(x).toFixed(2),dt=x=>x?.replace('T',' ')||(ar?'غير محدد':'a time to be confirmed');
+ const w=windows(decision.chosen).map(h=>dt(h.time)+(ar?' إلى ':' to ')+h.end.slice(11)).join(' · ');
  if(intent==='weather'){
   const peak=hours.reduce((a,b)=>b.rh>a.rh?b:a);
   return ar?'أعلى رطوبة متوقّعة '+peak.rh+'٪ عند '+dt(peak.time)+'، والحرارة '+peak.temp+'°م.':'Peak forecast humidity is '+peak.rh+'% at '+dt(peak.time)+', with '+peak.temp+' °C air.';

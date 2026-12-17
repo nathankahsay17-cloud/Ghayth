@@ -5,7 +5,7 @@
  let ar=new URLSearchParams(location.search).get('lang')==='ar',goal=10,days;
  const t=(en,ae)=>ar?ae:en, L=v=>v.toFixed(1)+t(' L',' لتر'),AED=v=>v.toFixed(2)+t(' AED',' د.إ');
  const date=s=>new Date(s+'T12:00:00Z').toLocaleDateString(ar?'ar-AE':'en-GB',{timeZone:'Asia/Dubai',day:'numeric',month:'short',year:'numeric'});
- const label=k=>({grid:t('Grid cost · GFS','تكلفة الشبكة · GFS'),ifs:t('Grid cost · IFS','تكلفة الشبكة · IFS'),assistant:t('Water target · GFS','هدف المياه · GFS'),timer:t('06:00–14:00 timer','مؤقّت 06:00–14:00'),target:t('Water target · two forecasts','هدف المياه · توقّعان')})[k];
+ const label=k=>({grid:t('Grid cost · GFS','تكلفة الشبكة · GFS'),ifs:t('Grid cost · IFS','تكلفة الشبكة · IFS'),assistant:t('Water target · GFS','هدف المياه · GFS'),timer:t('Timer from 06:00 to 14:00','مؤقّت من 06:00 إلى 14:00'),target:t('Water target · two forecasts','هدف المياه · توقّعان')})[k];
  function options(id,choices){
   const e=$(id),v=e.value;
   e.replaceChildren(...Object.entries(choices).map(([k,name])=>new Option(name,k)));

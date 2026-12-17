@@ -31,7 +31,7 @@
    [/^(.+) · ([\d.]+)° N, ([\d.]+)° E$/,(_,place,lat,lon)=>t(place)+' · '+lat+'° شمالًا، '+lon+'° شرقًا'],
    [/^(\d+) h forecast$/,(_,n)=>'توقعات لمدة '+hours(n)],
    [/^(.+) to (.+) UAE · Generic unit, (.+) m³\/h airflow and (.+) °C coil\. Output is a model estimate\.$/,(_,a,b,v,c)=>date(a)+' إلى '+date(b)+' بتوقيت الإمارات · مولّد بمواصفات عامة، بتدفّق هواء '+v+' م³/ساعة ودرجة حرارة ملفّ تبريد '+c+'°م. الإنتاج تقديري.'],
-   [/^Planned dispatch (.+?) · (.+) L demand unfilled · (.+) L tank reserve\.$/,(_,d,u,r)=>'موعد الري المخطّط '+date(d)+' · العجز '+u+' لتر · احتياطي الخزان '+r+' لتر.'],
+   [/^Planned dispatch (.+?) · (.+) L demand unfilled · (.+) L tank reserve\.$/,(_,d,u,r)=>'موعد الري المخطّط '+(d==='pending'?'لم يُحدَّد بعد':date(d))+' · العجز '+u+' لتر · احتياطي الخزان '+r+' لتر.'],
    [/^(.+) · (.+) L\/h · (.+)% RH$/,(_,d,v,r)=>d.replace('T',' ')+' · '+v+' لتر/ساعة · الرطوبة النسبية '+r+'٪'],
    [/^(.+) operating hours from (.+) UAE\. Slots are ranked by modeled grid cost per liter\.$/,(_,n,d)=>'مدة التشغيل '+hours(n)+' بدءًا من '+date(d)+' بتوقيت الإمارات. رُتّبت الفترات حسب تكلفة كهرباء الشبكة المقدّرة لكل لتر.'],
    [/^(\d+ [a-zA-Z]+) · ([\d.,]+) L$/,(_,d,v)=>date(d)+' · '+v+' لتر'],

@@ -29,5 +29,5 @@
       "longitude": 53.59
     }
   ],
-  "dataStatus": "Saved model forecast issued for 8\u201310 Dec 2026; show as dated snapshot when used. Coordinates returned by Open-Meteo represent forecast grid cells. Pilot placement is illustrative."
+  "dataStatus": "Saved forecast for 8 to 10 December 2026. Open-Meteo returns the coordinates of its forecast grid cells. The three sites represent example locations."
 }

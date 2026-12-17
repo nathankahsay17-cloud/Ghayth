@@ -72,7 +72,7 @@ if (process.argv.includes('--refresh')) {
       days_less_L_than_night:days.filter((r,i)=>r.water<night[i].water-1e-8).length};
   });
   assert.ok(readFileSync(html,'utf8').includes(chart),'Check the results in compare.html against this model');
-  console.log('Simulated Liwa harvest | 1–31 December 2025 | UAE time | daily reset');
+  console.log('Simulated Liwa harvest | 1 to 31 December 2025 | UAE time | daily reset');
   console.table(summary.filter(r=>['Timer 00:00','Timer 06:00','Timer 08:00','Timer 09:00','GFS','IFS'].includes(r.strategy)));
   const sample=read('../tests/forecast-extended-2026-12-08.json')[0];
   const m=decisions.make(sample,cfg,sample.current.time);

@@ -73,8 +73,8 @@ test('flow and cooling power constrain production; PV never supplies energy at n
 
 test('radiation belongs to its preceding interval; selected slots minimize grid AED/L with chronological ties', () => {
   const node = steady();
-  node.hourly.shortwave_radiation[13] = 1000;  // 12:00–13:00
-  node.hourly.shortwave_radiation[14] = 1000;  // 13:00–14:00
+  node.hourly.shortwave_radiation[13] = 1000;  // 12:00 to 13:00
+  node.hourly.shortwave_radiation[14] = 1000;  // 13:00 to 14:00
   const result = planSite(node, {hours: 2, pv: 3}, '2026-12-08T00:00');
   assert.equal(result.best, '2026-12-08T12:00');
   assert.deepEqual(result.hours.filter(h => h.chosen).map(h => h.time.slice(11)), ['12:00', '13:00']);
