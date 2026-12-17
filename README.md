@@ -4,13 +4,17 @@
 
 Can a farmer in Liwa collect ten litres of water by 8 am for two dirhams? Ghayth compares hourly weather, electricity costs and available tank space. It shows the trade-off between waiting for better conditions and calling a backup tanker.
 
-### [▶ Watch the full walkthrough · 4:04](dist/media/walkthrough.mp4?raw=true)
+### [▶ Watch the full walkthrough · 4:25](dist/media/walkthrough.mp4?raw=true)
 
 [![Play the Ghayth film with chapter navigation and captions](readme-video.jpg)](dist/media/walkthrough.mp4?raw=true)
 
 [Download the MP4](dist/media/walkthrough.mp4?raw=true)
 
-The film shows the working interface with saved weather, sample meter readings and simulated AI and sensor responses. The WhatsApp conversation is illustrated. The demo links above open a static copy of the `main` branch. For accounts and private integrations, run the server below.
+**At 2:59** a Liwa grower compares two schedules for a 10 L daily target. Over 62 simulated days, the two-forecast plan reduces the shortfall by 39.9 L and adds AED 24.66 to the grid bill.
+
+The film shows the working interface with saved weather, sample meter readings and simulated AI and sensor responses. The WhatsApp conversation is illustrated. For accounts and private integrations, run the server below.
+
+**[Compare 62 days of Liwa water targets, grid costs and backup timing](proof/README.md)** · No API key required.
 
 ## Run locally
 
@@ -87,8 +91,9 @@ The saved forecast is dated 8 December 2026. On that snapshot with the default p
 1. Select **Liwa date farm**, **Madinat Zayed eco-camp**, or **Ghaf reserve pilot**. Inspect the hourly chart, map and date-palm/Ghaf allocation.
 2. Open **Harvest planner**, change **Maximum run hours** to 5 and run the plan. Compare litres, grid kWh and AED against the previous plan. Lower tank headroom to see how production is constrained.
 3. Open **Water scenarios** and select **Simulate a dry night**. With 27 L at 8 PM, a 15 L reserve and demand of 1 L/h, the reserve is reached at 8 AM UAE. Change the delivery lead from six to four hours to move the ordering deadline from 2 AM to 4 AM.
-4. Under **Generator placement**, drag the spare between the three sites. Compare additional usable litres and fill the most humid site’s tank. Under **Solar cooling**, switch storage on and change overnight losses to see the grid electricity difference.
-5. In **Impact ledger**, add opening and closing readings, locally used replacement volume, grid consumption and a field reference. Export the CSV. Guest records stay in this browser. Account records sync with this server.
+4. Open **Liwa · Compare cost and water supply** under **Water scenarios**. Change the target, weather period or comparison schedule. This historical simulation runs independently of the live plan and does not control a device.
+5. Under **Generator placement**, drag the spare between the three sites. Compare additional usable litres and fill the most humid site’s tank. Under **Solar cooling**, switch storage on and change overnight losses to see the grid electricity difference.
+6. In **Impact ledger**, add opening and closing readings, locally used replacement volume, grid consumption and a field reference. Export the CSV. Guest records stay in this browser. Account records sync with this server.
 
 ## How the simulator works
 

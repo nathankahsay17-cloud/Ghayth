@@ -3,8 +3,8 @@
   "files": [
     [
       "dist/locale/ar.vtt",
-      "86d11b53807872795c72bf44c2d86ce5229f1a6c3af2ad6f56d43d795854288d",
-      8125
+      "bde5c90ec220972b7d533c624a54c67ac8492f6d75c98273db54b7c8ecd743d5",
+      8872
     ],
     [
       "dist/map/leaflet/images/layers-2x.png",
@@ -63,8 +63,8 @@
     ],
     [
       "dist/media/demo.vtt",
-      "b24d44d06be3af819ffbf766c990c487c93d6b62e8a44890f9551a7918fbe3cc",
-      5782
+      "d5c7281d7dca3cb0607ba4951ee511256a58b48c7eff511e4886bc72112f5947",
+      6320
     ],
     [
       "dist/media/hero.webp",
@@ -83,13 +83,13 @@
     ],
     [
       "dist/media/walkthrough.mp4",
-      "77a63c469ea01293687149cb97c6d86d5252bd4c0002f1950666f69f09329c17",
-      30234437
+      "dd23c31d6d00c9d9361b6f44ffccec6ee0c95818b2aba2112f0e3fce70f59aeb",
+      31888741
     ],
     [
       "dist/media/walkthrough.vtt",
-      "b24d44d06be3af819ffbf766c990c487c93d6b62e8a44890f9551a7918fbe3cc",
-      5782
+      "d5c7281d7dca3cb0607ba4951ee511256a58b48c7eff511e4886bc72112f5947",
+      6320
     ],
     [
       "readme-video.jpg",

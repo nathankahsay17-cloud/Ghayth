@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#133d33">
+<title>Ghayth · Liwa</title><link rel="stylesheet" href="display.css"><link rel="icon" href="../media/icon.png"></head>
+<body>
+<header><div class="wrap nav"><strong>Ghayth <b lang="ar">غيث</b></strong><a id="back" href="../index.html#scenarios"></a><button id="lang"></button></div></header>
+<main class="wrap">
+<div class="intro"><div><small id="kicker"></small><h1 id="heading"></h1><p id="subtitle"></p></div></div>
+<div class="controls">
+<label><span id="amount"></span><div class="adjust"><button id="minus" type="button">−</button><output id="goal">10 L</output><button id="plus" type="button">+</button></div></label>
+<label><span id="period-title"></span><select id="period"></select></label>
+<label><span id="base-title"></span><select id="base"></select></label>
+</div>
+<section class="result" aria-live="polite">
+<div class="summary"><small id="label"></small><h2 id="finding"></h2></div>
+<div class="card"><div id="cost-title"></div><strong id="cost"></strong><span id="cost-base"></span></div>
+<div class="card"><div id="short-title"></div><strong id="short"></strong><span id="short-base"></span></div>
+<div class="card"><div id="days-title"></div><strong id="hits"></strong><span id="hits-base"></span></div>
+</section>
+<section class="panel">
+<div class="flex"><h2 id="chart-title"></h2><div class="legend"><span class="green" id="new"></span><span class="gold" id="old"></span></div></div>
+<div id="chart" dir="ltr"></div><p class="hint" id="def"></p>
+<div class="flex details"><h2 id="detail-title"></h2><label><span class="sr" id="date-title"></span><select id="date"></select></label></div>
+<div id="hours"></div><p class="hint" id="hour-note"></p>
+</section>
+<details class="panel"><summary id="method-title"></summary><p id="method"></p><p id="more"></p><a href="https://open-meteo.com/">Open-Meteo</a> · NOAA GFS · ECMWF IFS · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></details>
+</main>
+<script src="weather.js"></script><script src="plan.js"></script><script src="display.js"></script>
+</body></html>
