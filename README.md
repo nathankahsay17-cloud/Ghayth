@@ -4,11 +4,23 @@
 
 A grower in Liwa has AED 2 for electricity and needs 10 litres by 8 am. Can the farm wait for a more humid hour, or does a tanker need to leave now?
 
+<<<<<<< HEAD
 Ghayth helps growers plan when to collect water from the air, how much to hold in reserve and whether the well water can be mixed into the morning irrigation supply.
 
 <a href="https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/guide.html?lang=en"><img src="readme-video.jpg" width="100%" alt="Play the Ghayth walkthrough"></a>
 
 **[▶ Watch the walkthrough · 5:09](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/guide.html?lang=en)** · [Arabic captions](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/guide.html?lang=ar) · [Download the MP4](dist/media/walkthrough.mp4?raw=true)
+=======
+### [▶ Watch the full walkthrough · 4:25](https://youtu.be/PO2bl2uoNLQ)
+
+[![Play the Ghayth film with chapter navigation and captions](readme-video.jpg)](https://youtu.be/PO2bl2uoNLQ)
+
+**[Try the guest demo](https://raw.githack.com/nathankahsay17-cloud/Ghayth/c18393baaf47b8531c8e2da1f571156b30ff1554/dist/index.html)** · [Download the MP4](dist/media/walkthrough.mp4?raw=true) · [See the Liwa results](proof/README.md) · [Run locally](#run-locally)
+
+The player and guest demo open without an account. If the host displays an external content notice, select **Open the page**.
+
+Choose **Water scenarios** and select **Simulate a dry night**. The tank will reach its reserve at 8 am. Change the delivery time from six hours to four. The latest time to call moves from **2 am to 4 am**. This assumes the tanker arrives on time.
+>>>>>>> d7a9c9289411e48010f39e85ed39cd7120b816a1
 
 **[Try Ghayth](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/index.html?lang=en)** · [جرّب غيث بالعربية](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/index.html?lang=ar) · [Run locally](#run-locally) · [Changes since Milestone 3](#changes-since-milestone-3)
 
@@ -53,6 +65,16 @@ A university professor and two students tried the tanker planner. On a phone, th
 At a target of 10 L a day, using GFS and IFS forecasts reduced the total shortfall by **39.9 L** over 62 simulated days compared with the GFS schedule focused on cost per litre. The extra grid electricity cost **AED 24.66**, about AED 0.62 for each litre of shortfall avoided. [Inspect the data and calculations](proof/README.md).
 
 A farm manager could compare the proposed schedule with the usual one using litres collected, electricity bills and tanker orders. Before any irrigation trial, a specialist would check water chemistry, soil and crop requirements.
+
+## Changes since Milestone 3
+
+1. Growers can ask whether the farm can collect a given volume by a deadline within an electricity budget. The farm assistant compares waiting longer with spending more.
+2. A new [Liwa comparison](proof/README.md) lets a grower change the daily target and compare five schedules across 62 days. The comparison shows the water shortfall and grid electricity cost for each schedule.
+3. The Arabic interface, captioned walkthrough and saved weather data let a grower try the same decision in either language. An operator with a server account can save meter readings and check forecast accuracy across devices.
+
+## Proposed pilot
+
+A farm manager could start with one generator and log the litres collected, grid electricity used and tanker calls under the usual schedule and the proposed schedule. At a daily target of 10 L, avoiding one litre of shortfall in the simulation cost about **AED 0.62 in extra grid electricity**. A farm would also need to account for equipment, maintenance and delivery before deciding whether to switch.
 
 ## Run locally
 
