@@ -4,9 +4,9 @@
 
 A Liwa farmer needs 10 litres by 8 am and has AED 2 for electricity. Can the farm wait for humidity to rise, or is it time to call a tanker? Ghayth uses the weather forecast, the electricity tariff and the water already in the tank to compare those options.
 
-### [▶ Watch the full walkthrough · 4:25](https://raw.githack.com/nathankahsay17-cloud/Ghayth/c18393baaf47b8531c8e2da1f571156b30ff1554/dist/guide.html)
+### [▶ Watch the full walkthrough · 4:25](https://youtu.be/PO2bl2uoNLQ)
 
-[![Play the Ghayth film with chapter navigation and captions](readme-video.jpg)](https://raw.githack.com/nathankahsay17-cloud/Ghayth/c18393baaf47b8531c8e2da1f571156b30ff1554/dist/guide.html)
+[![Play the Ghayth film with chapter navigation and captions](readme-video.jpg)](https://youtu.be/PO2bl2uoNLQ)
 
 **[Try the guest demo](https://raw.githack.com/nathankahsay17-cloud/Ghayth/c18393baaf47b8531c8e2da1f571156b30ff1554/dist/index.html)** · [Download the MP4](dist/media/walkthrough.mp4?raw=true) · [See the Liwa results](proof/README.md) · [Run locally](#run-locally)
 
