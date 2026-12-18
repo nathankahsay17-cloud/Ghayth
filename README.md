@@ -4,15 +4,29 @@
 
 A Liwa farmer needs 10 litres by 8 am and has AED 2 for electricity. Can the farm wait for humidity to rise, or is it time to call a tanker? Ghayth uses the weather forecast, the electricity tariff and the water already in the tank to compare those options.
 
-### [▶ Watch the full walkthrough · 4:25](dist/media/walkthrough.mp4?raw=true)
+### [▶ Watch the full walkthrough · 4:25](https://raw.githack.com/nathankahsay17-cloud/Ghayth/c18393baaf47b8531c8e2da1f571156b30ff1554/dist/guide.html)
 
-[![Play the Ghayth film with chapter navigation and captions](readme-video.jpg)](dist/media/walkthrough.mp4?raw=true)
+[![Play the Ghayth film with chapter navigation and captions](readme-video.jpg)](https://raw.githack.com/nathankahsay17-cloud/Ghayth/c18393baaf47b8531c8e2da1f571156b30ff1554/dist/guide.html)
 
-[Download the MP4](dist/media/walkthrough.mp4?raw=true) · [See the Liwa results](proof/README.md) · [Run locally](#run-locally)
+**[Try the guest demo](https://raw.githack.com/nathankahsay17-cloud/Ghayth/c18393baaf47b8531c8e2da1f571156b30ff1554/dist/index.html)** · [Download the MP4](dist/media/walkthrough.mp4?raw=true) · [See the Liwa results](proof/README.md) · [Run locally](#run-locally)
+
+The player and guest demo open without an account. If the host displays an external content notice, select **Open the page**.
+
+Choose **Water scenarios** and select **Simulate a dry night**. The tank will reach its reserve at 8 am. Change the delivery time from six hours to four. The latest time to call moves from **2 am to 4 am**. This assumes the tanker arrives on time.
 
 **At 2:59**, the grower sets a daily target of 10 L. Over 62 simulated days, the schedule using two forecasts reduced the total water shortfall by **39.9 L** compared with the GFS cost schedule. The extra grid electricity cost **AED 24.66**.
 
 The walkthrough uses saved weather data, sample meter readings and simulated AI and sensor responses. The WhatsApp exchange is an illustration.
+
+## Changes since Milestone 3
+
+1. Growers can ask whether the farm can collect a given volume by a deadline within an electricity budget. The farm assistant compares waiting longer with spending more.
+2. A new [Liwa comparison](proof/README.md) lets a grower change the daily target and compare five schedules across 62 days. The comparison shows the water shortfall and grid electricity cost for each schedule.
+3. The Arabic interface, captioned walkthrough and saved weather data let a grower try the same decision in either language. An operator with a server account can save meter readings and check forecast accuracy across devices.
+
+## Proposed pilot
+
+A farm manager could start with one generator and log the litres collected, grid electricity used and tanker calls under the usual schedule and the proposed schedule. At a daily target of 10 L, avoiding one litre of shortfall in the simulation cost about **AED 0.62 in extra grid electricity**. A farm would also need to account for equipment, maintenance and delivery before deciding whether to switch.
 
 ## Run locally
 
