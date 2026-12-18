@@ -83,7 +83,7 @@ function brief(model,decision,intent,ar,opts={}){
  }
  if(intent==='irrigation'){
   const i=p.irrigation;
-  return ar?'بحسب خطة اليوم الكاملة، الري عند '+dt(i.window)+' للنخيل '+f(i.dateAllocated)+' لتر وللغاف '+f(i.ghafAllocated)+' لتر. الاحتياطي '+cfg.reserve+' لتر. العجز '+f(i.unmet)+' لتر.':'Under the full-day plan, irrigate at '+dt(i.window)+'. Palms get '+f(i.dateAllocated)+' L and Ghaf '+f(i.ghafAllocated)+' L. Reserve '+cfg.reserve+' L. Unmet demand '+f(i.unmet)+' L.';
+  return ar?'بحسب خطة اليوم الكاملة، الري عند '+dt(i.window)+' للنخيل '+f(i.dateAllocated)+' لتر وللغاف '+f(i.ghafAllocated)+' لتر. الاحتياطي '+cfg.reserve+' لتر. العجز '+f(i.unmet)+' لتر.':'The daily plan schedules irrigation at '+dt(i.window)+'. Palms get '+f(i.dateAllocated)+' L and Ghaf '+f(i.ghafAllocated)+' L. Reserve '+cfg.reserve+' L. Unmet demand '+f(i.unmet)+' L.';
  }
  if(intent==='tanker'){
   const lead=clamp(opts.lead,0,48,6),draw=clamp(opts.draw,0,10000,1);

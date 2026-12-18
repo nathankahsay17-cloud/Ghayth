@@ -3,8 +3,8 @@
   "files": [
     [
       "dist/locale/ar.vtt",
-      "bde5c90ec220972b7d533c624a54c67ac8492f6d75c98273db54b7c8ecd743d5",
-      8872
+      "5929a1d1c1105896fa3b6dcf0088fdb6266c53d40df37ed276f41e559e7db62f",
+      10471
     ],
     [
       "dist/map/leaflet/images/layers-2x.png",
@@ -57,16 +57,6 @@
       83522
     ],
     [
-      "dist/media/demo-poster.jpg",
-      "8b3baa8629b0c54d7af7ce40942d27639accc157fbb93b9e2cb1915a88edc4fd",
-      130289
-    ],
-    [
-      "dist/media/demo.vtt",
-      "d5c7281d7dca3cb0607ba4951ee511256a58b48c7eff511e4886bc72112f5947",
-      6320
-    ],
-    [
       "dist/media/hero.webp",
       "abc8ecd662b4921c3ae959e60dfd15d9b625a1f79bbb28921f3bff5322232d3b",
       67502
@@ -77,19 +67,24 @@
       3098
     ],
     [
+      "dist/media/liwa-south.mp4",
+      "079d4be28a66bd3fa9762aa4e3f7ab44b6f82f9905a6cf95b910e17af07e8e42",
+      3481542
+    ],
+    [
       "dist/media/walkthrough-poster.jpg",
       "8b3baa8629b0c54d7af7ce40942d27639accc157fbb93b9e2cb1915a88edc4fd",
       130289
     ],
     [
       "dist/media/walkthrough.mp4",
-      "dd23c31d6d00c9d9361b6f44ffccec6ee0c95818b2aba2112f0e3fce70f59aeb",
-      31888741
+      "9b01c46176b6c1fb29e41720b235f2fbf7b576f2526227b43d72a12e0c115d05",
+      35372979
     ],
     [
       "dist/media/walkthrough.vtt",
-      "d5c7281d7dca3cb0607ba4951ee511256a58b48c7eff511e4886bc72112f5947",
-      6320
+      "97b27b27b3bf34a11c6e8a9135cdd24af6d88da6e9332e122864edb1de507027",
+      7395
     ],
     [
       "readme-video.jpg",

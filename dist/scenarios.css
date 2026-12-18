@@ -7,3 +7,5 @@
   #tanker-nearby:empty{display:none}
   #tanker-lead{scroll-margin-block:7rem}
 }
+
+.decision-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.decision-actions a,.scenario-tabs a{text-decoration:none}

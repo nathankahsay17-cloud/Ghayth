@@ -2,17 +2,57 @@
 
 **Team Wasl · Tatweer Environment · Al Dhafra**
 
-A Liwa farmer needs 10 litres by 8 am and has AED 2 for electricity. Can the farm wait for humidity to rise, or is it time to call a tanker? Ghayth uses the weather forecast, the electricity tariff and the water already in the tank to compare those options.
+A grower in Liwa has AED 2 for electricity and needs 10 litres by 8 am. Can the farm wait for a more humid hour, or does a tanker need to leave now?
 
-### [▶ Watch the full walkthrough · 4:25](dist/media/walkthrough.mp4?raw=true)
+Ghayth helps growers plan when to collect water from the air, how much to hold in reserve and whether the well water can be mixed into the morning irrigation supply.
 
-[![Play the Ghayth film with chapter navigation and captions](readme-video.jpg)](dist/media/walkthrough.mp4?raw=true)
+<a href="https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/guide.html?lang=en"><img src="readme-video.jpg" width="100%" alt="Play the Ghayth walkthrough"></a>
 
-[Download the MP4](dist/media/walkthrough.mp4?raw=true) · [See the Liwa results](proof/README.md) · [Run locally](#run-locally)
+**[▶ Watch the walkthrough · 5:09](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/guide.html?lang=en)** · [Arabic captions](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/guide.html?lang=ar) · [Download the MP4](dist/media/walkthrough.mp4?raw=true)
 
-**At 2:59**, the grower sets a daily target of 10 L. Over 62 simulated days, the schedule using two forecasts reduced the total water shortfall by **39.9 L** compared with the GFS cost schedule. The extra grid electricity cost **AED 24.66**.
+**[Try Ghayth](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/index.html?lang=en)** · [جرّب غيث بالعربية](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/index.html?lang=ar) · [Run locally](#run-locally) · [Changes since Milestone 3](#changes-since-milestone-3)
 
-The walkthrough uses saved weather data, sample meter readings and simulated AI and sensor responses. The WhatsApp exchange is an illustration.
+The guest demo uses a saved forecast and needs no account or API key. If the preview host shows a notice, select **Open the page**. The film uses simulated AI responses, sample readings and an illustrated WhatsApp exchange.
+
+## When should the grower call?
+
+Open **Water scenarios** and select **Simulate a dry night**. The tank reaches its reserve at 8 am. Change delivery time from six hours to four. The latest call moves from **2 am to 4 am**.
+
+A university professor and two students tried the tanker planner. On a phone, the deadline was easy to miss. The latest call time now sits beside the delivery slider and changes as the user moves it.
+
+## Is it worth mixing in well water?
+
+**[Try the Liwa South example](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/blend/index.html?case=liwa&lang=en)** · [جرّب مثال جنوب ليوا](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/blend/index.html?case=liwa&lang=ar) · [▶ Watch the 44 second clip](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/media/liwa-south.mp4) · [Download clip](dist/media/liwa-south.mp4?raw=true)
+
+1. Choose **Well at 5.0**. After normal use, the reserve and a small buffer, the tank has 2 L to spare. Adding 4 L from the well meets the trial salinity target.
+2. Select **Liwa South · 22**. For the same 6 L batch, the farm now needs another **3.17 L** of lower salinity water. With six hours for delivery and a 30 minute buffer, the supply check falls at **00:30** for irrigation at 07:00.
+3. Select **Try AED 0.50 mixing**. Then open **Edit example prices** and try a fee of AED 0.83. Both options now cost the same.
+
+| Mixing fee | With well water | Without well water | Result |
+| --- | ---: | ---: | --- |
+| AED 1.00 | AED 4.17 | AED 4.00 | Skipping the well costs 17 fils less |
+| AED 0.83 | AED 4.00 | AED 4.00 | Equal cost |
+| AED 0.50 | AED 3.67 | AED 4.00 | Mixing costs 33 fils less |
+
+[Environment Agency Abu Dhabi, Table 16](https://ead.gov.ae/-/media/Project/EAD/EAD/Documents/Resources/Soil-Salinity-Management-Plan.pdf#page=52) reports well water conductivity of **22 dS/m** at one study site in Liwa South. This is a historical reading. The trial uses an illustrative limit, AED 1 per extra litre and no delivery fee. Conductivity alone cannot establish crop suitability. [See the calculation and sample check](docs/salinity.md).
+
+## Changes since Milestone 3
+
+| Feature | What the grower can do |
+| --- | --- |
+| [Farm assistant · 0:33](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/guide.html?chapter=4) | Ask for a volume, budget and deadline. Compare waiting with spending more. |
+| [Tanker timing · 1:01](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/guide.html?chapter=5) | Adjust delivery time and see the deadline beside the control on a phone. |
+| [Night decision](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/decision/index.html) | Try a dry night or enter a tank level and electricity reading. Carry the tank balance into the morning salinity check. |
+| [Liwa South · 2:20](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/guide.html?chapter=11) | Compare mixing and replacement costs, check a small sample and save a trial record. |
+| [Daily water target · 3:43](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/guide.html?chapter=14) | Compare five schedules over 62 days. |
+
+[Watch the night decision](docs/Ghayth_Night_Demo.mp4?raw=true). In this separate example, the cheapest hour starts too late to check the harvest before the tanker deadline. Running earlier costs about AED 0.67. Select **No water collected** to see the backup decision at 00:30.
+
+## What the simulation shows
+
+At a target of 10 L a day, using GFS and IFS forecasts reduced the total shortfall by **39.9 L** over 62 simulated days compared with the GFS schedule focused on cost per litre. The extra grid electricity cost **AED 24.66**, about AED 0.62 for each litre of shortfall avoided. [Inspect the data and calculations](proof/README.md).
+
+A farm manager could compare the proposed schedule with the usual one using litres collected, electricity bills and tanker orders. Before any irrigation trial, a specialist would check water chemistry, soil and crop requirements.
 
 ## Run locally
 
@@ -64,7 +104,8 @@ One administrator manages the connections for everyone on the server. Other user
 4. In **Farm assistant**, ask “Can I collect 10 litres at Liwa by 8 am for AED 2?” and select **Calculate**. Check the extracted site, target, budget and time. Weather and the farm model determine the estimate. Try a voice question to verify transcription.
 5. In **Electricity bill**, choose a redacted JPEG, PNG, WebP or PDF up to 6 MB and select **Read bill**. Review consumption, charge and tariff before applying it. For a tiered tariff, select the relevant rate yourself.
 
-### Models and keys
+<details>
+<summary><strong>Model settings, privacy and API keys</strong></summary>
 
 The server uses the defaults below. To change a model, select a compatible option from the [models available to your project](https://developers.openai.com/api/docs/models) and enter its ID under **Model overrides**.
 
@@ -82,7 +123,14 @@ Enter credentials in **Manage integrations** or in the host’s private environm
 
 Text, recordings and files selected for analysis go to the configured provider. Get permission before sharing them. Keep keys, tokens, contact details, recovery codes and databases out of GitHub, screenshots and browser scripts.
 
-## Farm assistant
+</details>
+
+## Explore the app
+
+<details>
+<summary><strong>Planning examples and model assumptions</strong></summary>
+
+### Farm assistant
 
 Ask **“Can I collect 10 litres at Liwa by 8 am for AED 2?”** With the saved forecast from 8 December 2026, the estimate is **8.72 L**. The model offers two ways to reach the target.
 
@@ -97,16 +145,17 @@ Live weather changes the result. The assistant compares whole operating hours wi
 2. In **Accuracy**, pair each estimate with the meter reading for that run. After three pairs, the operator can adjust capture efficiency. The calculation uses up to 12 pairs per site.
 3. In **Devices & alerts**, move the simulated tank slider or pair a gateway. A linked WhatsApp number can request the current briefing.
 
-## Water planning and irrigation
+### Water planning and irrigation
 
-1. Select **Liwa date farm**, **Madinat Zayed eco-camp**, or **Ghaf reserve pilot**. Check the hourly chart and the map, then compare how much water goes to date palms and Ghaf trees.
+1. Select **Liwa date farm**, **Madinat Zayed desert camp**, or **Ghaf reserve pilot**. Check the hourly chart and the map, then compare how much water goes to date palms and Ghaf trees.
 2. Open **Harvest planner**, change **Maximum run hours** to 5 and run the plan. Compare litres, grid kWh and AED against the previous plan. Lower tank headroom to see how production is constrained.
 3. Open **Water scenarios** and select **Simulate a dry night**. With 27 L at 8 PM, a 15 L reserve and demand of 1 L/h, the reserve is reached at 8 AM UAE. Change the delivery lead from six to four hours to move the ordering deadline from 2 AM to 4 AM.
 4. Open **Liwa · Compare cost and water supply** under **Water scenarios**. Change the target, weather period or comparison schedule. This historical simulation runs independently of the live plan and does not control a device.
 5. Under **Generator placement**, drag the spare between the three sites. Compare additional usable litres and fill the most humid site’s tank. Under **Solar cooling**, switch storage on and change overnight losses to see the grid electricity difference.
-6. In **Impact ledger**, add opening and closing readings, locally used replacement volume, grid consumption and a field reference. Export the CSV. Guest records stay in this browser. Account records sync with this server.
+6. Open **Irrigation salinity** under **Water scenarios** to compare the well readings, change the prices or check a sample. The **Night decision** screen also has a **Check salinity** link that carries over the current tank reading.
+7. In **Impact ledger**, add opening and closing readings, locally used replacement volume, grid consumption and a field reference. Export the CSV. Guest records stay in this browser. Account records sync with this server.
 
-## How the simulator works
+### How the simulator works
 
 Ghayth requests temperature, humidity, dew point, pressure, solar radiation, rainfall and reference evapotranspiration for three sites from Open-Meteo. A psychrometric model limits condensate by airflow, coil temperature, cooling power, capture efficiency and a configurable rated output. The scheduler ranks candidate hours by grid cost per litre, then respects operating time and storage limits. The irrigation calculation holds back a tank reserve and only allocates water available at dispatch.
 
@@ -114,13 +163,14 @@ The impact ledger compares grid emissions with estimated diesel use for an equiv
 
 [Model assumptions and sources](docs/model.md) · [Weather request and retrieval metadata](docs/provenance.json) · [Offline map and licences](dist/map/ATTRIBUTION.md)
 
-## Field measurements
-
-The Liwa comparison is a simulation. A field test would compare the recommended schedule with the farm’s usual practice using meter readings, opening and closing tank levels, and tanker delivery records. The main measures are forecast error, usable litres, grid kWh per litre and the volume of delivered water replaced. Generator placement and cooling storage also need tests with physical equipment.
+</details>
 
 ## Host the server
 
-For automatic WhatsApp messaging, the server must be reachable over public HTTPS. The guest demo works on a static host. Accounts and integrations require the Node server.
+Use a public HTTPS address for WhatsApp and persistent storage for shared accounts.
+
+<details>
+<summary><strong>Server hosting and environment variables</strong></summary>
 
 1. Connect the **Ghayth** repository to a host that supports Node.js 24, a persistent writable disk and a process that runs continuously. Use the repository root, the directory with `package.json`. No build step is required. Set the start command to `npm start`.
 2. Attach the disk, for example at `/var/data`. Run one service instance for this SQLite database. If running both projects, give each its own domain, credentials and storage directory.
@@ -140,6 +190,8 @@ For automatic WhatsApp messaging, the server must be reachable over public HTTPS
 5. Keep the data directory private. Local data defaults to `~/.team-wasl/ghayth`. Back up the stopped database and protect the corresponding encryption key separately. Reuse the same key on restart and restore.
 
 For a private environment file, run `node --env-file=../private-ghayth.env server/local.mjs` from this repository with that file outside it. The standard start command reads the process environment.
+
+</details>
 
 ## Connect WhatsApp Business
 
@@ -190,22 +242,12 @@ Save a farm profile, then send “Can I collect 10 litres at Liwa by 8 am for AE
 
 The browser and server use [Open-Meteo](https://open-meteo.com/en/docs) at `https://api.open-meteo.com/v1/forecast`. The pilot requires no weather key. Allow outbound HTTPS for fresh forecasts. The server exposes `GET /api/forecast`. Check the source and time shown in the dashboard before using any estimate. The bundled fallback uses a dated snapshot, so the current phone briefing can differ from the browser example.
 
-## Connect a sensor
+## Tank readings
 
-1. Sign in, choose the farm site, save its profile and open **Farm assistant → Devices & alerts**. Register the gateway and save its token privately. The token can only submit readings.
-2. Send a JSON POST to `/api/telemetry` using the token for that site. This example uses a POSIX shell with `DEVICE_TOKEN` already set privately. Replace the hostname with your deployed origin and use a dedicated test site for sample readings.
+The guest demo lets you move the tank slider in **Farm assistant → Devices & alerts**. A server can also accept readings through the [telemetry API](docs/setup.md#field-setup). This connection is optional. The night planner uses manual entries and simulated values.
 
-~~~sh
-curl --fail-with-body https://ghayth.example.com/api/telemetry \
-  -H "Authorization: Bearer $DEVICE_TOKEN" \
-  -H 'Content-Type: application/json' \
-  --data '{"tank":32.5,"watts":920,"kwh":146.2,"litres":302.1,"running":true,"humidity":72,"temperature":24.5,"soil":21}'
-~~~
-
-3. Select **Refresh** and check the latest sample. Tank and cumulative yield are in litres, energy in kWh, power in watts, temperature in °C, humidity and soil moisture in percent. Use the same ISO timestamp with offset in `at` for retries. If omitted, the server uses receipt time.
-4. For alerts, opt in on the linked phone and save the site’s alert rules. A real, fresh tank reading can be applied to the planner within 15 minutes. Low readings are checked when received. Projected deadlines need monitoring and sensor forecasting enabled, a fresh reading and updated weather. Moving the demonstration slider only changes the simulator. Alerts are advisory.
-
-## API reference
+<details>
+<summary><strong>API reference and request limits</strong></summary>
 
 The browser calls the Node server on the same origin. Sign in to use account features. Only the administrator can manage integrations. Provider tokens stay on the server.
 
@@ -221,18 +263,25 @@ The browser calls the Node server on the same origin. Sign in to use account fea
 
 The local map assets are bundled. Daily limits default to 25 web AI requests per user (`USER_AI_LIMIT`), 200 overall (`TOTAL_AI_LIMIT`), 40 WhatsApp turns per number (`WA_DAILY_LIMIT`) and 250 overall (`WA_TOTAL_LIMIT`). Set usage limits and provider budgets before opening registration.
 
+</details>
+
 ## Verify the installation
 
-Run both checks from the project folder.
+Run these checks from the project folder with Node.js 24.
 
 ~~~sh
 npm run check:media
 npm test
+node proof/check.mjs
+node proof/priority-check.mjs
 ~~~
 
 The media check compares the bundled files with `server/assets.json`. The tests use temporary storage and simulated provider responses. To verify live connections, run the provider checks in **Manage integrations** and confirm that a message reaches the linked phone.
 
 ## Troubleshooting
+
+<details>
+<summary><strong>Common issues and solutions</strong></summary>
 
 | Symptom | Check |
 | --- | --- |
@@ -245,5 +294,7 @@ The media check compares the bundled files with `server/assets.json`. The tests 
 | Alerts stay queued | Check consent, approved template and language, the customer service window and the message queue in the app. |
 | Settings vanish after redeployment | Reattach the same persistent data directory and restore the matching encryption key. |
 | Video appears stale or missing | Use the direct MP4 link, confirm `dist/media/walkthrough.mp4` exists and run `npm run check:media`. |
+
+</details>
 
 [More setup and maintenance details](docs/setup.md) · [Back to the film](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/guide.html)

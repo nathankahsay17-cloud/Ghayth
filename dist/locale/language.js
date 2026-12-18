@@ -181,13 +181,7 @@
     if(input.hasAttribute('data-lang-error')){input.setCustomValidity('');input.removeAttribute('data-lang-error');}
   }
   function init(){
-    if(window.QafilahCatalog){
-      for(const row of [...QafilahCatalog.catalog,...QafilahCatalog.places])strings.set(row.en,row.ar);
-    }
     for(const input of document.querySelectorAll('input[type=file]'))filePicker(input);
-    for(const id of ['batch-note','batch-title','batch-shop','batch-place']){
-      const input=document.getElementById(id);if(input)preset(input,input.value);
-    }
     document.addEventListener('input',e=>{
       if(e.target instanceof HTMLInputElement||e.target instanceof HTMLTextAreaElement){
         presets.delete(e.target);clearError(e.target);

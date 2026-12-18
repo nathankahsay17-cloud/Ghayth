@@ -18,7 +18,7 @@
     const risk=backupWater(schedule.hours,{opening,reserve:cfg.reserve,capacity:cfg.capacity,draw,lead,dry});
     el('lead-value').textContent=lead+' hours';el('dry-night').setAttribute('aria-pressed',String(dry));
     el('dry-night').textContent=dry?'Restore forecast night':'Simulate a dry night';
-    el('tanker-assumption').textContent='Protected reserve '+fmt(cfg.reserve)+' L · '+(dry?'Dry-night scenario':'Forecast harvest')+' · projected decision, UAE time.';
+    el('tanker-assumption').textContent='Protected reserve '+fmt(cfg.reserve)+' L · '+(dry?'Dry night scenario':'Forecast harvest')+' · projected decision, UAE time.';
     if(!risk.points.length){el('tanker-nearby').textContent=el('tanker-decision').textContent='No hourly data available for this night.';el('tank-curve').replaceChildren();el('reserve-summary').textContent='';el('night-period').textContent='';return;}
     el('night-period').textContent=sites[index].name+' · '+day(risk.start)+' from '+clock(risk.start)+' UAE · '+source+' forecast';
     const due=risk.deadline!==null;
@@ -26,7 +26,7 @@
     el('tanker-nearby').textContent=label+(due&&risk.deadline>risk.start?' · '+day(risk.deadline)+' UAE':'');
     let detail=due?'Projected reserve at '+clock(risk.crossing)+' on '+day(risk.crossing)+'. ':'The projected tank stays above the protected reserve for '+schedule.coveredHours+' hours. ';
     if(due)detail+=risk.deadline<risk.start?'The modeled ordering deadline has passed at the start of this scenario.':'Delivery lead time is '+lead+' hours. Deadline '+day(risk.deadline)+' UAE.';
-    el('tanker-decision').innerHTML='<div class="kicker">'+(dry?'Dry-night test':'Forecast night')+'</div><strong>'+esc(label)+'</strong><p>'+esc(detail)+'</p>';
+    el('tanker-decision').innerHTML='<div class="kicker">'+(dry?'Dry night test':'Forecast night')+'</div><strong>'+esc(label)+'</strong><p>'+esc(detail)+'</p>';
     const pts=risk.points,hi=Math.max(cfg.reserve*1.2,...pts.map(p=>p.litres),1),x=i=>28+(565*i/(pts.length-1)),y=l=>113-86*l/hi;
     const curve=pts.map((p,i)=>x(i).toFixed(1)+','+y(p.litres).toFixed(1)).join(' ');
     const mark=risk.crossing===null?'':'<circle cx="'+x((risk.crossing-risk.start)/3600000)+'" cy="'+y(cfg.reserve)+'" r="5" fill="#94652b"/>';

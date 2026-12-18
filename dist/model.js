@@ -6,7 +6,7 @@
   const dubaiOffset = 4 * hourMs;
   const sites = [
     { id: 'liwa', name: 'Liwa date farm', place: 'Mezaira’a, Liwa', lat: 23.13, lon: 53.78, kind: 'Date farm' },
-    { id: 'zayed', name: 'Madinat Zayed eco-camp', place: 'Madinat Zayed', lat: 23.65, lon: 53.71, kind: 'Eco-camp' },
+    { id: 'zayed', name: 'Madinat Zayed desert camp', place: 'Madinat Zayed', lat: 23.65, lon: 53.71, kind: 'Desert camp' },
     { id: 'reserve', name: 'Ghaf reserve pilot', place: 'Al Dhafra desert', lat: 23.30, lon: 53.59, kind: 'Reserve pilot' }
   ];
   const defaults = Object.freeze({

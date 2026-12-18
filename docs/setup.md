@@ -63,7 +63,7 @@ The tests run against temporary databases without live API keys. For mobile test
 
 ## Field setup
 
-Create a farm account and save a profile for the selected site. **Farm assistant → Devices & alerts** creates a unique, write-only credential for one gateway and site. Copy it immediately to the gateway's secret store. Send a JSON HTTPS POST to **/api/telemetry** with the Authorization header set to Bearer followed by a space and your device token. Use **Content-Type** set to **application/json**.
+Create a farm account and save a profile for the selected site. **Farm assistant → Devices & alerts** creates a unique credential that lets one gateway submit readings for a single site. Copy it immediately to the gateway's secret store. Send a JSON HTTPS POST to **/api/telemetry** with the Authorization header set to Bearer followed by a space and your device token. Use **Content-Type** set to **application/json**.
 
 ~~~json
 {"tank":32.5,"watts":920,"kwh":146.2,"litres":302.1,"running":true,"humidity":72,"temperature":24.5,"soil":21}

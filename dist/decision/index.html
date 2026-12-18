@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#103f37">
+<title>Ghayth · Night decision</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="night.css">
+</head>
+<body>
+<header><div class="wrap top">
+ <div class="brand" dir="ltr"><svg viewBox="0 0 36 42" width="31" height="36" aria-hidden="true"><path d="M18 2C15 9 3 19 3 25a15 15 0 0 0 30 0C33 18 21 8 18 2Z" fill="#08604e"/><path d="M8 27Q14 33 18 26T28 23M10 33Q16 38 25 30" fill="none" stroke="#e7c384" stroke-width="2.2" stroke-linecap="round"/></svg>Ghayth <b lang="ar">غيث</b></div>
+ <nav><a id="back" href="../index.html#scenarios" data-ar="لوحة المزرعة">Farm dashboard</a><a href="#station" data-ar="قراءة العدّاد">Meter reading</a><button id="lang">العربية</button></nav>
+</div></header>
+<main class="wrap">
+ <div class="intro">
+  <div><div class="eyebrow" data-ar="واحة ليوا  /  محاكاة ليلية">Liwa Oasis  /  Night simulation</div>
+  <h1 data-ar="هل يمكننا الانتظار قبل طلب الصهريج؟">Can we wait to call the tanker?</h1></div>
+  <div class="date"><span id="weatherTag"></span><span dir="ltr" data-ar="20:00 → 08:00  ·  توقيت الإمارات">20:00 → 08:00  ·  UAE time</span></div>
+ </div>
+ <div id="examples" class="actions presets">
+  <button data-case="standard" aria-pressed="true" data-ar="ليلة في ليوا">Liwa night</button>
+  <button data-case="dry" data-ar="ليلة جافة">Dry night</button>
+  <button data-case="soil" data-ar="تربة جافة">Dry soil</button>
+  <button data-case="budget" data-ar="ميزانية أقل">Tight budget</button>
+  <button data-case="low" data-ar="انخفاض المخزون">Low tank</button>
+ </div>
+ <a id="jump" class="jump" href="#setup" data-ar="تعديل الميزانية ووقت التوصيل">Adjust budget and delivery time</a>
+ <div id="sourceMessage" hidden role="status"></div>
+ <div class="grid">
+  <aside class="panel setup" id="setup">
+   <div class="row"><h2 data-ar="عند الساعة 20:00">At 20:00</h2><button class="link" id="reset" data-ar="إعادة الضبط">Reset</button></div>
+   <div class="source" id="source"></div>
+   <div id="sliders"></div>
+   <details id="details"><summary data-ar="الاحتياطي والطقس والكهرباء">Reserve, weather &amp; power</summary><div class="fields" id="more"></div>
+    <p class="small" data-ar="يغيّر استهلاك المولد تكلفة التشغيل فقط. تؤثر قراءات الهواء على الساعة الأولى فقط.">Generator power changes the cost estimate only. Air readings affect the first hour only.</p>
+    <label class="tick"><input id="dry" type="checkbox"><span data-ar="افترض توقف جمع الماء طوال الليل">Assume zero harvest all night</span></label>
+   </details>
+   <div id="badInput" hidden role="alert" data-ar="صحّح القيم المحددة لإعادة الحساب.">Correct the marked values to recalculate.</div>
+   <button class="link" id="weather" data-ar="تحميل توقعات الليلة المقبلة">Load next night’s forecast</button><br>
+   <a class="jump" href="#hero" data-ar="عرض القرار">See decision</a>
+   <a class="connectLink" href="#station" data-ar="أدخل قراءة عدّاد الكهرباء">Enter electricity meter data</a>
+  </aside>
+  <section id="decisions">
+   <article class="hero" id="hero">
+    <div class="heroText" aria-live="polite">
+     <div class="eyebrow" id="overline"></div>
+     <h2 id="headline"></h2>
+     <p id="reason"></p>
+    </div>
+    <div class="dial" aria-hidden="true">
+     <svg viewBox="0 0 138 145" width="135" height="138">
+      <defs><clipPath id="barrel"><rect x="25" y="20" width="88" height="111" rx="14"/></clipPath>
+       <linearGradient id="lake" x2="0" y2="1"><stop stop-color="#90dbca"/><stop offset="1" stop-color="#328b80"/></linearGradient></defs>
+      <path d="M53 19v-8h32v8" stroke="#bbd7cb" stroke-width="2" fill="none"/>
+      <g clip-path="url(#barrel)"><rect x="25" y="20" width="88" height="112" fill="#06271f" opacity=".54"/>
+       <path id="liquid" fill="url(#lake)" d="M22 0Q46 -3 71 0T117 0V120H22Z"/>
+       <path d="M32 39h12m-12 18h6m-6 18h12m-12 18h6m-6 18h12" stroke="white" opacity=".8" stroke-width="1.6"/></g>
+      <rect x="25" y="20" width="88" height="111" stroke="#c6dfd6" stroke-width="2" rx="14" fill="none"/>
+      <path id="reserveMark" d="M17 0h104" stroke="#ffcc77" stroke-dasharray="5 3" stroke-width="2.7"/>
+     </svg><div id="gauge"></div>
+    </div>
+    <div class="math" id="math"></div>
+    <div id="choice" hidden><p id="choiceText"></p><button id="switchPlan"></button></div>
+   </article>
+   <div class="pair">
+    <article class="panel offer" id="priceCard"></article>
+    <article class="panel offer primary" id="timedCard"></article>
+   </div>
+   <article class="panel verify" id="verify">
+    <div class="row"><h2 id="checkTitle"></h2><span id="actualSource" class="badge"></span></div>
+    <p id="question"></p>
+    <div class="actions" id="fractions">
+     <button data-yield="1" aria-pressed="true" data-ar="حسب التوقعات">As forecast</button>
+     <button data-yield="0.5" data-ar="نصف الإنتاج">Half the yield</button>
+     <button data-yield="0" data-ar="لم يُجمع ماء">No water collected</button>
+    </div>
+    <div class="answer" id="answer">
+     <label class="actual"><span data-ar="الماء في الخزان (لتر)">Tank level (L)</span><input id="level" type="number" step="any" min="0" max="40" inputmode="decimal" required></label>
+     <div role="status"><h3 id="next"></h3><p id="basis"></p></div>
+    </div>
+    <div class="qualityLink"><a id="qualityLink" href="../blend/index.html" data-ar="هل يكفي الماء أيضاً لريّ إضافي؟ اختبر الملوحة">Can the tank cover extra irrigation? Check salinity</a></div>
+   </article>
+  </section>
+ </div>
+ <article class="panel plot" id="plot">
+  <div class="row"><div><div class="eyebrow" data-ar="من الغروب حتى الصباح">Evening to morning</div><h2 data-ar="المياه المتبقية في الخزان">Water left in the tank</h2></div>
+   <div class="legend"><span data-ar="خطة التشغيل">Planned</span><span data-ar="دون حصاد">No harvest</span><span data-ar="الاحتياطي">Reserve</span><span id="markerKey" hidden data-ar="قراءة التحقق">Recheck level</span></div>
+  </div>
+  <div id="chart" dir="ltr"></div>
+  <p id="soilNote"></p>
+  <details id="hours"><summary data-ar="تفاصيل الساعات ومصدر التوقعات">Hourly breakdown and forecast source</summary>
+   <p class="small" id="meteo"></p>
+   <p class="small"><a href="https://open-meteo.com/en/docs" target="_blank" rel="noreferrer" data-ar="بيانات الطقس من أوبن ميتيو">Weather data by Open-Meteo</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a></p>
+   <div class="scroll"><table id="hourTable"></table></div>
+  </details>
+ </article>
+ <article class="panel station" id="station">
+  <div class="eyebrow" data-ar="اختياري  /  الكهرباء">Optional  /  Electricity</div>
+  <h2 data-ar="احسب قدرة المولّد من قراءة العداد">Calculate generator power from a meter</h2>
+  <p class="small" data-ar="أدخل مقدار الطاقة المستهلكة ومدة التشغيل لتحديث تقدير التكلفة.">Enter the energy used during a timed run to update the electricity estimate.</p>
+  <div class="meterRow">
+    <label><span data-ar="استهلاك المولد (ك.و.س)">Energy used (kWh)</span><input id="kwh" type="number" min="0.0001" step="any" inputmode="decimal" placeholder="0.60" required></label>
+    <label><span data-ar="مدة التشغيل (دقيقة)">Run time (min)</span><input id="minutes" type="number" min="1" max="1440" step="any" inputmode="decimal" placeholder="30" required></label>
+    <button id="useMeter" class="solid" data-ar="استخدام القراءة">Apply reading</button>
+   </div>
+   <p id="meterMsg" role="status"></p>
+ </article>
+ <article class="panel method" id="method">
+  <div class="row"><h2 data-ar="كيف اتُخذ القرار؟">How the decision is made</h2>
+   <button id="save" data-ar="حفظ سجل القرار">Save decision record</button></div>
+  <p id="methodText"></p><p class="small" id="caution"></p>
+ </article>
+</main>
+<footer class="wrap"><span dir="ltr">Ghayth &nbsp; غيث</span><span data-ar="فريق وصل  /  الظفرة">Team Wasl  /  Al Dhafra</span></footer>
+<script src="../model.js"></script>
+<script src="../snapshot.js"></script>
+<script src="night.js"></script>
+<script src="app.js"></script>
+</body></html>

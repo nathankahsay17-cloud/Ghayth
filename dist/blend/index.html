@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123e34"><link rel="icon" href="data:,">
+<title>Ghayth · Irrigation water quality</title>
+<link rel="stylesheet" href="../decision/night.css"><link rel="stylesheet" href="blend.css">
+</head>
+<body>
+<header><div class="wrap top">
+ <div class="brand" dir="ltr"><svg viewBox="0 0 36 42" width="31" height="36" aria-hidden="true"><path d="M18 2C15 9 3 19 3 25a15 15 0 0 0 30 0C33 18 21 8 18 2Z" fill="#08604e"/><path d="M8 27Q14 33 18 26T28 23M10 33Q16 38 25 30" fill="none" stroke="#e7c384" stroke-width="2.2" stroke-linecap="round"/></svg>Ghayth <b lang="ar">غيث</b></div>
+ <nav><a id="nightLink" href="../decision/index.html" data-ar="قرار الليلة">Night decision</a><a href="#sample" data-ar="اختبر عيّنة">Test a sample</a><button id="lang">العربية</button></nav>
+</div></header>
+<main class="wrap">
+ <div class="intro">
+  <div><div class="eyebrow" data-ar="ليوا  /  محاكاة مياه الري">Liwa  /  Irrigation simulation</div>
+  <h1 data-ar="هل يستحق خلط مياه البئر تكلفته؟">Is it worth mixing in well water?</h1>
+  <p class="sub" data-ar="ثبّت مخزون الخزان وغيّر التوصيلية الكهربائية لمياه البئر، وهي مؤشر للملوحة، ثم قارن تكاليف دفعة الساعة 07:00.">Keep the tank level fixed. Change the well’s electrical conductivity (EC), an indicator of salinity, and compare costs for 07:00.</p></div>
+ </div>
+ <div class="row options">
+  <div class="actions presets">
+   <button id="base" aria-pressed="true" data-ar="بئر عند 5.0">Well at 5.0</button>
+   <button id="salty" aria-pressed="false" data-ar="ارتفاع الملوحة إلى 8.0">Salt spike to 8.0</button>
+   <button id="south" aria-pressed="false" data-ar="جنوب ليوا · 22">Liwa South · 22</button>
+   <button id="safety" aria-pressed="false" data-ar="هامش إضافي 0.2">Add 0.2 margin</button>
+  </div>
+  <button class="link" id="reset" data-ar="استعادة المثال">Reset example</button>
+ </div>
+ <aside id="benchmark" hidden>
+  <strong data-ar="جنوب ليوا  /  قراءة منشورة">Liwa South  /  Historical reading</strong>
+  <bdi dir="ltr">22,000 µS/cm = 22 dS/m</bdi>
+  <a id="sourceLink" href="https://ead.gov.ae/-/media/Project/EAD/EAD/Documents/Resources/Soil-Salinity-Management-Plan.pdf#page=52" target="_blank" rel="noopener noreferrer" data-ar="هيئة البيئة في أبوظبي، الجدول 16">Environment Agency Abu Dhabi, Table 16</a>
+  <p data-ar="القيمة المنشورة تخص توصيلية مياه الري في الموقع المدروس. بقية القيم افتراضات للتجربة.">Only the irrigation water EC comes from this study site. Other inputs are trial assumptions.</p>
+ </aside>
+ <p id="importNotice" role="status" hidden></p>
+ <div class="quality">
+  <section class="panel inputs">
+   <div class="row"><h2 data-ar="مصادر المياه">Water sources</h2><span id="checkpoint"></span></div>
+   <div id="inputs"></div>
+   <p class="sub" id="balance"></p>
+   <details id="assumptions"><summary data-ar="افتراضات الخلط">Blending assumptions</summary>
+    <div id="extra"></div>
+    <p class="small" data-ar="يشير التوصيل الكهربائي للماء إلى تركيز الأملاح الذائبة. يُقاس هنا بالديسي سيمنز لكل متر عند 25°م. الحد في المثال افتراضي.">Electrical conductivity (EC) indicates dissolved salts. All EC values are in dS/m at 25°C. The limit is an example.</p>
+   </details>
+   <div class="line"></div>
+   <h3 data-ar="المقارنة مع قرار الليلة">Compare with Night decision</h3>
+   <p class="small" id="forecastNote"></p>
+   <button class="wide" id="liwa" data-ar="تطبيق مستوى الخزان المتوقع">Use forecast tank level</button>
+   <button class="wide" id="restore" hidden data-ar="استعادة قراءة التحقق">Restore checkpoint</button>
+  </section>
+  <section class="outcomes">
+   <div class="lead" id="lead" aria-live="polite">
+    <div class="eyebrow" id="status"></div>
+    <h2 id="result"></h2>
+    <p id="explain"></p>
+    <div class="bottomline" id="call"></div>
+   </div>
+   <article class="panel offer" id="cost">
+    <div class="row"><div class="eyebrow" data-ar="تكلفة الدفعة  /  أسعار افتراضية">Batch cost  /  Example prices</div><button id="discount"></button></div>
+    <h2 id="verdict" aria-live="polite"></h2>
+    <div class="quotes">
+     <div id="quoteA"><span data-ar="مع الخلط">With well water</span><strong id="blendPrice"></strong><small id="blendVolume"></small></div>
+     <div id="quoteB"><span data-ar="دون مياه البئر">Without well water</span><strong id="plainPrice"></strong><small id="plainVolume"></small></div>
+    </div>
+    <p id="threshold"></p>
+    <p id="availability" hidden></p>
+    <details id="priceEdit">
+     <summary data-ar="عدّل أسعار التجربة">Edit example prices</summary>
+     <div id="rates"></div>
+     <p class="small" data-ar="نقارن تكلفة توفير الكمية الناقصة مع حماية الاحتياطي في الحالتين. المخزون الحالي مدفوع التكلفة. يفترض النموذج أن توصيلية المياه الإضافية تساوي توصيلية الخزان. تُضاف رسوم التوصيل مرة واحدة عند الطلب، ورسوم الخلط عند استخدام ماء البئر فقط. تظل تكلفة تشغيل المولّد منفصلة.">Each option protects the same reserve. Stored water is already paid for. Extra water has the same EC as the tank. A delivery fee applies once if any water is bought. Mixing is charged only when well water is used. The earlier generator run is a separate cost.</p>
+    </details>
+   </article>
+   <article class="panel batch">
+    <div class="row"><h2 id="batchTitle"></h2><span class="readout" id="ec"></span></div>
+    <div class="bar" id="mix" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="amounts">
+      <div><span data-ar="من الخزان">From tank</span><strong id="fresh"></strong></div>
+      <div><span data-ar="من البئر">From well</span><strong id="well"></strong></div>
+      <div><span data-ar="نقص الدفعة">Batch shortfall</span><strong id="backup"></strong></div>
+    </div>
+    <p id="recipe"></p>
+   </article>
+   <div class="pair results">
+    <div class="panel"><span data-ar="دفعة ممكنة بالمخزون الحالي">Possible batch now</span><strong id="possible"></strong><p id="availableWhy"></p></div>
+    <div class="panel"><span data-ar="أعلى توصيلية ممكنة للبئر">Highest well EC for a full batch</span><strong id="boundary"></strong><p id="limitWhy"></p></div>
+   </div>
+  </section>
+ </div>
+ <article class="panel sample" id="sample">
+  <div class="row"><div><div class="eyebrow" data-ar="تجربة اختيارية  /  فحص بالعدّاد">Optional experiment  /  Meter check</div>
+  <h2 data-ar="هل تطابق عيّنة من 600 مل تقدير غيث؟">Does a 600 mL sample match the estimate?</h2></div>
+  <button id="export" data-ar="حفظ سجل التجربة">Save trial record</button></div>
+  <div class="sampleGrid">
+   <div><p id="mini"></p><p class="small" data-ar="سجّل توصيلية المصدرين أولاً. استخدم عينات منفصلة عن المخزون المحمي وجهازاً مُعايراً مع تعويض درجة الحرارة. اختبر العينة منفصلة عن مياه الريّ.">Measure both sources first. Use separate bench samples and a calibrated, temperature compensated EC meter. Keep the test water separate from the irrigation supply.</p></div>
+   <div><label for="measured" data-ar="قراءة العينة (ديسي سيمنز/م)">Sample EC reading (dS/m)</label>
+    <div class="entry"><input type="number" id="measured" min=".001" max="100" step="any" inputmode="decimal" placeholder="0.00"><button id="clear" data-ar="مسح">Clear</button></div>
+    <p role="status" id="testResult"></p></div>
+  </div>
+ </article>
+ <div class="panel about">
+  <h2 data-ar="ما الذي يوضحه هذا الاختبار؟">What does the test establish?</h2>
+  <p data-ar="نقدّر توصيلية الخليط بمتوسط توصيلية المصدرين مرجّحاً بالحجم. لا يزيل الخلط الملح. التوصيلية وحدها لا تثبت صلاحية المياه للري أو الشرب. يلزم فحص كيمياء المياه والتربة والصرف واحتياجات المحصول مع مختص.">The estimate weights each source’s EC by its volume. Mixing dilutes salts without removing them. EC alone cannot establish irrigation or drinking water suitability. A field trial needs a specialist to check water chemistry, soil, drainage and crop requirements.</p>
+  <details><summary data-ar="الحساب والمراجع">Calculation and sources</summary>
+   <p id="method"></p>
+   <p data-ar="الحجم باللتر والتكلفة بالدرهم في نموذج صغير. تخص تكلفة التوقعات الليلية الكهرباء. وللدفعة أسعار افتراضية مستقلة. لا يفترض النموذج حصاداً لاحقاً أو دفعاً أو إرسال طلبات. لا نعدّ مياه البئر إنتاجاً جديداً ولا نزعم توفير رحلة صهريج.">Volumes represent a small demonstration. The night forecast covers electricity. Batch costs use separate example prices. The calculation assumes no further harvest and sends no orders. Well water is existing supply. No tanker trip or farm saving is claimed.</p>
+   <div class="refs"><a href="https://ead.gov.ae/-/media/Project/EAD/EAD/Documents/Resources/Soil-Salinity-Management-Plan.pdf#page=52" target="_blank" rel="noreferrer" data-ar="جنوب ليوا، الجدول 16">Liwa South, Table 16</a><a href="https://www.fao.org/4/T0234E/T0234E03.htm" target="_blank" rel="noreferrer" data-ar="الفاو، معادلة الخلط 13">FAO blending equation 13</a>
+   <a href="https://gw-mena.iwmi.org/wp-content/uploads/sites/3/2017/04/Rep.15-Groundwater-governance-in-Liwa-oasis-report_final_cover.pdf" target="_blank" rel="noreferrer" data-ar="دراسة مياه ليوا الجوفية">IWMI study of Liwa groundwater</a>
+   <a href="https://open-meteo.com/" target="_blank" rel="noreferrer" data-ar="بيانات الطقس من أوبن ميتيو">Weather by Open-Meteo</a>
+   <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a></div>
+  </details>
+ </div>
+</main>
+<footer class="wrap"><span dir="ltr">Ghayth &nbsp; غيث</span><span data-ar="فريق وصل  /  الظفرة">Team Wasl  /  Al Dhafra</span></footer>
+<script src="../model.js"></script><script src="../snapshot.js"></script><script src="../decision/night.js"></script>
+<script src="blend.js"></script><script src="ui.js"></script>
+</body></html>

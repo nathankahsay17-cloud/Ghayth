@@ -52,7 +52,7 @@ function showMap(){
 }
 function drawOverview(){
  const p=plans[current],s=sites[current],c=profile(s),h=p.hours[0];statusText();
- el('metrics').innerHTML=metric('Pilot grid',sites.length,'sites','Farm, eco-camp and reserve','grid')+metric('Planned harvest',format(total('liters')),'L','Forecast across all sites','drop')+metric('Solar contribution',format(total('solar')),'kWh','Coincident PV energy','sun')+metric('Grid electricity',format(total('cost'),2),'AED','Modeled plan cost','wallet');
+ el('metrics').innerHTML=metric('Pilot grid',sites.length,'sites','Farm, desert camp and reserve','grid')+metric('Planned harvest',format(total('liters')),'L','Forecast across all sites','drop')+metric('Solar contribution',format(total('solar')),'kWh','Coincident PV energy','sun')+metric('Grid electricity',format(total('cost'),2),'AED','Modeled plan cost','wallet');
  el('sites').innerHTML=sites.map((s,i)=>'<button type="button" class="pick '+(i===current?'selected':'')+'" data-site="'+i+'" aria-pressed="'+(i===current)+'"><span class="sym '+(i===1?'gold':'')+'">'+icon(icons[i])+'</span><span><strong>'+esc(s.name)+'</strong><small>'+esc(s.kind)+'</small></span><span class="end">'+format(plans[i].liters)+' L</span></button>').join('');
  el('source-note').textContent=srcLabel[source]+' · '+new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Dubai',hourCycle:'h23'}).format(new Date(fetchedAt))+' UAE. Three illustrative pilot sites.';
  el('site-name').textContent=s.name;el('site-place').textContent=s.place+' · '+s.lat.toFixed(2)+'° N, '+s.lon.toFixed(2)+'° E';el('site-period').textContent=p.hours.length+' h forecast';
@@ -90,7 +90,7 @@ function drawLedger(){
  el('export-meter').disabled=records.length===0;
  const sum=k=>plans.reduce((n,p)=>n+p.impact[k],0);
  const row=(k,v)=>'<dt>'+k+'</dt><dd>'+v+'</dd>';
- el('transport').innerHTML='<dl class="twoline">'+row('Planned supply substitution',format(sum('replacedLiters'))+' L')+row('Tanker-load equivalents',format(sum('equivalentTrips'),5))+row('Diesel baseline',format(sum('baselineKg'),3)+' kg CO₂')+row('Grid electricity estimate',format(sum('gridKg'),3)+' kg CO₂')+row('Net operational difference',format(sum('netKg'),3)+' kg CO₂')+'</dl><p class="note gold">A negative value means generation uses more operational CO₂ than the estimated delivery baseline. Fractional loads represent water volume. Certified credits require independent verification.</p>';
+ el('transport').innerHTML='<dl class="twoline">'+row('Planned supply substitution',format(sum('replacedLiters'))+' L')+row('Equivalent tanker loads',format(sum('equivalentTrips'),5))+row('Diesel baseline',format(sum('baselineKg'),3)+' kg CO₂')+row('Grid electricity estimate',format(sum('gridKg'),3)+' kg CO₂')+row('Net operational difference',format(sum('netKg'),3)+' kg CO₂')+'</dl><p class="note gold">A negative value means generation uses more operational CO₂ than the estimated delivery baseline. Fractional loads represent water volume. Certified credits require independent verification.</p>';
 }
 function openMeter(){el('meter-form').reset();el('meter-site').value=String(current);el('meter-error').hidden=true;el('meter-modal').showModal();}
 el('meter-form').addEventListener('submit',e=>{

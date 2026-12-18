@@ -149,7 +149,7 @@ test('Account state, optimistic updates, bill extraction and advisor fields',asy
  form.set('file',new Blob(['%PDF-1.7 example'],{type:'application/pdf'}),'example.pdf');
  assert.equal((await r('bill',form)).tariff,.25);assert.deepEqual((await r('state')).state,state);
 });
-test('Telemetry token lifecycle, data quality, low-reserve warning and live forecast briefing with test services',async t=>{
+test('Telemetry token lifecycle, data quality, warning about a low reserve and live forecast briefing with test services',async t=>{
  const {request:r,client,sent,link,flush,receive}=await instance(t,{...wa,OPENAI_API_KEY:'mock'});
  const gateway=client();await r('account',identity);await link();
  await r('state',{revision:0,state:{prefs:{liwa:{sensor:true,monitor:true}}}});
