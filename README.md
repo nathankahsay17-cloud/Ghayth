@@ -6,9 +6,9 @@ A grower in Liwa has AED 2 for electricity and needs 10 litres by 8 am. Can the 
 
 Ghayth helps growers plan when to collect water from the air, how much to hold in reserve and whether the well water can be mixed into the morning irrigation supply.
 
-<a href="https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/guide.html?lang=en"><img src="readme-video.jpg" width="100%" alt="Play the Ghayth walkthrough"></a>
+<a href="https://www.youtube.com/watch?v=7fUi-uViWzs"><img src="readme-video.jpg" width="100%" alt="Play the Ghayth walkthrough"></a>
 
-**[▶ Watch the walkthrough · 5:09](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/guide.html?lang=en)** · [Arabic captions](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/guide.html?lang=ar) · [Download the MP4](dist/media/walkthrough.mp4?raw=true)
+**[▶ Watch the walkthrough · 5:09](https://www.youtube.com/watch?v=7fUi-uViWzs)** · [Arabic captions](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/guide.html?lang=ar) · [Download the MP4](dist/media/walkthrough.mp4?raw=true)
 
 **[Try Ghayth](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/index.html?lang=en)** · [جرّب غيث بالعربية](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/index.html?lang=ar) · [Run locally](#run-locally) · [Changes since Milestone 3](#changes-since-milestone-3)
 
