@@ -2,7 +2,7 @@
 
 [Open the tanker planner](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/index.html?lang=en#scenarios) · [افتح مخطط الصهريج](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/index.html?lang=ar#scenarios) · [Watch the demonstration](https://www.youtube.com/watch?v=7fUi-uViWzs&t=61s)
 
-## What the team heard
+## The issues
 
 University professors and students tried the tanker planner. Team Wasl’s Milestone 3 notes describe how easy it was to miss the latest call time while changing the delivery time on a phone.
 
