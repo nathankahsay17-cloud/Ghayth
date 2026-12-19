@@ -10,7 +10,7 @@ Ghayth helps growers plan when to collect water from the air, how much to hold i
 
 **[▶ Watch the walkthrough · 5:09](https://www.youtube.com/watch?v=7fUi-uViWzs)** · [Arabic captions](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/guide.html?lang=ar) · [Download the MP4](dist/media/walkthrough.mp4?raw=true)
 
-**[Try Ghayth](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/index.html?lang=en)** · [جرّب غيث بالعربية](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/index.html?lang=ar) · [Run locally](#run-locally) · [Changes since Milestone 3](#changes-since-milestone-3)
+**[Try Ghayth](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/index.html?lang=en)** · [جرّب غيث بالعربية](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/index.html?lang=ar) · [User testing and screenshots](usability/README.md) · [Run locally](#run-locally) · [Changes since Milestone 3](#changes-since-milestone-3)
 
 The guest demo uses a saved forecast and needs no account or API key. If the preview host shows a notice, select **Open the page**. The film uses simulated AI responses, sample readings and an illustrated WhatsApp exchange.
 
@@ -18,7 +18,7 @@ The guest demo uses a saved forecast and needs no account or API key. If the pre
 
 Open **Water scenarios** and select **Simulate a dry night**. The tank reaches its reserve at 8 am. Change delivery time from six hours to four. The latest call moves from **2 am to 4 am**.
 
-A university professor and two students tried the tanker planner. On a phone, the deadline was easy to miss. The latest call time now sits beside the delivery slider and changes as the user moves it.
+University professors and students tried the tanker planner. On a phone, the deadline was easy to miss. The latest call time now sits beside the delivery slider and changes as the user moves it.
 
 ## Is it worth mixing in well water?
 
