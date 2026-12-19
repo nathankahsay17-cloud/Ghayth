@@ -24,7 +24,7 @@ The guest demo uses a saved forecast and needs no account or API key. If the pre
 
 <img src="docs/tank-monitor.webp" alt="Team Wasl’s Uno R3 compatible board wired to the two round transducers of the HC-SR04 module" width="420">
 
-**Team Wasl assembled, programmed and calibrated this monitor for Ghayth.** The monitor gave good readings in our bench check. The parts cost an estimated **AED 48** for a board compatible with the Uno R3, an ultrasonic sensor and a set of jumper wires. Only four wires are needed. The sensor sits above the water. The grower can try the monitor with a USB cable and a computer, without replacing the tank or buying a subscription.
+**Our team assembled, programmed and calibrated this monitor for Ghayth.** The monitor gave good readings in our bench check. The parts cost an estimated **AED 48** for a board compatible with the Uno R3, an ultrasonic sensor and a set of jumper wires. Only four wires are needed. The sensor sits above the water. The grower can try the monitor with a USB cable and a computer, without replacing the tank or buying a subscription.
 
 Our firmware checks five echoes and sends a stable distance to the browser. The grower records the empty gap and the gap at a known fill volume. Ghayth converts the next reading to litres and calculates how long the farm can wait while protecting its reserve. The grower can save each decision as a PDF or CSV report.
 
