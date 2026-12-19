@@ -8,7 +8,7 @@ Use Node.js 24, or another release from 22.13 onwards that includes SQLite. On m
 node server/local.mjs
 ~~~
 
-The repository includes the walkthrough, English and Arabic captions, map tiles and sample media. Run `npm run check:media` to verify the files against `server/assets.json`.
+[Watch the walkthrough on YouTube · 6:36](https://www.youtube.com/watch?v=xrVvm5fr-qY) or open `dist/guide.html` for the offline player. The repository includes English and Arabic captions, map tiles and sample media. Run `npm run check:media` to verify the files against `server/assets.json`.
 
 Open [http://127.0.0.1:4173/](http://127.0.0.1:4173/) and leave the terminal running. The guest demo also works from a local file or a static site. Accounts and API requests require the Node server to serve the app.
 
@@ -62,6 +62,8 @@ npm test
 The tests run against temporary databases without live API keys. For mobile testing, check both Arabic and English on the devices people will use.
 
 ## Field setup
+
+For a local USB monitor, follow [the Uno setup and calibration guide](tank-monitor.md). The board reports distance. The browser sends only the estimated tank volume and the timestamp on request. The broader example below is for a separate gateway with multiple sensors.
 
 Create a farm account and save a profile for the selected site. **Farm assistant → Devices & alerts** creates a unique credential that lets one gateway submit readings for a single site. Copy it immediately to the gateway's secret store. Send a JSON HTTPS POST to **/api/telemetry** with the Authorization header set to Bearer followed by a space and your device token. Use **Content-Type** set to **application/json**.
 

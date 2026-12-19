@@ -18,299 +18,395 @@ plan when to collect water from the air
 00:00:14.731 --> 00:00:16.916
 and how much to use for irrigation.
 
-00:00:18.446 --> 00:00:20.104
-Before he starts the generator,
-
-00:00:20.532 --> 00:00:22.794
-the grower can see what the next harvest
-
-00:00:22.808 --> 00:00:25.223
-is likely to add to his electricity bill.
-
-00:00:25.747 --> 00:00:29.158
-In this Liwa example, changing the hours
-
-00:00:29.208 --> 00:00:32.477
-cuts the estimated grid charge by nearly a third.
-
-00:00:33.347 --> 00:00:36.932
-Suppose he needs ten litres by eight in the morning.
-
-00:00:36.967 --> 00:00:38.682
-Can he do it for two dirhams?
-
-00:00:38.717 --> 00:00:40.722
-He asks the farm assistant.
-
-00:00:40.757 --> 00:00:43.332
-AI picks out the farm, the target,
-
-00:00:43.367 --> 00:00:45.292
-the deadline and the budget.
-
-00:00:45.327 --> 00:00:47.932
-The water model then checks the forecast.
-
-00:00:47.967 --> 00:00:50.562
-By eight, he’s over a litre short.
-
-00:00:50.597 --> 00:00:54.282
-He can spend another 37 fils to reach his target.
-
-00:00:54.317 --> 00:00:56.142
-Or, if the palms can wait,
-
-00:00:56.177 --> 00:00:58.422
-he can collect all ten litres by ten
-
-00:00:58.457 --> 00:01:00.447
-and stay within budget.
-
-00:01:00.978 --> 00:01:02.698
-Simulate a dry night.
-
-00:01:02.710 --> 00:01:06.118
-If the tank reaches its reserve at eight in the morning,
-
-00:01:06.236 --> 00:01:09.643
-six hours for delivery means calling by two.
-
-00:01:10.378 --> 00:01:13.479
-Change the delivery time and the deadline moves.
-
-00:01:14.965 --> 00:01:18.200
-What if the water level drops while he’s away?
-
-00:01:18.235 --> 00:01:22.240
-Here, a test reading takes the tank below its reserve.
-
-00:01:22.275 --> 00:01:24.530
-With a sensor and WhatsApp connected,
-
-00:01:24.565 --> 00:01:27.090
-he can get an alert on his phone.
-
-00:01:27.125 --> 00:01:29.320
-He can even ask for an update by voice,
-
-00:01:29.355 --> 00:01:31.113
-in Arabic or English.
-
-00:01:31.561 --> 00:01:33.375
+00:00:17.936 --> 00:00:19.750
 At this Liwa date farm,
 
-00:01:33.594 --> 00:01:36.895
+00:00:19.969 --> 00:00:23.270
 the operator checks the hourly weather forecast.
 
-00:01:37.476 --> 00:01:40.209
+00:00:23.851 --> 00:00:26.584
 When humidity rises, the same unit
 
-00:01:40.219 --> 00:01:42.657
+00:00:26.594 --> 00:00:29.032
 can collect more water per hour.
 
-00:01:43.412 --> 00:01:46.018
+00:00:29.787 --> 00:00:32.393
 The hourly weather comes from Open-Meteo,
 
-00:01:46.257 --> 00:01:49.478
+00:00:32.632 --> 00:00:35.853
 for the farm’s coordinates near Mezaira’a in Liwa.
 
-00:01:49.954 --> 00:01:53.603
+00:00:36.329 --> 00:00:39.978
 This example uses the forecast saved on December eighth.
 
-00:01:53.937 --> 00:01:57.680
+00:00:40.312 --> 00:00:44.055
 Temperature, humidity and dew point help predict the harvest.
 
-00:01:58.205 --> 00:02:01.711
+00:00:44.580 --> 00:00:48.086
 Forecast sunlight helps estimate how much electricity
 
-00:02:01.760 --> 00:02:03.892
+00:00:48.135 --> 00:00:50.267
 the farm’s solar panels can supply.
 
-00:02:05.090 --> 00:02:08.026
-The planner compares electricity cost per litre
-
-00:02:08.036 --> 00:02:10.464
-and fits the cheapest hours
-
-00:02:10.474 --> 00:02:12.659
-around the space left in the tank.
-
-00:02:14.263 --> 00:02:16.030
-It then estimates how much water
-
-00:02:16.040 --> 00:02:19.749
-the farm can release to the palms while keeping a reserve.
-
-00:02:20.610 --> 00:02:22.460
-But what if the well is too salty?
-
-00:02:22.870 --> 00:02:25.750
-In this small trial, two litres from the tank
-
-00:02:25.790 --> 00:02:28.260
-and four from the well meet the salinity target.
-
-00:02:28.710 --> 00:02:30.460
-Now select Liwa South.
-
-00:02:31.130 --> 00:02:33.300
-The Environment Agency in Abu Dhabi
-
-00:02:33.320 --> 00:02:35.340
-recorded a much higher salt level here.
-
-00:02:35.860 --> 00:02:37.720
-To make the same six litres,
-
-00:02:37.740 --> 00:02:40.300
-the grower needs another 3.17 litres
-
-00:02:40.320 --> 00:02:42.210
-of lower salinity water.
-
-00:02:42.760 --> 00:02:45.390
-With six hours for delivery and a safety margin,
-
-00:02:45.420 --> 00:02:48.590
-it’s time to check backup supplies at half past midnight.
-
-00:02:49.050 --> 00:02:50.760
-At our example prices,
-
-00:02:50.780 --> 00:02:53.910
-skipping the well costs 17 fils less.
-
-00:02:54.410 --> 00:02:56.410
-Lower the mixing fee to 50 fils,
-
-00:02:56.440 --> 00:02:58.120
-and blending becomes cheaper.
-
-00:02:58.850 --> 00:03:01.090
-The grower can then test a small sample
-
-00:03:01.120 --> 00:03:03.560
-and compare the meter reading with the prediction.
-
-00:03:04.670 --> 00:03:08.176
+00:00:51.045 --> 00:00:54.551
 The farmer enters his generator settings and electricity rate.
 
-00:03:08.510 --> 00:03:11.589
+00:00:54.885 --> 00:00:57.964
 Here we use 28 fils per kWh.
 
-00:03:12.243 --> 00:03:14.048
+00:00:58.618 --> 00:01:00.423
 He can also upload a copy of his bill
 
-00:03:14.083 --> 00:03:16.108
+00:01:00.458 --> 00:01:02.483
 with his personal details covered.
 
-00:03:16.143 --> 00:03:19.968
+00:01:02.518 --> 00:01:06.343
 AI reads the electricity charge and the units used.
 
-00:03:20.003 --> 00:03:21.948
+00:01:06.378 --> 00:01:08.323
 He checks the rate, then decides
 
-00:03:21.983 --> 00:03:24.238
+00:01:08.358 --> 00:01:10.613
 whether to apply it to this farm.
 
-00:03:24.558 --> 00:03:28.100
+00:01:11.571 --> 00:01:13.229
+Before he starts the generator,
+
+00:01:13.657 --> 00:01:15.919
+the grower can see what the next harvest
+
+00:01:15.933 --> 00:01:18.348
+is likely to add to his electricity bill.
+
+00:01:18.872 --> 00:01:22.283
+In this Liwa example, changing the hours
+
+00:01:22.333 --> 00:01:25.602
+cuts the estimated grid charge by nearly a third.
+
+00:01:26.016 --> 00:01:29.558
 A fixed timer from eight at night to four in the morning
 
-00:03:28.114 --> 00:03:32.189
+00:01:29.572 --> 00:01:33.647
 would cost AED 2.69 in grid power.
 
-00:03:32.570 --> 00:03:35.033
+00:01:34.028 --> 00:01:36.491
 Ghayth chooses eight hours for the same machine.
 
-00:03:35.729 --> 00:03:39.710
+00:01:37.187 --> 00:01:41.168
 It projects AED 1.85 for grid power,
 
-00:03:39.854 --> 00:03:42.364
+00:01:41.312 --> 00:01:43.822
 and over a litre more water for the farm.
 
-00:03:43.323 --> 00:03:46.293
+00:01:45.097 --> 00:01:48.682
+Suppose he needs ten litres by eight in the morning.
+
+00:01:48.717 --> 00:01:50.432
+Can he do it for two dirhams?
+
+00:01:50.467 --> 00:01:52.472
+He asks the farm assistant.
+
+00:01:52.507 --> 00:01:55.082
+AI picks out the farm, the target,
+
+00:01:55.117 --> 00:01:57.042
+the deadline and the budget.
+
+00:01:57.077 --> 00:01:59.682
+The water model then checks the forecast.
+
+00:01:59.717 --> 00:02:02.312
+By eight, he’s over a litre short.
+
+00:02:02.347 --> 00:02:06.032
+He can spend another 37 fils to reach his target.
+
+00:02:06.067 --> 00:02:07.892
+Or, if the palms can wait,
+
+00:02:07.927 --> 00:02:10.172
+he can collect all ten litres by ten
+
+00:02:10.207 --> 00:02:12.197
+and stay within budget.
+
+00:02:13.257 --> 00:02:16.193
+The planner compares electricity cost per litre
+
+00:02:16.203 --> 00:02:18.631
+and fits the cheapest hours
+
+00:02:18.641 --> 00:02:20.826
+around the space left in the tank.
+
+00:02:22.430 --> 00:02:24.197
+It then estimates how much water
+
+00:02:24.207 --> 00:02:27.916
+the farm can release to the palms while keeping a reserve.
+
+00:02:28.777 --> 00:02:30.627
+But what if the well is too salty?
+
+00:02:31.037 --> 00:02:33.917
+In this small trial, two litres from the tank
+
+00:02:33.957 --> 00:02:36.427
+and four from the well meet the salinity target.
+
+00:02:36.877 --> 00:02:38.627
+Now select Liwa South.
+
+00:02:39.297 --> 00:02:41.467
+The Environment Agency in Abu Dhabi
+
+00:02:41.487 --> 00:02:43.507
+recorded a much higher salt level here.
+
+00:02:44.027 --> 00:02:45.887
+To make the same six litres,
+
+00:02:45.907 --> 00:02:48.467
+the grower needs another 3.17 litres
+
+00:02:48.487 --> 00:02:50.377
+of lower salinity water.
+
+00:02:50.927 --> 00:02:53.557
+With six hours for delivery and a safety margin,
+
+00:02:53.587 --> 00:02:56.757
+it’s time to check backup supplies at half past midnight.
+
+00:02:57.217 --> 00:02:58.927
+At our example prices,
+
+00:02:58.947 --> 00:03:02.077
+skipping the well costs 17 fils less.
+
+00:03:02.577 --> 00:03:04.577
+Lower the mixing fee to 50 fils,
+
+00:03:04.607 --> 00:03:06.287
+and blending becomes cheaper.
+
+00:03:07.017 --> 00:03:09.257
+The grower can then test a small sample
+
+00:03:09.287 --> 00:03:11.727
+and compare the meter reading with the prediction.
+
+00:03:12.728 --> 00:03:14.448
+Simulate a dry night.
+
+00:03:14.460 --> 00:03:17.868
+If the tank reaches its reserve at eight in the morning,
+
+00:03:17.986 --> 00:03:21.393
+six hours for delivery means calling by two.
+
+00:03:22.128 --> 00:03:25.229
+Change the delivery time and the deadline moves.
+
+00:03:26.450 --> 00:03:28.870
+On a phone, professors and students
+
+00:03:28.900 --> 00:03:31.000
+found that deadline easy to miss.
+
+00:03:31.350 --> 00:03:33.540
+So we put it right beside the slider.
+
+00:03:34.500 --> 00:03:37.150
+But how much water is actually in the tank?
+
+00:03:37.540 --> 00:03:39.780
+We connected an ultrasonic sensor
+
+00:03:39.800 --> 00:03:42.890
+to an Arduino compatible board with just four wires.
+
+00:03:43.410 --> 00:03:46.000
+The parts come to about 48 dirhams.
+
+00:03:46.730 --> 00:03:49.510
+Our team programmed the monitor to work with Ghayth,
+
+00:03:49.530 --> 00:03:51.460
+and calibrated it on the bench.
+
+00:03:51.930 --> 00:03:53.980
+It measures the gap above the water.
+
+00:03:54.010 --> 00:03:56.730
+The app converts that distance into litres.
+
+00:03:57.370 --> 00:04:01.140
+In this example, three litres give the grower time to wait.
+
+00:04:01.590 --> 00:04:04.730
+Take one litre away, and he needs backup now.
+
+00:04:05.330 --> 00:04:08.670
+He can save both readings and the advice in a report.
+
+00:04:09.670 --> 00:04:11.460
+How does that help the farm assistant?
+
+00:04:11.860 --> 00:04:14.850
+The grower sends a fresh tank reading from the monitor.
+
+00:04:15.260 --> 00:04:19.040
+When he asks a question, the AI interprets his request.
+
+00:04:19.440 --> 00:04:21.510
+The planner combines the available water
+
+00:04:21.530 --> 00:04:23.520
+with the forecast and delivery time
+
+00:04:23.540 --> 00:04:25.360
+to work out when he needs to act.
+
+00:04:26.560 --> 00:04:28.830
+Now take a simulated night in Liwa.
+
+00:04:29.260 --> 00:04:31.390
+If the generator collects nothing,
+
+00:04:31.410 --> 00:04:32.970
+the tank will reach its reserve
+
+00:04:32.990 --> 00:04:34.370
+at seven in the morning.
+
+00:04:34.990 --> 00:04:36.770
+Our planner works backwards,
+
+00:04:36.790 --> 00:04:38.610
+allowing six hours for delivery
+
+00:04:38.630 --> 00:04:40.310
+and thirty minutes for safety.
+
+00:04:40.380 --> 00:04:42.900
+So the grower checks at half past midnight.
+
+00:04:43.430 --> 00:04:45.670
+If the harvest matches the forecast,
+
+00:04:45.690 --> 00:04:47.780
+he has enough water until eight.
+
+00:04:48.510 --> 00:04:50.150
+But if nothing was collected,
+
+00:04:50.170 --> 00:04:52.630
+he needs to call the tanker now.
+
+00:04:53.715 --> 00:04:56.950
+What if the water level drops while he’s away?
+
+00:04:56.985 --> 00:05:00.990
+Here, a test reading takes the tank below its reserve.
+
+00:05:01.025 --> 00:05:03.280
+With a sensor and WhatsApp connected,
+
+00:05:03.315 --> 00:05:05.840
+he can get an alert on his phone.
+
+00:05:05.875 --> 00:05:08.070
+He can even ask for an update by voice,
+
+00:05:08.105 --> 00:05:09.863
+in Arabic or English.
+
+00:05:10.323 --> 00:05:13.293
 What if he needs ten litres every day?
 
-00:03:46.343 --> 00:03:48.393
+00:05:13.343 --> 00:05:15.393
 He can compare the cheaper schedule
 
-00:03:48.413 --> 00:03:51.013
+00:05:15.413 --> 00:05:18.013
 with a plan that uses two weather forecasts
 
-00:03:51.033 --> 00:03:53.063
+00:05:18.033 --> 00:05:20.063
 to prioritise that target.
 
-00:03:53.353 --> 00:03:55.633
+00:05:20.353 --> 00:05:22.633
 Over 62 simulated days,
 
-00:03:55.683 --> 00:03:57.753
+00:05:22.683 --> 00:05:24.753
 the second plan cut the shortfall
 
-00:03:57.773 --> 00:04:00.073
+00:05:24.773 --> 00:05:27.073
 by almost forty litres.
 
-00:04:00.213 --> 00:04:03.903
+00:05:27.213 --> 00:05:30.903
 The extra electricity cost about 25 dirhams.
 
-00:04:04.565 --> 00:04:07.769
+00:05:31.565 --> 00:05:34.769
 Now place one spare generator on the map.
 
-00:04:07.963 --> 00:04:11.374
+00:05:34.963 --> 00:05:38.374
 Compare the extra litres a farm, reserve,
 
-00:04:11.386 --> 00:04:13.466
+00:05:38.386 --> 00:05:40.466
 or camp could actually use.
 
-00:04:14.405 --> 00:04:17.966
+00:05:41.405 --> 00:05:44.966
 Fill the recommended tank and watch the ranking change.
 
-00:04:19.427 --> 00:04:22.839
+00:05:46.427 --> 00:05:49.839
 Finally, test storing daytime solar cooling
 
-00:04:22.851 --> 00:04:24.623
+00:05:49.851 --> 00:05:51.623
 for overnight harvesting.
 
-00:04:24.765 --> 00:04:28.534
+00:05:51.765 --> 00:05:55.534
 Increase storage losses and compare grid electricity
 
-00:04:28.546 --> 00:04:30.164
+00:05:55.546 --> 00:05:57.164
 with direct operation.
 
-00:04:31.756 --> 00:04:35.465
+00:05:58.756 --> 00:06:02.465
 After collection, the operator enters a meter reading.
 
-00:04:36.567 --> 00:04:39.503
+00:06:03.567 --> 00:06:06.503
 This gives the farm a record of actual litres
 
-00:04:39.513 --> 00:04:41.327
+00:06:06.513 --> 00:06:08.327
 to compare with its forecast
 
-00:04:41.342 --> 00:04:44.136
+00:06:08.342 --> 00:06:11.136
 and its estimated tanker savings.
 
-00:04:45.669 --> 00:04:47.914
+00:06:12.669 --> 00:06:14.914
 But how close was the forecast?
 
-00:04:47.949 --> 00:04:50.164
+00:06:14.949 --> 00:06:17.164
 In his account, the grower can compare
 
-00:04:50.199 --> 00:04:51.944
+00:06:17.199 --> 00:06:18.944
 each prediction with the litres
 
-00:04:51.979 --> 00:04:54.164
+00:06:18.979 --> 00:06:21.164
 his machine actually collected.
 
-00:04:54.199 --> 00:04:56.844
+00:06:21.199 --> 00:06:23.844
 In this example, the machine consistently
 
-00:04:56.879 --> 00:04:58.974
+00:06:23.879 --> 00:06:25.974
 produces less than expected.
 
-00:04:59.009 --> 00:05:01.884
+00:06:26.009 --> 00:06:28.884
 After three runs, he can apply a correction.
 
-00:05:01.919 --> 00:05:03.834
+00:06:28.919 --> 00:06:30.834
 The next time he plans a harvest,
 
-00:05:03.869 --> 00:05:06.310
+00:06:30.869 --> 00:06:33.310
 the estimate reflects the performance of his own machine.

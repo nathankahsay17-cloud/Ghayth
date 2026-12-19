@@ -1,6 +1,6 @@
 # Ghayth · Finding the tanker deadline on a phone
 
-[Open the tanker planner](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/index.html?lang=en#scenarios) · [افتح مخطط الصهريج](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/index.html?lang=ar#scenarios) · [Watch the demonstration](https://www.youtube.com/watch?v=7fUi-uViWzs&t=61s)
+[Open the tanker planner](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/index.html?lang=en#scenarios) · [افتح مخطط الصهريج](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/index.html?lang=ar#scenarios) · [Tanker deadline · 3:12](https://www.youtube.com/watch?v=xrVvm5fr-qY&t=192s) · [Phone layout · 3:26](https://www.youtube.com/watch?v=xrVvm5fr-qY&t=206s)
 
 ## The issues
 

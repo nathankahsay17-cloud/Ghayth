@@ -2,6 +2,8 @@
 
 A grower in Liwa wants to protect a 15 L reserve. Running a generator when solar power is available can cost less, but a late harvest can leave the farm short. Ghayth shows when the grower needs a backup plan.
 
+[Tanker decision on YouTube · 3:12](https://www.youtube.com/watch?v=xrVvm5fr-qY&t=192s) · [Daily water target · 5:10](https://www.youtube.com/watch?v=xrVvm5fr-qY&t=310s)
+
 Open `dist/index.html` and select **Water scenarios → Simulate a dry night**. A tank starting at 27 L at 8 pm loses 1 L every hour. With no collection overnight, it reaches the 15 L reserve at 8 am. For a tanker that takes six hours, the latest request time is **2 am**. Change the journey to four hours and the deadline moves to **4 am**. Both times assume a punctual delivery with no safety margin.
 
 ## How much does it cost to reduce the water shortfall?

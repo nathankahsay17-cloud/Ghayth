@@ -1,18 +1,38 @@
 # Ghayth · غيث
 
+**[Judges’ guide · Try the MVP, inspect the data flow and run the checks](JUDGES.md)**
+
 **Team Wasl · Tatweer Environment · Al Dhafra**
 
 A grower in Liwa has AED 2 for electricity and needs 10 litres by 8 am. Can the farm wait for a more humid hour, or does a tanker need to leave now?
 
-Ghayth helps growers plan when to collect water from the air, how much to hold in reserve and whether the well water can be mixed into the morning irrigation supply.
+Ghayth supports water planning from end to end in Arabic and English. A grower can choose when to collect water from the air, check what actually reached the tank and decide whether to request backup. The same balance helps plan morning irrigation.
 
-<a href="https://www.youtube.com/watch?v=7fUi-uViWzs"><img src="readme-video.jpg" width="100%" alt="Play the Ghayth walkthrough"></a>
+<a href="https://www.youtube.com/watch?v=xrVvm5fr-qY"><img src="readme-video.jpg" width="100%" alt="Watch the Ghayth walkthrough on YouTube"></a>
 
-**[▶ Watch the walkthrough · 5:09](https://www.youtube.com/watch?v=7fUi-uViWzs)** · [Arabic captions](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/guide.html?lang=ar) · [Download the MP4](dist/media/walkthrough.mp4?raw=true)
+**[▶ Watch on YouTube · 6:36](https://www.youtube.com/watch?v=xrVvm5fr-qY)** · [Chapter player](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/guide.html?lang=en&v=26) · [Arabic captions](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/guide.html?lang=ar&v=26) · [Download the MP4](dist/media/walkthrough.mp4?raw=true)
 
 **[Try Ghayth](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/index.html?lang=en)** · [جرّب غيث بالعربية](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/index.html?lang=ar) · [User testing and screenshots](usability/README.md) · [Run locally](#run-locally) · [Changes since Milestone 3](#changes-since-milestone-3)
 
-The guest demo uses a saved forecast and needs no account or API key. If the preview host shows a notice, select **Open the page**. The film uses simulated AI responses, sample readings and an illustrated WhatsApp exchange.
+The guest demo uses a saved forecast and needs no account or API key. If the preview host shows a notice, select **Open the page**. The walkthrough shows our assembled monitor. Its numerical examples use simulated readings, sample AI results and an illustrated WhatsApp exchange.
+
+[Liwa forecast · 0:18](https://www.youtube.com/watch?v=xrVvm5fr-qY&t=18s) · [Bill review · 0:58](https://www.youtube.com/watch?v=xrVvm5fr-qY&t=58s) · [AI assistant · 1:45](https://www.youtube.com/watch?v=xrVvm5fr-qY&t=105s) · [Tank monitor · 3:34](https://www.youtube.com/watch?v=xrVvm5fr-qY&t=214s) · [Using a reading · 4:10](https://www.youtube.com/watch?v=xrVvm5fr-qY&t=250s) · [Night decision · 4:26](https://www.youtube.com/watch?v=xrVvm5fr-qY&t=266s)
+
+## How long can the grower wait?
+
+**[Try the tank monitor](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/tank.html?lang=en)** · [جرّب مراقب الخزان](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/tank.html?lang=ar) · [Wiring and calibration](docs/tank-monitor.md) · [Uno firmware](firmware/GhaythTank/GhaythTank.ino)
+
+<img src="docs/tank-monitor.webp" alt="Team Wasl’s Uno R3 compatible board wired to the two round transducers of the HC-SR04 module" width="420">
+
+**Team Wasl assembled, programmed and calibrated this monitor for Ghayth.** The monitor gave good readings in our bench check. The parts cost an estimated **AED 48** for a board compatible with the Uno R3, an ultrasonic sensor and a set of jumper wires. Only four wires are needed. The sensor sits above the water. The grower can try the monitor with a USB cable and a computer, without replacing the tank or buying a subscription.
+
+Our firmware checks five echoes and sends a stable distance to the browser. The grower records the empty gap and the gap at a known fill volume. Ghayth converts the next reading to litres and calculates how long the farm can wait while protecting its reserve. The grower can save each decision as a PDF or CSV report.
+
+**Try one change.** In **Example**, save the 3 L reading and select **Remove 1 L**. Waiting 30 minutes requires 2.75 L under these settings. At 2 L, a normal delivery would arrive too late. Save the new reading to compare both decisions. These litres are simulated.
+
+### How the monitor helps the AI assistant
+
+The grower can send a fresh USB reading to the farm account and copy it into the planner. With AI enabled, the assistant interprets a question such as “When should I call a tanker for Liwa if delivery takes six hours?” The planner uses the tank balance, hourly forecast, farm settings and delivery time to calculate the answer. With WhatsApp configured and alerts enabled, the server can also warn the grower automatically when the reserve is at risk. The grower decides whether to call.
 
 ## When should the grower call?
 
@@ -40,11 +60,13 @@ University professors and students tried the tanker planner. On a phone, the dea
 
 | Feature | What the grower can do |
 | --- | --- |
-| [Farm assistant · 0:33](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/guide.html?chapter=4) | Ask for a volume, budget and deadline. Compare waiting with spending more. |
-| [Tanker timing · 1:01](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/guide.html?chapter=5) | Adjust delivery time and see the deadline beside the control on a phone. |
+| [Tank monitor · 3:34](https://www.youtube.com/watch?v=xrVvm5fr-qY&t=214s) | Measure the gap over USB, convert it to litres and compare two decisions in a report. |
+| [Connected planning · 4:10](https://www.youtube.com/watch?v=xrVvm5fr-qY&t=250s) | Send a reading to the farm account and use the latest balance when asking about backup. |
+| [Farm assistant · 1:45](https://www.youtube.com/watch?v=xrVvm5fr-qY&t=105s) | Ask for a volume, budget and deadline. Compare waiting with spending more. |
+| [Tanker timing · 3:12](https://www.youtube.com/watch?v=xrVvm5fr-qY&t=192s) | Adjust delivery time and see the deadline beside the control on a phone. |
 | [Night decision](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/decision/index.html) | Try a dry night or enter a tank level and electricity reading. Carry the tank balance into the morning salinity check. |
-| [Liwa South · 2:20](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/guide.html?chapter=11) | Compare mixing and replacement costs, check a small sample and save a trial record. |
-| [Daily water target · 3:43](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/guide.html?chapter=14) | Compare five schedules over 62 days. |
+| [Liwa South · 2:28](https://www.youtube.com/watch?v=xrVvm5fr-qY&t=148s) | Compare mixing and replacement costs, check a small sample and save a trial record. |
+| [Daily water target · 5:10](https://www.youtube.com/watch?v=xrVvm5fr-qY&t=310s) | Compare five schedules over 62 days. |
 
 [Watch the night decision](docs/Ghayth_Night_Demo.mp4?raw=true). In this separate example, the cheapest hour starts too late to check the harvest before the tanker deadline. Running earlier costs about AED 0.67. Select **No water collected** to see the backup decision at 00:30.
 
@@ -76,6 +98,8 @@ The server also starts with `node server/local.mjs`. All dependencies are includ
 
 | Feature | Requirements |
 | --- | --- |
+| Try the tank report | Open `dist/tank.html` in a browser. Example mode needs no equipment. |
+| Measure a tank | Uno R3 with the included firmware, HC-SR04, a USB data cable and desktop Chrome |
 | Plan a harvest, simulate a dry night and compare sites | Guest preview with the saved forecast |
 | Save farm profiles, record readings and calibrate estimates across devices | Node server and an account on that server |
 | Update hourly weather | Internet access to Open-Meteo |
@@ -244,7 +268,11 @@ The browser and server use [Open-Meteo](https://open-meteo.com/en/docs) at `http
 
 ## Tank readings
 
-The guest demo lets you move the tank slider in **Farm assistant → Devices & alerts**. A server can also accept readings through the [telemetry API](docs/setup.md#field-setup). This connection is optional. The night planner uses manual entries and simulated values.
+Open **Farm assistant → Devices & alerts → Open tank monitor**. The monitor runs in a separate tab. **Example** and **Manual** keep readings in the browser. USB mode works with the [Uno sketch and setup instructions](docs/tank-monitor.md). The monitor can run offline.
+
+For a connected test, run `npm start`, sign in on [local Ghayth](http://127.0.0.1:4173/) and create a device token for the farm. In the [local monitor](http://127.0.0.1:4173/tank.html), connect and calibrate the USB device. Under **Send one reading to local Ghayth**, enter the token and press **Send current reading**. Only the litres and timestamp go to the [telemetry API](docs/setup.md#field-setup). Each upload requires a click.
+
+In **Devices & alerts**, select **Refresh** and **Copy tank level into planner** within 15 minutes. For connected WhatsApp briefings, choose **Use fresh tank readings in WhatsApp forecasts**. Enable **Alert on low readings** and save the rules for automatic alerts. A hosted server needs a gateway sending readings to that same account. The separate night planner accepts an entered tank balance or a simulation.
 
 <details>
 <summary><strong>API reference and request limits</strong></summary>
@@ -297,4 +325,4 @@ The media check compares the bundled files with `server/assets.json`. The tests 
 
 </details>
 
-[More setup and maintenance details](docs/setup.md) · [Back to the film](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/guide.html)
+[More setup and maintenance details](docs/setup.md) · [Watch on YouTube](https://www.youtube.com/watch?v=xrVvm5fr-qY)

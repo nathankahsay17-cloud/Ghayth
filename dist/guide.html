@@ -11,6 +11,8 @@
 .guide video{display:block;width:100%;height:auto;background:#132e28;border-radius:12px;scroll-margin-top:10px}
 .guide h1{font-size:clamp(1.85rem,4vw,2.5rem);margin:22px 0 10px}.guide h2{font-size:1.26rem;margin:22px 0 12px}
 .guide p{font-size:1rem;line-height:1.55;color:var(--sub);max-width:86ch;margin:6px 0 18px}
+.guide .film-heading{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;margin:22px 0 12px}
+.guide .film-heading h1{margin:0}
 .guide .length{font-size:.88rem;display:inline-block;font-variant-numeric:tabular-nums;background:#e8ede4;color:#245343;letter-spacing:.01em;padding:6px 10px;border-radius:6px;vertical-align:middle;margin-inline-start:10px}
 .guide .chapter-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
 html .guide #chapters button{margin:0;display:flex;align-items:center;gap:10px;color:#214839;background:#fff;border:1px solid #d6ded5;border-radius:9px;text-align:start;min-height:47px;font-size:.9rem;line-height:1.35;padding:9px 12px;font-weight:600;cursor:pointer}
@@ -29,55 +31,69 @@ html .guide #chapters button:hover{background:#e7eee5}html .guide #chapters butt
 <body>
 <main class="guide">
 <div class="guide-nav"><a class="button" href="index.html">Open Ghayth</a><button type="button" id="language-switch" lang="ar" dir="rtl" aria-label="التبديل إلى العربية"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg><span>العربية</span></button></div>
-<h1><span>Ghayth walkthrough</span><span dir="ltr" class="length">5:09</span></h1>
+<div class="film-heading">
+ <h1><span>Ghayth walkthrough</span><span dir="ltr" class="length">6:36</span></h1>
+ <a class="button primary" href="https://www.youtube.com/watch?v=xrVvm5fr-qY" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="currentColor"><path d="M4.5 2.5v13l11-6.5z"/></svg><span data-ar-text="شاهد على يوتيوب">Watch on YouTube</span></a>
+</div>
 <p>Can a grower collect ten litres by 8 am for two dirhams? Follow a Liwa farm as it checks the forecast, compares electricity costs and decides when to call a tanker.</p>
+<p data-ar-text="برمج فريق وصل جهاز مراقبة الخزان بالموجات فوق الصوتية وعايره ليتكامل مع غيث. يظهر الجهاز الحقيقي في الفيديو، أما قراءات الخزان المستخدمة لتوضيح عمل مساعد المزرعة وتوقيت طلب الصهريج فهي أمثلة محاكاة.">Team Wasl programmed and calibrated the ultrasonic tank monitor for Ghayth. The film shows the assembled device and uses simulated readings to demonstrate the farm assistant and the tanker decision.</p>
 <video id="film" aria-label="Ghayth walkthrough" controls playsinline preload="metadata" poster="media/walkthrough-poster.jpg" style="aspect-ratio:8/5">
-  <source id="picture" src="media/walkthrough.mp4" type="video/mp4">
-  <track id="subtitles" kind="captions" src="media/walkthrough.vtt" srclang="en" label="English">
-  <track kind="captions" src="locale/ar.vtt" srclang="ar" label="العربية">
-  <a href="media/walkthrough.mp4">Watch the full MP4</a>
+  <source id="picture" src="media/walkthrough.mp4?v=26" type="video/mp4">
+  <track id="subtitles" kind="captions" src="media/walkthrough.vtt?v=26" srclang="en" label="English">
+  <track kind="captions" src="locale/ar.vtt?v=26" srclang="ar" label="العربية">
+  <a href="media/walkthrough.mp4?v=26">Watch the full MP4</a>
 </video>
 <p id="seek-status" role="status" hidden></p>
 <div class="downloads" style="margin-top:16px">
+ <a id="try-tank" class="button" href="tank.html" data-ar-text="جرّب مراقب الخزان">Try the tank monitor</a>
  <a id="try-south" href="blend/index.html?case=liwa" class="button" data-ar-text="جرّب خلط مياه جنوب ليوا">Try the Liwa South example</a>
  <a href="media/liwa-south.mp4" class="button" data-ar-text="شاهد تجربة الخلط خلال 44 ثانية">Watch the 44 second trial</a>
 </div>
 <h2>Jump to a chapter</h2>
 <nav class="chapter-links" id="chapters" aria-label="Jump to a chapter">
-  <button type="button" data-time="0.0"><time dir="ltr">0:00</time> <span>Dry night</span></button>
-  <button type="button" data-time="9.792"><time dir="ltr">0:10</time> <span>Ghayth</span></button>
-  <button type="button" data-time="18.042"><time dir="ltr">0:18</time> <span>Farm costs</span></button>
-  <button type="button" data-time="32.792"><time dir="ltr">0:33</time> <span>AI farm assistant</span></button>
-  <button type="button" data-time="60.667"><time dir="ltr">1:01</time> <span>Tanker deadline</span></button>
-  <button type="button" data-time="74.5"><time dir="ltr">1:14</time> <span>Sensor alerts</span></button>
-  <button type="button" data-time="91.333"><time dir="ltr">1:31</time> <span>Liwa forecast</span></button>
-  <button type="button" data-time="103.042"><time dir="ltr">1:43</time> <span>Weather sources</span></button>
-  <button type="button" data-time="125.083"><time dir="ltr">2:05</time> <span>Harvest schedule</span></button>
-  <button type="button" data-time="134.167"><time dir="ltr">2:14</time> <span>Irrigation</span></button>
-  <button type="button" data-time="140.25"><time dir="ltr">2:20</time> <span data-ar-text="ملوحة مياه جنوب ليوا وتكلفة الخلط">Liwa South mixing costs</span></button>
-  <button type="button" data-time="184.25"><time dir="ltr">3:04</time> <span>Electricity costs</span></button>
-  <button type="button" data-time="191.958"><time dir="ltr">3:12</time> <span>AI bill review</span></button>
-  <button type="button" data-time="223.083"><time dir="ltr">3:43</time> <span data-ar-text="هدف المياه اليومي">Daily water target</span></button>
-  <button type="button" data-time="244.0"><time dir="ltr">4:04</time> <span>Generator placement</span></button>
-  <button type="button" data-time="259.167"><time dir="ltr">4:19</time> <span>Solar cooling</span></button>
-  <button type="button" data-time="271.083"><time dir="ltr">4:31</time> <span>Field readings</span></button>
-  <button type="button" data-time="285.333"><time dir="ltr">4:45</time> <span>Forecast accuracy</span></button>
+  <button type="button" data-chapter="1" data-time="0.0"><time dir="ltr">0:00</time> <span>Dry night</span></button>
+  <button type="button" data-chapter="2" data-time="9.792"><time dir="ltr">0:10</time> <span>Ghayth</span></button>
+  <button type="button" data-chapter="7" data-time="17.708"><time dir="ltr">0:18</time> <span>Liwa forecast</span></button>
+  <button type="button" data-chapter="8" data-time="29.417"><time dir="ltr">0:29</time> <span>Weather sources</span></button>
+  <button type="button" data-chapter="12" data-time="50.625"><time dir="ltr">0:51</time> <span>Electricity costs</span></button>
+  <button type="button" data-chapter="13" data-time="58.333"><time dir="ltr">0:58</time> <span>AI bill review</span></button>
+  <button type="button" data-chapter="3" data-time="70.833"><time dir="ltr">1:11</time> <span>Farm costs</span></button>
+  <button type="button" data-chapter="27" data-time="85.917"><time dir="ltr">1:26</time> <span data-ar-text="مقارنة مع مؤقت ثابت">Timer comparison</span></button>
+  <button type="button" data-chapter="4" data-time="104.542"><time dir="ltr">1:45</time> <span>AI farm assistant</span></button>
+  <button type="button" data-chapter="9" data-time="132.417"><time dir="ltr">2:12</time> <span>Harvest schedule</span></button>
+  <button type="button" data-chapter="10" data-time="142.334"><time dir="ltr">2:22</time> <span>Irrigation</span></button>
+  <button type="button" data-chapter="11" data-time="148.417"><time dir="ltr">2:28</time> <span data-ar-text="ملوحة مياه جنوب ليوا وتكلفة الخلط">Liwa South mixing costs</span></button>
+  <button type="button" data-chapter="5" data-time="192.417"><time dir="ltr">3:12</time> <span>Tanker deadline</span></button>
+  <button type="button" data-chapter="19" data-time="206.25"><time dir="ltr">3:26</time> <span data-ar-text="موعد الاتصال على الهاتف">Phone layout</span></button>
+  <button type="button" data-chapter="20" data-time="214.25"><time dir="ltr">3:34</time> <span data-ar-text="مستشعر الخزان">Tank sensor</span></button>
+  <button type="button" data-chapter="25" data-time="226.667"><time dir="ltr">3:47</time> <span data-ar-text="معايرة الجهاز">Bench calibration</span></button>
+  <button type="button" data-chapter="21" data-time="237.333"><time dir="ltr">3:57</time> <span data-ar-text="تقرير الخزان">Tank report</span></button>
+  <button type="button" data-chapter="26" data-time="249.5"><time dir="ltr">4:10</time> <span data-ar-text="المستشعر والذكاء الاصطناعي">Sensor and AI</span></button>
+  <button type="button" data-chapter="22" data-time="266.25"><time dir="ltr">4:26</time> <span data-ar-text="التخطيط الليلي">Night planner</span></button>
+  <button type="button" data-chapter="23" data-time="274.75"><time dir="ltr">4:35</time> <span data-ar-text="هامش أمان التوصيل">Delivery buffer</span></button>
+  <button type="button" data-chapter="24" data-time="282.917"><time dir="ltr">4:43</time> <span data-ar-text="فحص الخزان عند ٠٠:٣٠">Check at 00:30</span></button>
+  <button type="button" data-chapter="6" data-time="293.25"><time dir="ltr">4:53</time> <span>Sensor alerts</span></button>
+  <button type="button" data-chapter="14" data-time="310.083"><time dir="ltr">5:10</time> <span data-ar-text="هدف المياه اليومي">Daily water target</span></button>
+  <button type="button" data-chapter="15" data-time="331.0"><time dir="ltr">5:31</time> <span>Generator placement</span></button>
+  <button type="button" data-chapter="16" data-time="346.167"><time dir="ltr">5:46</time> <span>Solar cooling</span></button>
+  <button type="button" data-chapter="17" data-time="358.083"><time dir="ltr">5:58</time> <span>Field readings</span></button>
+  <button type="button" data-chapter="18" data-time="372.333"><time dir="ltr">6:12</time> <span>Forecast accuracy</span></button>
 </nav>
 <p class="footnote">This walkthrough uses a saved Open-Meteo forecast, sample meter readings and simulated AI and sensor responses. The WhatsApp exchange is illustrated. <span data-ar-text="تستند تجربة جنوب ليوا إلى قراءة منشورة لتوصيلية مياه الري، وبأسعار وقراءة عيّنة افتراضية.">The Liwa South example combines a historical well reading with simulated prices and a sample meter entry.</span></p>
 <div class="downloads">
-  <a id="download" class="button" href="media/walkthrough.mp4" download>Download video</a>
-  <a id="caption-file" class="button" href="media/walkthrough.vtt" download>Download English captions</a>
-  <a class="button" href="locale/ar.vtt" download>Download Arabic captions</a>
+  <a id="download" class="button" href="media/walkthrough.mp4?v=26" download>Download video</a>
+  <a id="caption-file" class="button" href="media/walkthrough.vtt?v=26" download>Download English captions</a>
+  <a class="button" href="locale/ar.vtt?v=26" download>Download Arabic captions</a>
 </div>
 </main>
 <script>SiteLanguage.prepare()</script>
-<script src="locale/captions.js"></script>
+<script src="locale/captions.js?v=26"></script>
 <script>
 (() => {
   const video = document.getElementById('film');
   const buttons = Array.from(document.querySelectorAll('#chapters [data-time]'));
   const scenarioLink = document.getElementById('try-south');
-  const updateLink = () => { scenarioLink.href='blend/index.html?case=liwa&lang='+document.documentElement.lang; };
+  const updateLink = () => { document.getElementById('try-tank').href='tank.html?lang='+document.documentElement.lang; scenarioLink.href='blend/index.html?case=liwa&lang='+document.documentElement.lang; };
   updateLink();
   document.addEventListener('site:language',updateLink);
   const status = document.getElementById('seek-status');
@@ -141,7 +157,7 @@ html .guide #chapters button:hover{background:#e7eee5}html .guide #chapters butt
   for (const button of buttons) button.addEventListener('click', () => seek(button));
   highlight();
   const chapter = Number(new URLSearchParams(location.search).get('chapter'));
-  const first = buttons[chapter-1];
+  const first = buttons.find(button => Number(button.dataset.chapter) === chapter);
   if (first) {
     const focusChapter = () => {
       video.currentTime = Number(first.dataset.time);

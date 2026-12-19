@@ -44,7 +44,7 @@ At AED 1 per additional litre and no delivery fee, the most the grower could pay
 
 The model rounds the purchased volume charge to the nearest fils, adds a single delivery fee for any purchase and then adds the mixing fee only when well water is used. Enter prices that match the scale of the trial. The comparison excludes capital, maintenance, minimum orders and other costs unless reflected in those inputs. A lower cost does not guarantee delivery. If time is short, the screen distinguishes losing part of the buffer from missing the deadline.
 
-[Open the trial](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/blend/index.html?case=liwa) · [Watch the short clip](../dist/media/liwa-south.mp4?raw=true) · [View calculation tests](../tests/blend.test.cjs)
+[Open the trial](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/blend/index.html?case=liwa) · [Watch the mixing trial on YouTube · 2:28](https://www.youtube.com/watch?v=xrVvm5fr-qY&t=148s) · [Download the short clip](../dist/media/liwa-south.mp4?raw=true) · [View calculation tests](../tests/blend.test.cjs)
 
 ## Carry over a night decision
 

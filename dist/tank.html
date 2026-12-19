@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0e4036">
+<meta name="referrer" content="no-referrer">
+<title>Ghayth · Tank monitor</title>
+<style>
+:root{--ink:#133b34;--deep:#0b4137;--mint:#ceeee2;--paper:#fffefa;--line:#d6dfd8;--muted:#546b63;--gold:#f4ce84;--warm:#984419;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#f5f5ee;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}body,h1,h2,h3,p,figure{margin:0}body{padding:0 0 28px}header,.row,.spread,.brand,.source,.tabs,.field,.group{display:flex;align-items:center;gap:10px}
+.spread,header,.source{justify-content:space-between}.row,.spread,.group,.source{flex-wrap:wrap}header{border-bottom:1px solid var(--line);padding:15px 0}.wrap{width:min(1152px,93%);margin:auto}.brand{font-family:Georgia,serif;font-size:29px;line-height:1;letter-spacing:-1px}.brand em{font-size:23px;font-family:Arial;font-style:normal;color:#947340}.brand svg{width:35px;height:38px}.tag{font-size:.74rem;color:var(--muted);letter-spacing:1.7px;text-transform:uppercase;font-weight:700}.small,small{font-size:.84rem;line-height:1.5;color:var(--muted)}.intro{margin:24px 0 19px}h1{font:normal clamp(2rem,4.1vw,3.1rem)/1.16 Georgia,serif;letter-spacing:-1.2px}h2{font-size:1.14rem;line-height:1.4}h3{font-size:.97rem}button,summary{cursor:pointer;touch-action:manipulation}button,input{font:inherit;font-size:.92rem;min-height:42px;border:1px solid #bccdc5;border-radius:9px;color:var(--ink);background:var(--paper);padding:8px 14px;font-variant-numeric:tabular-nums}button{font-weight:650;transition:background .15s,box-shadow .15s}button:not(:disabled):hover{box-shadow:0 2px 7px #1e4c401c;border-color:#37735e}button:disabled{opacity:.47;cursor:default}button.fill,button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:white}button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #db9d42;outline-offset:2px}.tabs{gap:3px;background:#e8ece4;padding:4px;border-radius:12px}.tabs button{min-width:99px;background:transparent;border-color:transparent}.tabs button[aria-pressed=true]{background:var(--deep);color:white}.source{padding:13px 18px;border-radius:15px;background:#e1eee6;border:1px solid #cfdfd5;margin-bottom:16px}.source[data-mode=example]{background:#fff2d8;border-color:#e7d9b7;color:#6c4914}.source b,.source p{font-size:.9rem}.source .small{color:inherit}.source button{min-height:38px;font-size:.86rem}.source .copy{flex:1;min-width:min(270px,100%)}#manualGap{width:108px}
+.grid{display:grid;grid-template-columns:1.19fr 1fr;gap:16px}.box,.monitor{border:1px solid var(--line);border-radius:19px;padding:22px;background:var(--paper);min-width:0}.proof{margin:13px 0 0;border:1px solid #508170;background:#134b41;border-radius:12px;padding:12px 15px;font-size:.91rem}.proof b{color:#ffdb9b;font-size:1.05rem}.proof #balance{color:#d4eee4;margin-top:4px}.proof #change:not(:empty){margin-top:7px;padding-top:7px;border-top:1px solid #397465;color:#ffdf9d}.monitor{background:linear-gradient(135deg,#0d453a,#092f2c);color:#fffdf6;border:0;padding:26px 28px;display:flex;flex-direction:column;justify-content:space-between}.monitor .tag{color:#b2dfcf}.monitor .small{color:#c2dcd3}.liveBadge{font-size:.77rem;border:1px solid #92c8b363;padding:5px 11px;border-radius:100px;color:#ccecdf;font-weight:600}.taken{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:20px 0 17px}.big{font-weight:500;font-size:clamp(3.1rem,6.5vw,5rem);line-height:1.16;letter-spacing:-2px}.measure{font-size:1.07rem;color:#d1e8df;margin:3px 0 10px}.diagram{width:34%;min-width:110px;max-width:163px;flex-shrink:0}.diagram svg{display:block;width:100%;height:auto}.timeline{border-top:1px solid #6a998550;border-bottom:1px solid #6a998550;padding:16px 0;margin:0 0 13px;display:grid;grid-template-columns:1fr 1fr;gap:12px}.timeline strong{display:block;font-size:1.13rem;font-weight:600;color:white}.timeline div:last-child strong{color:var(--gold)}.advice{padding:16px 17px;background:#cdebdc;color:#103d32;border-radius:12px}.advice.caution{background:#ffdcac;color:#642f18}.advice.none{background:#1d5148;color:white}.advice h2{font-size:1.34rem;margin-bottom:5px}.advice p{font-size:.92rem}.note{margin-top:13px}.panel{display:flex;flex-direction:column;gap:13px}.block{display:grid;gap:11px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}.fields label,label,.label{display:block;font-weight:600;font-size:.85rem}.field{gap:5px;margin-top:5px}input{min-width:0;padding:7px 10px;direction:ltr;font-size:1rem;width:100%;background:white}input[readonly]{background:#f3f4ef;color:#4c655c}.field button{font-size:.8rem;padding:6px 10px;white-space:nowrap}.hr{border-top:1px solid var(--line);margin:3px 0 0}.panel small{display:block}.small.red{color:var(--warm)}.check{display:flex;align-items:center;gap:8px}.check input{width:17px;min-height:auto;height:17px;accent-color:var(--deep)}
+.report,.help{margin-top:16px}.report h2{margin-bottom:4px}.report .spread{align-items:center}.report .tools{margin-top:17px;border-top:1px solid var(--line);padding-top:15px}.save{display:flex;align-items:flex-end;gap:9px;flex-wrap:wrap}.save label{max-width:158px}.save input{display:block;margin-top:3px}.scroll{overflow-x:auto;margin-top:18px}table{border-collapse:collapse;width:100%;text-align:start;font-size:.87rem}th,td{padding:10px 11px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}th{background:#edf3eb;color:#37584f;font-size:.78rem}td{white-space:nowrap}td button{min-height:26px;font-size:.78rem;padding:3px 8px}.callout{background:#edf3eb;color:#28483b;padding:13px;border-radius:10px}.box summary{font-weight:650;list-style-position:inside}.help{padding:16px 22px}.help p,.help ol{margin-top:10px}.help ol{padding-inline-start:20px}.help li{margin-bottom:7px}code{font-size:.9em;overflow-wrap:anywhere}footer{padding:20px 0 0}footer p{max-width:830px}.exception{color:var(--warm)}[hidden],#print{display:none!important}#feedback{margin:8px 0 0}.help .group{margin-top:10px}.help .group input{max-width:330px}.tag:lang(ar){letter-spacing:0;font-size:.92rem}h1:lang(ar),.brand:lang(ar){letter-spacing:0}html[dir=rtl] .brand{direction:ltr}bdi{unicode-bidi:isolate}#monitorGap,#litres,#fillPct{direction:ltr;unicode-bidi:isolate}
+@media(max-width:865px){.grid{grid-template-columns:1fr}.diagram{max-width:130px}.big{font-size:4rem}.intro{margin:18px 0}.monitor{padding:23px}.box{padding:18px}.taken{padding:12px 0}.group,.save{gap:7px}.report .save{margin-top:9px}.fields{gap:12px}.intro{gap:14px}}
+@media(max-width:570px){.wrap{width:94%}.tabs{width:100%}.tabs button{flex:1;padding:6px 8px;min-width:0;font-size:.85rem}.brand{font-size:25px}.brand em{font-size:21px}.brand svg{width:29px}.hidePhone{display:none}.box,.monitor{padding:16px}.tag{font-size:.69rem}.big{font-size:clamp(2.15rem,11.1vw,3.4rem);letter-spacing:-1.5px}.timeline strong{font-size:.96rem}.timeline .small{font-size:.78rem}.diagram{width:30%;min-width:90px}.source{padding:13px}.source .row{gap:6px}.advice h2{font-size:1.1rem}.advice p{font-size:.87rem}.save label{max-width:none;width:100%}.save{width:100%}.save button{width:100%}.fields{gap:8px}.fields label,.label{font-size:.79rem}.field button{font-size:.8rem;padding:5px}.help{font-size:.9rem}.btns button{font-size:.85rem}h2{font-size:1.04rem}}
+@media print{
+ @page{size:A4;margin:15mm}
+ body{background:white;color:#143b32;font:10.5pt/1.38 Arial,sans-serif;padding:0}.wrap{display:none!important}#print{display:block!important}#print .rowhead{padding:0 0 8mm;border-bottom:2px solid #134436;margin-bottom:4mm}#print h1{font-size:22pt;letter-spacing:0}#print h2{font-size:13pt;margin-bottom:1mm}#print p{margin:1.1mm 0}#print .entry{padding:4.4mm 0;border-bottom:1px solid #a4b7ae;break-inside:avoid}#print .explain{font-size:9pt;color:#354f46;margin-top:4mm}
+}
+</style></head>
+<body>
+<div class="wrap">
+<header><div class="brand">
+<svg viewBox="0 0 36 40" aria-hidden="true"><path fill="#105a4b" d="M18 1C13 10 2 17 2 25a16 15 0 0 0 32 0C34 17 23 10 18 1Z"/><path fill="none" stroke="#edca83" stroke-width="2.3" stroke-linecap="round" d="M9 24q5-4 10 0t9-1M10 30q4-3 9 0t7-1"/></svg>
+Ghayth <em lang="ar">غيث</em></div>
+<div class="row"><span class="tag hidePhone" data-ar="فريق وصل · الظفرة">Team Wasl · Al Dhafra</span><button id="lang" lang="ar">العربية</button></div>
+</header>
+<main>
+<div class="spread intro"><h1 data-ar="مراقبة الخزان">Tank monitor</h1>
+<div class="tabs" role="group" aria-label="Reading source">
+<button data-mode="usb" data-ar="مستشعر USB">USB sensor</button>
+<button data-mode="manual" data-ar="قراءة يدوية">Manual</button>
+<button data-mode="example" data-ar="مثال">Example</button>
+</div></div>
+<section class="source" id="source">
+<div class="copy"><b id="sourceTitle"></b><p class="small" id="sourceMsg" role="status"></p></div>
+<div class="row" id="exampleTools"><button id="remove" data-ar="اسحب لتراً">Remove 1 L</button><button id="add" data-ar="أضف لتراً">Add 1 L</button><button id="closeCall" data-ar="قرار دقيق">Close call</button><button id="reset" data-ar="إعادة المثال">Reset example</button></div>
+<div id="manualTools" class="row" hidden><label for="manualGap" data-ar="المسافة بالسم">Gap in cm</label><input id="manualGap" type="number" min="5" max="400" step="0.1" placeholder="cm"><button id="enter" data-ar="تسجيل القراءة">Read gap</button></div>
+<button class="fill" id="connect" hidden>Connect Uno</button>
+</section>
+<div class="grid">
+<section class="monitor">
+<div class="spread"><span class="tag" data-ar="الماء المقدر في الخزان">Estimated water</span><span class="liveBadge" id="badge"></span></div>
+<div class="taken">
+<div><div class="big"><bdi id="litres">—</bdi></div>
+<div class="measure" id="fillPct"></div>
+<div class="small"><span data-ar="المسافة إلى السطح">Surface gap</span> &nbsp; <bdi id="monitorGap"></bdi></div>
+<div class="small" id="readTime"></div></div>
+<figure class="diagram" aria-hidden="true">
+<svg viewBox="0 0 168 171">
+<defs><clipPath id="inside"><rect x="19" y="15" width="130" height="143" rx="17"/></clipPath>
+<linearGradient id="ocean" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#78daca"/><stop offset="1" stop-color="#318e83"/></linearGradient></defs>
+<g clip-path="url(#inside)">
+<rect x="19" y="15" width="130" height="143" fill="#174e46"/>
+<rect id="level" x="19" width="130" y="158" height="0" fill="url(#ocean)"/>
+<path id="waterline" d="" fill="none" stroke="#bcffec" stroke-width="2"/>
+<path d="M20 52h11M20 86h17M20 121h11M148 52h-11M148 86h-17M148 121h-11" fill="none" stroke="#daf3e8" opacity=".75" stroke-width="2"/>
+<path id="threshold" d="" fill="none" stroke="#fafffb" stroke-width="2.5" stroke-dasharray="2 3"/>
+<path id="floor" d="" fill="none" stroke="#ffda8e" stroke-width="3" stroke-dasharray="5 4"/>
+</g><rect x="16" y="12" width="136" height="149" rx="20" fill="none" stroke="#aacfbf" stroke-width="2"/><path d="M65 12V4h38v8M53 4h62" stroke="#aacfbf" stroke-width="2" fill="none"/>
+</svg></figure></div>
+<div class="timeline">
+<div><div class="small" data-ar="بلوغ الاحتياطي">Reserve reached</div><strong id="hit"></strong></div>
+<div><div class="small" data-ar="آخر موعد للاتصال">Call by</div><strong id="by"></strong></div>
+</div>
+<div class="advice" id="advice"><h2 id="verdict"></h2><p id="why"></p></div>
+<div class="proof"><div class="spread"><strong id="waitTitle"></strong><b id="target"></b></div>
+<div id="balance"></div><p id="change"></p></div>
+<p class="small note" data-ar="الخط الذهبي للاحتياطي والأبيض لحد الانتظار عندما يقع ضمن نطاق القياس. يفترض التقدير استهلاكاً ثابتاً دون أي مياه إضافية. جميع الأوقات بتوقيت الإمارات.">Gold marks the reserve. White marks the wait threshold when in range. This estimate assumes steady use and no incoming water. All times are in the UAE.</p>
+</section>
+<section class="box panel">
+<div class="block">
+<div class="spread"><h2 data-ar="معايرة الخزان">Tank calibration</h2><span id="calStatus" class="small"></span></div>
+<div class="fields">
+<div><label for="empty" data-ar="المسافة وهو فارغ (سم)">Empty gap (cm)</label><div class="field"><input class="cal" id="empty" type="number" min="10" max="400" step="any" placeholder="—"><button id="getEmpty" data-ar="التقط">Capture</button></div></div>
+<div><label for="full" data-ar="المسافة عند العلامة (سم)">Fill mark gap (cm)</label><div class="field"><input class="cal" id="full" type="number" min="5" max="395" step="any" placeholder="—"><button id="getFull" data-ar="التقط">Capture</button></div></div>
+<div><label for="cap" data-ar="الكمية عند العلامة (لتر)">Litres at fill mark</label><div class="field"><input class="cal" id="cap" type="number" min="0.1" max="1000000" step="any" placeholder="—"></div></div>
+<div><label for="reserve" data-ar="الاحتياطي (لتر)">Protected reserve (L)</label><div class="field"><input class="plan" id="reserve" type="number" min="0" max="1000000" step="any" value="1"></div></div>
+</div>
+<small id="guide"></small>
+</div>
+<div class="hr"></div>
+<div class="block">
+<h2 data-ar="افتراضات التوصيل">Delivery assumptions</h2>
+<div class="fields">
+<div><label for="use" data-ar="الاستهلاك (لتر في الساعة)">Use (L per hour)</label><div class="field"><input class="plan" id="use" type="number" min="0.01" max="1000000" step="any" value="0.25"></div></div>
+<div><label for="lead" data-ar="مدة التوصيل (ساعات)">Delivery time (hours)</label><div class="field"><input class="plan" id="lead" type="number" min="0" max="168" step="any" value="6"></div></div>
+<div><label for="margin" data-ar="هامش الأمان (دقائق)">Buffer (minutes)</label><div class="field"><input class="plan" id="margin" type="number" min="0" max="1440" step="1" value="30"></div></div>
+<div><label for="delay" data-ar="الانتظار المطلوب (دقائق)">Desired wait (minutes)</label><div class="field"><input class="plan" id="delay" type="number" min="1" max="1440" step="1" value="30"></div></div>
+<div><label for="allow" data-ar="هامش خطأ القياس (لتر)">Reading allowance (L)</label><div class="field"><input class="plan" id="allow" type="number" min="0" max="1000000" step="any" value="0"><button id="observed" data-ar="استخدم الفحص">Use check</button></div></div>
+<div class="label" style="align-self:end"><button id="copy" style="width:100%" data-ar="نسخ اللترات">Copy litres</button></div>
+</div><small id="summary"></small><small id="allowMsg"></small><small id="light"></small>
+</div>
+</section>
+</div>
+<section class="box report">
+<div class="spread"><div><h2 data-ar="تقرير الخزان">Tank report</h2><p class="small" data-ar="سجّل قراءتين قبل سحب الماء وبعده. تبقى القراءات في علامة التبويب الحالية فقط.">Save a reading before and after drawing water. Records last only for this tab session.</p></div>
+<div class="save"><label for="known"><span data-ar="كمية مرجعية (اختياري)">Reference L (optional)</span><input id="known" type="number" placeholder="—" min="0" step="any"></label><button class="fill" id="save" data-ar="حفظ القراءة">Save reading</button></div></div>
+<p id="feedback" class="small" role="status"></p>
+<div class="scroll" id="scroll" hidden><table><thead><tr>
+<th data-ar="المصدر">Source</th><th data-ar="وقت الإمارات">UAE time</th><th data-ar="المسافة">Gap</th><th data-ar="التقدير">Estimate</th><th data-ar="المرجع">Reference</th><th data-ar="الفرق المطلق">Abs. error</th><th data-ar="موعد الاتصال">Call by</th><th data-ar="الانتظار">Wait test</th><th data-ar="حذف">Delete</th>
+</tr></thead><tbody id="records"></tbody></table></div>
+<div class="spread tools"><span class="small" id="total"></span><div class="row btns"><button id="csv" data-ar="تنزيل CSV">Download CSV</button><button class="fill" id="printBtn" data-ar="طباعة أو حفظ PDF">Print / Save PDF</button></div></div>
+</section>
+<details class="box help" id="linkBox" hidden><summary data-ar="إرسال قراءة واحدة إلى تطبيق غيث المحلي">Send one reading to local Ghayth</summary>
+<p class="small" data-ar="استخدم حساب تجارب محلياً وأوقف التنبيهات. أنشئ رمز جهاز في مساعد المزرعة، ثم الأجهزة والتنبيهات. لا تُرسَل إلا الكمية والتوقيت من مستشعر USB.">Use an isolated test account with alerts off. Create a device token in Farm assistant → Devices &amp; alerts. Only the USB estimate and timestamp will be sent.</p>
+<div class="group"><input type="password" id="token" autocomplete="off" aria-label="Device token" placeholder="Device token"><button class="fill" id="send" data-ar="إرسال القراءة الحالية">Send current reading</button></div>
+<p id="result" class="small" role="status"></p></details>
+<details class="box help"><summary data-ar="التوصيل والمعايرة">Wiring and calibration</summary>
+<ol class="small">
+<li data-ar="افصل USB أولاً. استخدم لوحة Uno R3 بجهد 5 فولت. صِل أطراف HC-SR04 كما يلي، VCC إلى 5V وGND إلى GND وTRIG إلى D9 وECHO إلى D10. لا تستخدم هذه التوصيلة مع ESP32.">Unplug USB. On a 5 V Uno R3, wire HC-SR04 VCC to 5V, GND to GND, TRIG to D9 and ECHO to D10. These connections are for this Uno only.</li>
+<li data-ar="ارفع ملف GhaythTank.ino من Arduino IDE ثم أغلق شاشة المنفذ التسلسلي. اختر مستشعر USB واتصل باللوحة في متصفح كروم على الكمبيوتر.">Upload GhaythTank.ino in Arduino IDE. Close Serial Monitor. Select USB sensor and connect the board in desktop Chrome.</li>
+<li data-ar="ثبّت المستشعر جافاً فوق مركز وعاء واسع مستقيم الجوانب. التقط المسافة وهو فارغ، ثم عند علامة ذات حجم معلوم. أبقِ المسافة إلى الماء 5 سم على الأقل، والفرق بين القراءتين 5 سم على الأقل.">Keep all electronics dry. Fix the sensor above the centre of a wide, vertical sided container. Capture the empty gap, then the gap at a measured fill. Leave at least 5 cm above water and 5 cm between calibration readings.</li>
+<li data-ar="أدخل عدد اللترات عند العلامة. انتظر سكون الماء عند مستوى بين العلامتين. اختبر الحجم بكمية مستقلة معروفة. عند تحريك المستشعر أعد المعايرة.">Enter litres at the fill mark. Let the water settle between the two levels. Check against an independently measured quantity. Recalibrate if the sensor moves.</li>
+</ol></details>
+<details class="box help"><summary data-ar="كيف يُحسب موعد الاتصال؟">How is the deadline calculated?</summary>
+<p class="small" data-ar="تقدير اللترات يساوي حجم العلامة مضروباً في نسبة ارتفاع الماء إلى ارتفاع العلامة. يُطرح هامش الخطأ ثم يُقسم الماء المتاح فوق الاحتياطي على معدل الاستهلاك، ثم تُطرح مدة التوصيل وهامش الأمان لتحديد موعد الاتصال.">Estimated litres equal the marked volume times the fraction of the calibrated depth that contains water. Subtract the reading allowance first. Divide the remaining water above reserve by hourly use, then subtract travel time and the buffer to find the call deadline.</p>
+<p class="small" data-ar="هذا اختبار على طاولة. لا يقيس الجهاز الملوحة أو جودة المياه أو استهلاك الطاقة أو رطوبة الجو. تحقّق من المستوى ووقت التوصيل قبل اتخاذ القرار.">This tabletop test does not measure salinity, water quality, electricity or humidity. Verify the level and delivery time before acting.</p>
+<p class="small" data-ar="لانتظار مدة إضافية، يجب أن يكفي الماء الموجود الآن للاستهلاك خلال الانتظار والتوصيل فوق الاحتياطي وهامش الخطأ. لا يُحتسب الإنتاج المتوقع قبل وصوله إلى الخزان.">To wait longer, water in the tank now must cover the reading allowance, the reserve and use during the wait, delivery and buffer. Predicted harvest earns no extra time until water enters the tank.</p>
+</details>
+</main>
+<footer class="small"><p data-ar="غيث · اختبار على طاولة. يبقى الزمن مرتبطاً بلحظة أخذ القراءة. لا يتم طلب صهريج أو تشغيل معدات.">Ghayth · Tabletop test. Times refer to the moment of each reading. No deliveries are booked or equipment controlled.</p></footer>
+</div>
+<section id="print"></section>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const set = (id,t) => $(id).textContent = t;
+const tr = (en,ar) => arabic ? ar : en;
+const sample = {empty:30,full:10,cap:4,reserve:1,allow:0,use:.25,lead:6,margin:30,delay:30};
+const fields = Object.keys(sample);
+const onFarm = ['http://127.0.0.1:4173','http://localhost:4173'].includes(location.origin);
+let lightError=false,sending=false;
+let arabic = new URLSearchParams(location.search).get('lang')==='ar';
+let borderline=false,source='example',exampleLitres=3,exampleAt=Date.now(),entry=null,packet=null,records=[];
+let bench={...sample,empty:'',full:'',cap:''},board=null,stream=null,connecting=false,ending=false,linkState='off',lastData=0,busy=false;
+const names = mode => ({usb:tr('USB sensor','مستشعر USB'),manual:tr('Manual','يدوي'),example:tr('Simulated','محاكاة')})[mode];
+const emptyVal='—';
+const num = (x,d=2) => Number(x).toFixed(d);
+const litres = x => num(x)+tr(' L',' لتر');
+const bound = (x,a,b) => Number.isFinite(x)&&x>=a&&x<=b;
+function local(ms,withSec=false,year=false){
+  const d=new Date(ms+14400000).toISOString();
+  return (year?d.slice(0,10):d.slice(8,10)+'/'+d.slice(5,7))+' · '+d.slice(11,withSec?19:16);
+}
+function duration(min){
+  const m=Math.max(0,Math.floor(min+1e-7)),h=Math.floor(m/60);
+  return (h?h+tr(' h ',' س '):'')+(m%60||!h?(m%60)+tr(' min',' د'):'').trim();
+}
+function readField(id) {
+  const el=$(id);
+  return el.validity.valid && el.value!=='' ? el.valueAsNumber : NaN;
+}
+function config(){return Object.fromEntries(fields.map(id=>[id,readField(id)]))}
+function packetNow(){
+ if(source==='example')return {gap:sample.empty-exampleLitres*(sample.empty-sample.full)/sample.cap,at:exampleAt,spread:null};
+ if(source==='manual')return entry;
+ if(board&&packet&&Date.now()-packet.at<3000)return packet;
+ return null;
+}
+function validate(c){
+ if(!bound(c.empty,10,400)||!bound(c.full,5,395)||!bound(c.cap,.1,1e6))
+   return tr('Enter both gaps and the volume of the measured fill.','أدخل المسافتين وحجم الماء عند العلامة.');
+ if(c.empty-c.full<5-1e-7)return tr('The empty gap must exceed the filled gap by at least 5 cm.','يجب أن تزيد مسافة الخزان الفارغ عن المسافة عند العلامة بمقدار 5 سم على الأقل.');
+ if(!bound(c.reserve,0,1e6)||c.reserve>=c.cap)return tr('Set a reserve from zero to below the marked volume.','اضبط الاحتياطي بين الصفر وأقل من حجم العلامة.');
+ if(!bound(c.allow,0,c.cap))return tr('Set an allowance between zero and the marked volume.','أدخل هامشاً بين الصفر وحجم العلامة.');
+ if(!bound(c.use,.01,1e6)||!bound(c.lead,0,168)||!bound(c.margin,0,1440)||!bound(c.delay,1,1440))return tr('Check use, delivery time, buffer and wait. Use must be positive.','راجع الاستهلاك ووقت التوصيل والهامش والانتظار. يجب أن يكون الاستهلاك أكبر من صفر.');
+ return '';
+}
+function result(){
+ const c=config(), p=packetNow();
+ if(!p||validate(c)||p.gap<c.full||p.gap>c.empty)return null;
+ const vol=c.cap*(c.empty-p.gap)/(c.empty-c.full);
+ const usable=Math.max(0,vol-c.allow);
+ const time=60*Math.max(0,usable-c.reserve)/c.use;
+ const offset=60*c.lead+c.margin;
+ const slack=time-offset;
+ const needNow=c.allow+c.reserve+c.use*offset/60;
+ const threshold=needNow+c.use*c.delay/60;
+ const surplus=vol-threshold;
+ const hit=p.at+time*60000, by=p.at+slack*60000;
+ if(![hit,by].every(x=>Number.isFinite(x)&&Math.abs(x)<8.64e15))return null;
+ return {...p,...c,source,vol,usable,time,slack,needNow,threshold,surplus,hit,by,ok:surplus>=-1e-9};
+}
+function status(r){
+ if(r.usable<=r.reserve+1e-9&&r.vol>r.reserve)return tr('Recheck the reserve now','تحقق من الاحتياطي الآن');
+ if(r.usable<=r.reserve+1e-9)return tr('Reserve already reached','بلغ المخزون حد الاحتياطي');
+ if(r.slack<=1e-7)return tr('Request backup now','اطلب إمداداً احتياطياً الآن');
+ if(!r.ok)return tr('Call within ','اتصل خلال ')+duration(r.slack);
+ return tr('You can wait ','يمكنك الانتظار ')+duration(r.delay);
+}
+function explain(r){
+ if(r.usable<=r.reserve+1e-9)return tr('Check the level, reduce demand and arrange immediate supply.','تحقق من المستوى وخفّض الاستهلاك ورتّب إمداداً فورياً.');
+ if(r.slack<=1e-7){
+  const gap=r.needNow-r.vol;
+  if(r.time<r.lead*60-1e-7)return tr('A normal delivery would arrive after the reserve is reached. Check faster supply or reduce use.','سيصل التوصيل المعتاد بعد بلوغ الاحتياطي. تحقّق من إمداد أسرع أو خفّض الاستهلاك.');
+  if(gap>0.000001)return tr('There is no longer enough time for the full buffer. Confirm delivery now.','لم يعد الوقت يكفي لهامش الأمان الكامل. أكّد التوصيل الآن.');
+  return tr('This is the last call time with the chosen buffer.','هذا آخر موعد للاتصال مع هامش الأمان المحدد.');
+ }
+ if(!r.ok)return tr('A '+duration(r.delay)+' wait would miss the call deadline.','انتظار '+duration(r.delay)+' يتجاوز آخر موعد للاتصال.');
+ return tr('Check the tank again at '+local(r.at+r.delay*60000)+'. The call window is '+duration(r.slack)+' from this reading.','أعد فحص الخزان عند '+local(r.at+r.delay*60000)+'. تبقى '+duration(r.slack)+' من وقت القراءة للاتصال.');
+}
+function balance(r){
+ const amount=litres(Math.ceil(Math.abs(r.surplus)*100-1e-8)/100);
+ const extra=litres(Math.floor(r.surplus*100+1e-8)/100);
+ if(!r.ok&&r.allow>0&&r.surplus+r.allow>=-1e-9)return tr('The reading would pass without the allowance. Recheck the level or add '+amount+' before waiting.','القراءة تكفي دون هامش الخطأ. تحقق من المستوى أو أضف '+amount+' قبل الانتظار.');
+ if(Math.abs(r.surplus)<1e-9)return tr('Exactly at the wait threshold. Verify the level.','الماء عند حد الانتظار تماماً. تحقق من المستوى.');
+ const text=r.ok?tr(extra+' could be drawn now while retaining this wait, assuming no new water.','يمكن سحب '+extra+' الآن مع الإبقاء على مدة الانتظار دون افتراض إنتاج إضافي.'):
+ tr('You need '+amount+' more in the tank now to wait that long.','تحتاج إلى '+amount+' إضافية في الخزان الآن لتنتظر هذه المدة.');
+ return text+(r.threshold>r.cap+1e-9?tr(' This exceeds the calibrated fill.',' يتجاوز المطلوب حجم العلامة.'):'');
+}
+function comparison(r,base){
+ if(!base||base.source!==r.source||fields.some(f=>r[f]!==base[f])||base.at>r.at||base.usable<=base.reserve||r.usable<=r.reserve)return '';
+ const minutes=(r.vol-base.vol)*60/r.use;
+ if(Math.abs(minutes)<.99)return '';
+ const gained=minutes>0, t=duration(Math.abs(minutes));
+ return tr('Since the last reading, '+litres(Math.abs(r.vol-base.vol))+(gained?' more water adds ':' less water cuts ')+t+(gained?' to the call window.':' from the call window.'),
+  'مقارنة بالقراءة السابقة، '+(gained?'زادت':'نقصت')+' كمية المياه بمقدار '+litres(Math.abs(r.vol-base.vol))+' '+(gained?'فأضافت ':'فقلّصت ')+t+' من مهلة الاتصال بنفس معدل الاستهلاك.');
+}
+function crossingMessage(){
+ if(readField('allow')>0)return tr('The sample reading is unchanged. The allowance affects how much water the plan can count on.','لم تتغير قراءة المثال. يؤثر هامش الخطأ في الكمية التي يمكن الاعتماد عليها.');
+ if(maxError(config())>=.1)return tr('Select Use check to see whether the wait is still covered.','اختر استخدم الفحص لمعرفة ما إذا كان الماء لا يزال يكفي للانتظار.');
+ return tr('Simulated gap gives 2.80 L. Reference is 2.70 L. Select Save reading below, then Use check.','التقدير في المحاكاة 2.80 لتر والكمية المرجعية 2.70 لتر. احفظ القراءة أدناه ثم اختر استخدم الفحص.');
+}
+function sourceInfo(){
+ const usb=source==='usb', man=source==='manual', ex=source==='example';
+ $('source').dataset.mode=source;
+ document.querySelectorAll('button[data-mode]').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.mode===source));b.disabled=connecting||ending;});
+ $('exampleTools').hidden=!ex;$('manualTools').hidden=!man;$('connect').hidden=!usb;
+ $('connect').disabled=connecting||ending;
+ $('remove').disabled=exampleLitres<=0;$('add').disabled=exampleLitres>=4;
+ set('connect',board?tr('Disconnect','قطع الاتصال'):tr('Connect Uno','اتصل باللوحة'));
+ set('badge',names(source));
+ set('sourceTitle',ex?tr('Example only · No sensor connected','مثال فقط · لا يوجد مستشعر متصل'):man?tr('Manually entered reading','قراءة مُدخلة يدوياً'):tr('Uno R3 · HC-SR04','Uno R3 · HC-SR04'));
+ let msg=tr('Save 3 L, remove 1 L and watch the tanker decision change.','احفظ 3 لترات واسحب لتراً لملاحظة تغيّر قرار الصهريج.');
+ if(ex&&borderline)msg=crossingMessage();
+ if(man)msg=tr('Enter the measured distance to the water, then select Read gap.','أدخل المسافة المقاسة إلى سطح الماء، ثم اختر تسجيل القراءة.');
+ if(usb){
+   const state=!navigator.serial?'unsupported':linkState;
+   msg=({
+    unsupported:tr('Use desktop Chrome on localhost or choose Manual.','استخدم كروم على الكمبيوتر عبر localhost أو اختر الإدخال اليدوي.'),
+    off:tr('Close Serial Monitor first, then select the board’s USB port.','أغلق شاشة المنفذ التسلسلي أولاً ثم اختر منفذ USB للوحة.'),
+    opening:tr('Choose the Uno in the port list.','اختر لوحة أونو من قائمة المنافذ.'),
+    pending:tr('Connected. Waiting for the sketch to start.','تم الاتصال. في انتظار تشغيل البرنامج.'),
+    ok:tr('Receiving readings over USB. Allow the surface to settle.','تصل القراءات عبر USB. انتظر حتى يسكن سطح الماء.'),
+    unstable:tr('Unstable echo. Let the surface settle and check the mount.','صدى متقلب. انتظر سكون السطح وتحقق من تثبيت المستشعر.'),
+    missing:tr('No usable echo. Check wiring and aim at a flat surface.','لا توجد إشارة صالحة. راجع الأسلاك ووجّه المستشعر نحو سطح مستوٍ.'),
+    stale:tr('No recent data. Check USB and the uploaded sketch.','لا توجد بيانات حديثة. تحقق من الكابل والبرنامج.'),
+    lost:tr('USB disconnected. Reconnect the board to read again.','انقطع اتصال USB. أعد توصيل اللوحة.'),
+    error:tr('Could not open the port. Close Serial Monitor and try again.','تعذر فتح المنفذ. أغلق شاشة المنفذ التسلسلي وحاول مجدداً.')
+   })[state];
+   if(!navigator.serial)$('connect').disabled=true;
+ }
+ set('sourceMsg',msg);
+}
+function maxError(c){
+ const same=records.filter(q=>q.source===source&&q.known!==null&&['empty','full','cap'].every(k=>q[k]===c[k]));
+ return same.length?Math.ceil(Math.max(...same.map(q=>Math.abs(q.vol-q.known)))*100-1e-9)/100:null;
+}
+$('observed').onclick=()=>{
+ const v=maxError(config());
+ if(v!==null){$('allow').value=num(v);update()}
+};
+function update(){
+ const c=config(),p=packetNow(),r=result(),ex=source==='example',cal=validate(c);
+ sourceInfo();
+ for(const key of ['getEmpty','getFull']){$(key).hidden=source!=='usb';$(key).disabled=!p||p.gap<5}
+ set('calStatus',ex?tr('Sample values','قيم تجريبية'):cal?tr('Check inputs','راجع المدخلات'):tr('Values set','تم إدخال القيم'));
+ set('guide',ex?tr('The example uses a 4 L vessel. Select USB sensor for your own container.','يستخدم المثال وعاء سعة 4 لترات. اختر مستشعر USB لمعايرة وعائك.'):
+ tr('Use a fixed, dry sensor and vertical sides. Leave 5 cm or more above water and at least 5 cm between the gaps.','ثبّت المستشعر جافاً فوق وعاء مستقيم الجوانب. اترك 5 سم على الأقل فوق الماء وبين القراءتين.'));
+ const err=maxError(c);
+ $('observed').disabled=err===null;
+ set('allowMsg',err===null?tr('Save a known reference below to check the error. The allowance is subtracted from the reading.','احفظ كمية مرجعية أدناه لفحص الخطأ. يُطرح الهامش من القراءة.'):tr('Use check sets the allowance to the largest saved error for this calibration, '+litres(err)+'. Future error may be larger.','يستخدم الفحص أكبر خطأ مسجّل لهذه المعايرة وهو '+litres(err)+'. قد يكون الخطأ اللاحق أكبر.'));
+ $('light').hidden=source!=='usb';
+ if(source==='usb')set('light',lightError?tr('USB feedback unavailable. Read the decision on screen.','تعذر إرسال الإشارة إلى اللوحة. اقرأ القرار على الشاشة.'):tr('Uno light L · Steady means the wait is covered. Blinking means shorten the wait or call now. Off means no current decision.','ضوء L ثابت عند إمكان الانتظار ويومض عند ضرورة تقليل الانتظار أو الاتصال. ينطفئ عند غياب قرار حديث.'));
+ set('monitorGap',p?num(p.gap,1)+' cm':emptyVal);
+ set('readTime',p?local(p.at,true)+(p.spread!==null?tr(' · spread ',' · التفاوت ')+p.spread+' mm':''):tr('Awaiting reading','في انتظار القراءة'));
+ set('litres',r?litres(r.vol):emptyVal);
+ set('fillPct',r?Math.round(100*r.vol/r.cap)+tr('% of ','% من ')+litres(r.cap):tr('No estimate','لا يوجد تقدير'));
+ const y=r?158-143*r.vol/r.cap:158;
+ $('level').setAttribute('y',y);$('level').setAttribute('height',158-y);
+ $('waterline').setAttribute('d',r&&r.vol>0?'M19 '+y+'h130':'');
+ $('floor').setAttribute('d',r?'M19 '+(158-143*r.reserve/r.cap)+'h130':'');
+ $('threshold').setAttribute('d',r&&r.threshold<=r.cap?'M19 '+(158-143*r.threshold/r.cap)+'h130':'');
+ set('hit',r?(r.usable<=r.reserve?tr('Now','الآن'):local(r.hit)):emptyVal);
+ set('by',r?(r.usable<=r.reserve?tr('Now','الآن'):r.slack<0?tr('Passed','انقضى الموعد'):local(r.by)):emptyVal);
+ $('advice').className='advice'+(!r?' none':r.ok?'':' caution');
+ $('save').disabled=$('copy').disabled=!r;
+ set('summary',r?tr('To cover delivery and buffer now, the reading must reach '+litres(Math.ceil(r.needNow*100-1e-8)/100)+' including the reserve and allowance.','لضمان مدة التوصيل والهامش من الآن وفق التقدير، احتفظ بما لا يقل عن '+litres(Math.ceil(r.needNow*100-1e-8)/100)+' بما في ذلك الاحتياطي.'):
+ tr('Change these sample assumptions to match your test.','غيّر هذه الافتراضات التجريبية بما يناسب اختبارك.'));
+ $('linkBox').hidden=!onFarm||source!=='usb';$('send').disabled=busy||!r||source!=='usb'||!onFarm;
+ $('waitTitle').parentElement.parentElement.hidden=!r;
+ if(r){
+   set('verdict',status(r));set('why',explain(r));
+   set('waitTitle',tr('Minimum to wait ','الحد الأدنى لانتظار ')+duration(r.delay));set('target',litres(Math.ceil(r.threshold*100-1e-8)/100));
+   set('balance',balance(r));set('change',comparison(r,records.at(-1)));
+ }else{
+   set('verdict',cal?tr('Set up your container','عاير الوعاء'):!p?tr('Waiting for a reading','في انتظار قراءة'):tr('Outside calibration','خارج نطاق المعايرة'));
+   set('why',cal||(!p?tr('A current gap is required to calculate a call time.','يلزم قياس حديث لحساب موعد الاتصال.'):tr('Keep the water between the empty and fill marks. Check the sensor position.','أبق الماء بين علامتي الفراغ والامتلاء وتحقق من موضع المستشعر.')));
+   set('change','');
+ }
+}
+function loadValues(obj){
+ for(const key of fields){$(key).value=obj[key];$(key).readOnly=source==='example'&&['empty','full','cap'].includes(key)}
+}
+function feedback(s='',bad=false){set('feedback',s);$('feedback').classList.toggle('red',bad)}
+async function selectSource(mode){
+ if(mode===source||connecting||ending)return;
+ if(source==='usb')await stop();
+ if(source!=='example')bench=Object.fromEntries(fields.map(k=>[k,$(k).value]));
+ const wasExample=source==='example';borderline=false;
+ source=mode;entry=null;packet=null;linkState='off';exampleLitres=3;exampleAt=Date.now();
+ $('manualGap').value='';$('known').value='';$('token').value='';set('result','');feedback();
+ if(wasExample||mode==='example')loadValues(mode==='example'?sample:bench);
+ update();
+}
+document.querySelectorAll('button[data-mode]').forEach(b=>b.onclick=()=>selectSource(b.dataset.mode));
+$('closeCall').onclick=()=>{borderline=true;exampleLitres=2.8;exampleAt=Date.now();loadValues(sample);$('known').value='2.70';feedback();update()};
+function leaveClose(){borderline=false;$('known').value='';feedback()}
+$('remove').onclick=()=>{leaveClose();exampleLitres=Math.max(0,exampleLitres-1);exampleAt=Date.now();update()};
+$('add').onclick=()=>{leaveClose();exampleLitres=Math.min(4,exampleLitres+1);exampleAt=Date.now();update()};
+$('reset').onclick=()=>{leaveClose();exampleLitres=3;exampleAt=Date.now();loadValues(sample);update()};
+$('manualGap').oninput=()=>{entry=null;update()};
+$('enter').onclick=()=>{
+ const gap=readField('manualGap');
+ if(!bound(gap,5,400)){entry=null;$('manualGap').required=true;$('manualGap').reportValidity()}
+ else entry={gap,at:Date.now(),spread:null};
+ update();
+};
+$('manualGap').onkeydown=e=>{if(e.key==='Enter')$('enter').click()};
+for(const id of fields)$(id).oninput=()=>{feedback();update()};
+for(const [key,name] of [['getEmpty','empty'],['getFull','full']])$(key).onclick=()=>{
+ const p=packetNow();if(source==='usb'&&p&&p.gap>=5)$(name).value=p.gap;update();
+};
+
+async function sendLight(port,command){
+ if(sending||!port||!port.writable)return;
+ sending=true;let writer;
+ try{
+   writer=port.writable.getWriter();
+   await writer.write(new TextEncoder().encode(command));
+   lightError=false;
+ }catch(_){lightError=true}
+ finally{if(writer)writer.releaseLock();sending=false}
+}
+function parseLine(line){
+ const match=/^GHAYTH,(\d{1,4}),(\d{1,2})$/.exec(line);
+ if(match&&bound(+match[1],20,4000)&&bound(+match[2],0,10)){
+   packet={at:Date.now(),gap:+match[1]/10,spread:+match[2]};linkState='ok';
+ }else if(line==='GHAYTH,NO_ECHO'||line==='GHAYTH,UNSTABLE'){
+   linkState=line.endsWith('UNSTABLE')?'unstable':'missing';packet=null;
+ }else if(line.startsWith('GHAYTH,')){linkState='missing';packet=null}
+ else return;
+ lastData=Date.now();update();
+ const r=result();
+ if(source==='usb'&&!ending)sendLight(board,r?(r.ok?'W':'C'):'X');
+}
+let reading=null;
+async function consume(port){
+ const decode=new TextDecoder();let buffer='';
+ try{
+  stream=port.readable.getReader();
+  while(!ending){
+   const {done,value}=await stream.read();if(done)break;
+   buffer+=decode.decode(value,{stream:true});
+   const lines=buffer.split('\n');buffer=lines.pop();
+   if(buffer.length>96)buffer='';
+   for(const line of lines)parseLine(line.trim());
+  }
+ }catch(_){linkState='lost'}
+ finally{
+  if(stream){try{stream.releaseLock()}catch(_){}stream=null}
+  packet=null;
+  try{await port.close()}catch(_){}
+  board=null;linkState=ending?'off':'lost';update();
+ }
+}
+async function stop(){
+ if(!board)return;
+ ending=true;packet=null;update();
+ void sendLight(board,'X');
+ try{if(stream)await stream.cancel()}catch(_){}
+ try{await reading}finally{ending=false;update()}
+}
+$('connect').onclick=async()=>{
+ if(board)return stop();
+ if(!navigator.serial||source!=='usb'||connecting)return;
+ connecting=true;linkState='opening';update();
+ try{
+   const port=await navigator.serial.requestPort();
+   await port.open({baudRate:115200});
+   board=port;packet=null;lightError=false;linkState='pending';lastData=Date.now();reading=consume(port);
+ }catch(e){linkState=e.name==='NotFoundError'?'off':'error'}
+ finally{connecting=false;update()}
+};
+setInterval(()=>{
+ if(board&&Date.now()-lastData>3000&&linkState!=='stale'){
+  packet=null;linkState='stale';update();
+ }
+},400);
+$('send').onclick=async()=>{
+ const r=result(),token=$('token').value.trim();
+ if(!r||r.source!=='usb'||!onFarm||busy)return;
+ if(!/^[a-f0-9]{64}$/i.test(token)){set('result',tr('Use the device token from your test account.','استخدم رمز الجهاز من حساب الاختبار.'));return}
+ busy=true;update();set('result',tr('Sending…','جارٍ الإرسال…'));
+ const signal=AbortSignal.timeout(5500);
+ try{
+   const res=await fetch('/api/telemetry',{method:'POST',mode:'same-origin',credentials:'omit',redirect:'error',cache:'no-store',signal,
+    headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},
+    body:JSON.stringify({tank:Number(num(r.vol)),at:new Date(r.at).toISOString()})});
+   const payload=await res.json();
+   if(!res.ok||typeof payload.stored!=='boolean')throw Error();
+   set('result',payload.stored?tr('Sent '+litres(r.vol)+'. Select Refresh in Devices & alerts.','أُرسلت قراءة '+litres(r.vol)+'. اضغط على تحديث في الأجهزة والتنبيهات.'):tr('This reading is already saved.','هذه القراءة محفوظة مسبقاً.'));
+   $('token').value='';
+ }catch(_){set('result',tr('No confirmation. Check the device panel, server and token before retrying.','لم يصل تأكيد. راجع لوحة الجهاز والخادم والرمز قبل تكرار المحاولة.'))}
+ finally{busy=false;update()}
+};
+$('copy').onclick=async()=>{
+ const r=result();if(!r)return;
+ try{await navigator.clipboard.writeText(num(r.vol));feedback(names(source)+' · '+litres(r.vol)+tr(' copied.',' تم النسخ.'))}
+ catch(_){feedback(tr('Transfer this number manually in litres. ','أدخل هذا الرقم يدوياً باللتر. ')+num(r.vol))}
+};
+function node(parent,tag,text,cls){
+ const item=document.createElement(tag);
+ if(text!==undefined)item.textContent=text;
+ if(cls)item.className=cls;
+ parent.appendChild(item);return item;
+}
+function callTime(r){
+ return r.usable<=r.reserve||r.slack<=0?tr('Now','الآن'):local(r.by);
+}
+function reference(r){
+ return r.known===null?tr('No independent volume check.','لا يوجد قياس مرجعي مستقل.'):
+ tr('Reference '+litres(r.known)+' · Absolute error '+litres(Math.abs(r.vol-r.known)),
+ 'الكمية المرجعية '+litres(r.known)+' · الفرق المطلق '+litres(Math.abs(r.vol-r.known)));
+}
+function appendReport(){
+ const doc=$('print');doc.replaceChildren();
+ const head=node(doc,'div',undefined,'rowhead');
+ node(head,'div',tr('TEAM WASL    /    AL DHAFRA','فريق وصل    /    الظفرة'),'tag');
+ node(head,'h1',tr('Ghayth · Tank report','غيث · تقرير الخزان'));
+ node(head,'p',tr('Tabletop observations · UAE time (UTC+4)','اختبار على طاولة · توقيت الإمارات (UTC+4)'));
+ if(!records.length)node(doc,'p',tr('No saved readings. Save a reading in the dashboard first.','لا قراءات محفوظة. احفظ قراءة في لوحة التحكم أولاً.'));
+ records.forEach((r,i)=>{
+   const row=node(doc,'article',undefined,'entry');
+   node(row,'h2',(i+1)+' · '+names(r.source)+'  |  '+local(r.at,true,true)+'  |  '+litres(r.vol));
+   if(r.source==='example')node(row,'b',tr('Illustration with simulated data','مثال ببيانات محاكاة'));
+   node(row,'p',status(r)+' · '+explain(r));
+   node(row,'p',tr('Reserve reached ','بلوغ الاحتياطي ')+(r.usable<=r.reserve?tr('now','الآن'):local(r.hit))+tr('  |  Call by ','  |  آخر موعد للاتصال ')+callTime(r));
+   node(row,'p',tr('To wait ','لانتظار ')+duration(r.delay)+tr(' you need ',' تحتاج إلى ')+litres(Math.ceil(r.threshold*100-1e-8)/100)+'. '+balance(r));
+   if(r.compare)node(row,'p',r.compare);
+   node(row,'p',reference(r)+tr(' · Allowance ',' · هامش الخطأ ')+litres(r.allow)+tr(' · Planning volume ',' · كمية التخطيط ')+litres(r.usable));
+   node(row,'p',tr('Gap ','المسافة ')+num(r.gap,1)+' cm'+(r.spread!==null?tr(' · Spread ',' · تفاوت ')+r.spread+' mm':'')+tr(' · Empty ',' · فارغ ')+r.empty+' cm · '+litres(r.cap)+tr(' mark at ',' عند ')+r.full+' cm','small');
+   node(row,'p',tr('Reserve ','احتياطي ')+litres(r.reserve)+tr(' · Use ',' · استهلاك ')+r.use+' L/h'+tr(' · Delivery ',' · توصيل ')+r.lead+' h'+tr(' · Buffer ',' · هامش ')+r.margin+' min','small');
+ });
+ node(doc,'p',tr('USB indicates a distance received over a serial port. The container calibration converts distance into estimated litres. A reference is entered separately by the operator. Wait threshold = allowance + reserve + hourly use × (desired wait + delivery + buffer in hours). Subtract the allowance for planning. Only distance is sensed. Check the level and supplier availability before acting.','USB يعني أن المسافة وردت عبر المنفذ التسلسلي. تحوّل المعايرة المسافة إلى تقدير باللتر. يدخل المستخدم الكمية المرجعية بشكل منفصل. حد الانتظار يساوي هامش الخطأ والاحتياطي مضافاً إليه معدل الاستهلاك في الساعة مضروباً في مجموع أوقات الانتظار والتوصيل والهامش بالساعات. يُطرح الهامش عند التخطيط. يقيس المستشعر المسافة فقط. تحقق من المستوى والتوصيل قبل اتخاذ القرار.'),'explain');
+}
+function drawRecords(){
+ const tbody=$('records');tbody.replaceChildren();
+ let prev=null;
+ for(const r of records){
+   r.compare=comparison(r,prev);prev=r;
+   const row=node(tbody,'tr');
+   for(const cell of [names(r.source),local(r.at,true),num(r.gap,1)+' cm',litres(r.vol),r.known===null?emptyVal:litres(r.known),r.known===null?emptyVal:litres(Math.abs(r.known-r.vol)),callTime(r),r.ok?tr('Covered','يكفي'):tr('Short','عجز')])node(row,'td',cell);
+   const del=node(node(row,'td'),'button',tr('Delete','حذف'));
+   del.onclick=()=>{records=records.filter(x=>x!==r);feedback();drawRecords();update()};
+ }
+ $('scroll').hidden=!records.length;
+ $('csv').disabled=$('printBtn').disabled=!records.length;
+ set('total',records.length?tr('Saved readings · ','القراءات المحفوظة · ')+records.length:tr('No saved readings yet.','لا توجد قراءات محفوظة بعد.'));
+ appendReport();
+}
+$('save').onclick=()=>{
+ const r=result();if(!r)return;
+ const el=$('known');
+ const known=el.value===''?null:el.valueAsNumber;
+ if(!el.validity.valid||(known!==null&&!bound(known,0,r.cap))){
+   feedback(tr('Enter a reference between zero and the marked litres.','أدخل كمية مرجعية بين الصفر والكمية عند العلامة.'),true);return;
+ }
+ r.known=known;records.push(r);el.value='';
+ feedback(names(source)+' · '+litres(r.vol)+' · '+reference(r));
+ drawRecords();update();
+};
+$('csv').onclick=()=>{
+ const rows=[['source','time_utc','gap_cm','spread_mm','empty_cm','mark_cm','mark_l','estimate_l','reference_l','absolute_error_l','allowance_l','planning_volume_l','reserve_l','use_l_per_hour','lead_h','buffer_min','wait_min','minimum_l_to_wait','surplus_l','wait_covered','reserve_eta_utc','action','call_by_utc']];
+ for(const r of records)rows.push([r.source==='example'?'simulation':r.source,new Date(r.at).toISOString(),r.gap,r.spread??'',r.empty,r.full,r.cap,num(r.vol,4),r.known??'',r.known===null?'':num(Math.abs(r.known-r.vol),4),r.allow,num(r.usable,4),r.reserve,r.use,r.lead,r.margin,r.delay,num(r.threshold,4),num(r.surplus,4),r.ok,new Date(r.hit).toISOString(),r.slack<=0?'request_now':r.ok?'wait_and_recheck':'call_before_desired_wait',r.usable<=r.reserve?'':new Date(r.by).toISOString()]);
+ const url=URL.createObjectURL(new Blob([rows.map(row=>row.join(',')).join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download='Ghayth_tank_'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+};
+$('printBtn').onclick=()=>{appendReport();window.print()};
+function language(){
+ document.documentElement.lang=arabic?'ar':'en';
+ document.documentElement.dir=arabic?'rtl':'ltr';
+ document.title=tr('Ghayth · Tank monitor','غيث · مراقبة الخزان');
+ for(const el of document.querySelectorAll('[data-ar]')){
+   if(el.dataset.en===undefined)el.dataset.en=el.textContent;
+   el.textContent=tr(el.dataset.en,el.dataset.ar);
+ }
+ set('lang',tr('العربية','English'));$('lang').lang=tr('ar','en');
+ $('token').placeholder=tr('Device token','رمز الجهاز');
+ document.querySelector('.tabs').setAttribute('aria-label',tr('Reading source','مصدر القراءة'));
+ set('result','');feedback();drawRecords();update();
+}
+$('lang').onclick=()=>{arabic=!arabic;language()};
+loadValues(sample);language();
+</script>
+</body></html>

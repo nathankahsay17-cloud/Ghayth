@@ -3,8 +3,8 @@
   "files": [
     [
       "dist/locale/ar.vtt",
-      "5929a1d1c1105896fa3b6dcf0088fdb6266c53d40df37ed276f41e559e7db62f",
-      10471
+      "c8b5b2a1a56b932b711d5fb5f06c37db373dead1808df096a89ef2247510a4fa",
+      13614
     ],
     [
       "dist/map/leaflet/images/layers-2x.png",
@@ -78,13 +78,28 @@
     ],
     [
       "dist/media/walkthrough.mp4",
-      "9b01c46176b6c1fb29e41720b235f2fbf7b576f2526227b43d72a12e0c115d05",
-      35372979
+      "dc6b92eeebea65a8bd9bfa0fb7a8724a6beae0acc258fd31bf1a6eddac9a775b",
+      47387619
     ],
     [
       "dist/media/walkthrough.vtt",
-      "97b27b27b3bf34a11c6e8a9135cdd24af6d88da6e9332e122864edb1de507027",
-      7395
+      "f5791537c4f8a5a07d536ac3316d906233ed0fbc81a40f742a507bde1c06367d",
+      9647
+    ],
+    [
+      "dist/tank.html",
+      "6f0e322dce87dda97a816675b2c7d03f2abc2c55d8bc2ac340cbad85ffd03dc5",
+      51054
+    ],
+    [
+      "docs/tank-monitor.webp",
+      "ba7dd3956acdd6e4ba001bfa6ad4366156c1f6871b65cf6d2cd3cfff0a5ff0d6",
+      208346
+    ],
+    [
+      "firmware/GhaythTank/GhaythTank.ino",
+      "d9fd907decf209691d54da2afa496662bfee26bcfc2fb1b7506f945c26ce7060",
+      1944
     ],
     [
       "readme-video.jpg",
