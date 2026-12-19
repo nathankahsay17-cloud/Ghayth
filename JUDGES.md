@@ -2,7 +2,7 @@
 
 **Team Wasl · Environment · Al Dhafra**
 
-**[▶ Watch Ghayth on YouTube · 6:36](https://www.youtube.com/watch?v=xrVvm5fr-qY)** · [Player with English and Arabic captions](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/guide.html?lang=en&v=26) · [Download MP4](dist/media/walkthrough.mp4?raw=true)
+**[▶ Watch Ghayth on YouTube · 6:36](https://www.youtube.com/watch?v=xrVvm5fr-qY)** · [Player with English and Arabic captions](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/guide.html?lang=en&v=27) · [Download MP4](dist/media/walkthrough.mp4?raw=true)
 
 [Try the night decision](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/decision/index.html) · [Download short demo · 0:47](docs/Ghayth_Night_Demo.mp4?raw=true) · [Watch the night decision · 4:26](https://www.youtube.com/watch?v=xrVvm5fr-qY&t=266s) · [Setup](README.md#run-locally)
 
@@ -16,9 +16,9 @@ The cheapest hour to collect water from the air can come too late to arrange a b
 
 [Open the monitor](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/tank.html?lang=en) · [Arabic](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/tank.html?lang=ar) · [Watch the hardware · 3:34](https://www.youtube.com/watch?v=xrVvm5fr-qY&t=214s) · [Tank report · 3:57](https://www.youtube.com/watch?v=xrVvm5fr-qY&t=237s) · [Follow the reading · 4:10](https://www.youtube.com/watch?v=xrVvm5fr-qY&t=250s) · [Wiring and setup](docs/tank-monitor.md)
 
-<img src="docs/tank-monitor.webp" alt="Team Wasl’s Uno R3 compatible board wired to the two round transducers of the HC-SR04 module" width="420">
+<img src="docs/tank-monitor.webp" alt="Our tank monitor with an HC-SR04 ultrasonic sensor connected to an Uno R3 compatible board by four wires" width="420">
 
-Team Wasl assembled the monitor, programmed the Uno to communicate with Ghayth and calibrated the device. The team reported good readings during the bench check. The photo and footage show the assembly. The example volumes below come from the simulator. Accuracy in farm tanks remains unmeasured.
+We assembled the monitor in the photo and programmed the Uno to send readings to Ghayth. Our bench readings looked good after calibration, but we haven’t measured accuracy in a farm tank yet. The 3 L and 2 L readings below come from the simulator.
 
 **One litre changes the decision.** Open `dist/tank.html` in **Example** mode. Save the first reading, select **Remove 1 L** and save again. Download the CSV or print the report. It records the source, time, gap, estimate, assumptions and decision.
 
@@ -42,9 +42,9 @@ Open the night decision above or open `dist/decision/index.html` in the extracte
 | As forecast | 23.78 L | No call needed through 08:00 |
 | No water collected | 21.50 L | Call at 00:30 for arrival at 06:30, thirty minutes before the reserve is reached |
 
-## What Team Wasl built
+## How we calculate the backup deadline
 
-Ghayth connects the planning process from end to end. Ghayth works backwards from a protected reserve to find the latest time to check the harvest. It can favour an earlier run over a cheaper one if waiting would leave no time for delivery. The grower then replaces an assumption with a tank reading and gets a new decision.
+We start with the time the tank is expected to reach its reserve. We subtract the delivery time and a safety margin to find the latest time to check the harvest. If the cheapest hour falls too late, Ghayth can suggest an earlier run. At the check, the grower enters the tank reading and Ghayth recalculates whether to call.
 
 ```mermaid
 flowchart TD
@@ -83,13 +83,13 @@ The grower enters the measured balance in this scenario or selects an example. T
 
 | Evidence | What to inspect |
 | --- | --- |
-| [User feedback and phone screens](usability/README.md) | Professors and students could miss the call time while moving the slider. The deadline now appears next to it. In the separate **Water scenarios** dry night, changing travel from six to four hours moves the call from 02:00 to 04:00. |
+| [User feedback and phone screens](usability/README.md) | Professors and students found the call time easy to miss on a phone. We placed it beside the slider. In the separate **Water scenarios** dry night, changing travel from six to four hours moves the call from 02:00 to 04:00. |
 | [62 day replay](proof/README.md) | At 10 L per day, combining two forecasts reduced modelled shortfall by 39.9 L for AED 24.66 more electricity than the GFS cost schedule. These are simulation results. |
 | [Separate Liwa South trial](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/blend/index.html?case=liwa&lang=en) | This trial starts with 25 L. A [historical well reading](docs/salinity.md) gives a 3.17 L shortfall. Select **Try AED 0.50 mixing** to see which option costs less at the example prices. |
 
 **What runs today.** The browser calculates schedules and can request fresh Open-Meteo forecasts. The saved example works offline. The server [accepts device readings](docs/setup.md#field-setup). Its [automated test](tests/mvp.test.mjs) uses sample readings and test services. AI and WhatsApp require configuration. The demo does not control a generator, dispatch tankers or establish irrigation safety.
 
-**Estimated bench cost.** Four jumper wires connect the board and sensor. The listed parts total AED 48 for a [compatible Uno R3 with cable](https://besomi.com/ae_en/dedb0463-sparetronic-arduino-uno-r3-microcontroller-development-board-usb-cable-included-dip.html) at AED 31, an [HC-SR04](https://besomi.com/ae_en/stsx0003-hc-sr04-ultrasonic-distance-sensor-2cm-to-400cm-range-precise-object-detection.html) at AED 10 and [jumpers](https://besomi.com/ae_en/cwjw0003-male-to-female-jumper-wire-set-20cm-length-40pcs-flexible-durable.html) at AED 7. This estimate excludes the computer, mounting, tank, generator and field installation. No paid API is needed for the local monitor or its reports.
+**Estimated bench cost.** We connected the board and sensor with four jumper wires. We estimate AED 48 for a [compatible Uno R3 with cable](https://besomi.com/ae_en/dedb0463-sparetronic-arduino-uno-r3-microcontroller-development-board-usb-cable-included-dip.html) at AED 31, an [HC-SR04](https://besomi.com/ae_en/stsx0003-hc-sr04-ultrasonic-distance-sensor-2cm-to-400cm-range-precise-object-detection.html) at AED 10 and [jumpers](https://besomi.com/ae_en/cwjw0003-male-to-female-jumper-wire-set-20cm-length-40pcs-flexible-durable.html) at AED 7. This estimate excludes the computer, mounting, tank, generator and field installation. No paid API is needed for the local monitor or its reports.
 
 **Software verification.** The Uno sketch compiled for `arduino:avr:uno`. A browser check with simulated serial input sent a 3 L reading through the local server and copied it into the saved Liwa profile. At 2 L the monitor requested backup. Missing or unstable echoes disabled transfer. These software checks used no physical measurements or live messaging service.
 

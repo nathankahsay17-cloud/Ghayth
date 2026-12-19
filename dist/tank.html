@@ -18,6 +18,7 @@
  @page{size:A4;margin:15mm}
  body{background:white;color:#143b32;font:10.5pt/1.38 Arial,sans-serif;padding:0}.wrap{display:none!important}#print{display:block!important}#print .rowhead{padding:0 0 8mm;border-bottom:2px solid #134436;margin-bottom:4mm}#print h1{font-size:22pt;letter-spacing:0}#print h2{font-size:13pt;margin-bottom:1mm}#print p{margin:1.1mm 0}#print .entry{padding:4.4mm 0;border-bottom:1px solid #a4b7ae;break-inside:avoid}#print .explain{font-size:9pt;color:#354f46;margin-top:4mm}
 }
+#litres[data-empty]{font-size:clamp(1.1rem,4.3vw,1.75rem);letter-spacing:normal;direction:inherit;line-height:1.25}
 </style></head>
 <body>
 <div class="wrap">
@@ -43,7 +44,7 @@ Ghayth <em lang="ar">غيث</em></div>
 <section class="monitor">
 <div class="spread"><span class="tag" data-ar="الماء المقدر في الخزان">Estimated water</span><span class="liveBadge" id="badge"></span></div>
 <div class="taken">
-<div><div class="big"><bdi id="litres">—</bdi></div>
+<div><div class="big"><bdi id="litres"></bdi></div>
 <div class="measure" id="fillPct"></div>
 <div class="small"><span data-ar="المسافة إلى السطح">Surface gap</span> &nbsp; <bdi id="monitorGap"></bdi></div>
 <div class="small" id="readTime"></div></div>
@@ -73,9 +74,9 @@ Ghayth <em lang="ar">غيث</em></div>
 <div class="block">
 <div class="spread"><h2 data-ar="معايرة الخزان">Tank calibration</h2><span id="calStatus" class="small"></span></div>
 <div class="fields">
-<div><label for="empty" data-ar="المسافة وهو فارغ (سم)">Empty gap (cm)</label><div class="field"><input class="cal" id="empty" type="number" min="10" max="400" step="any" placeholder="—"><button id="getEmpty" data-ar="التقط">Capture</button></div></div>
-<div><label for="full" data-ar="المسافة عند العلامة (سم)">Fill mark gap (cm)</label><div class="field"><input class="cal" id="full" type="number" min="5" max="395" step="any" placeholder="—"><button id="getFull" data-ar="التقط">Capture</button></div></div>
-<div><label for="cap" data-ar="الكمية عند العلامة (لتر)">Litres at fill mark</label><div class="field"><input class="cal" id="cap" type="number" min="0.1" max="1000000" step="any" placeholder="—"></div></div>
+<div><label for="empty" data-ar="المسافة وهو فارغ (سم)">Empty gap (cm)</label><div class="field"><input class="cal" id="empty" type="number" min="10" max="400" step="any"><button id="getEmpty" data-ar="التقط">Capture</button></div></div>
+<div><label for="full" data-ar="المسافة عند العلامة (سم)">Fill mark gap (cm)</label><div class="field"><input class="cal" id="full" type="number" min="5" max="395" step="any"><button id="getFull" data-ar="التقط">Capture</button></div></div>
+<div><label for="cap" data-ar="الكمية عند العلامة (لتر)">Litres at fill mark</label><div class="field"><input class="cal" id="cap" type="number" min="0.1" max="1000000" step="any"></div></div>
 <div><label for="reserve" data-ar="الاحتياطي (لتر)">Protected reserve (L)</label><div class="field"><input class="plan" id="reserve" type="number" min="0" max="1000000" step="any" value="1"></div></div>
 </div>
 <small id="guide"></small>
@@ -96,7 +97,7 @@ Ghayth <em lang="ar">غيث</em></div>
 </div>
 <section class="box report">
 <div class="spread"><div><h2 data-ar="تقرير الخزان">Tank report</h2><p class="small" data-ar="سجّل قراءتين قبل سحب الماء وبعده. تبقى القراءات في علامة التبويب الحالية فقط.">Save a reading before and after drawing water. Records last only for this tab session.</p></div>
-<div class="save"><label for="known"><span data-ar="كمية مرجعية (اختياري)">Reference L (optional)</span><input id="known" type="number" placeholder="—" min="0" step="any"></label><button class="fill" id="save" data-ar="حفظ القراءة">Save reading</button></div></div>
+<div class="save"><label for="known"><span data-ar="كمية مرجعية (اختياري)">Reference L (optional)</span><input id="known" type="number" min="0" step="any"></label><button class="fill" id="save" data-ar="حفظ القراءة">Save reading</button></div></div>
 <p id="feedback" class="small" role="status"></p>
 <div class="scroll" id="scroll" hidden><table><thead><tr>
 <th data-ar="المصدر">Source</th><th data-ar="وقت الإمارات">UAE time</th><th data-ar="المسافة">Gap</th><th data-ar="التقدير">Estimate</th><th data-ar="المرجع">Reference</th><th data-ar="الفرق المطلق">Abs. error</th><th data-ar="موعد الاتصال">Call by</th><th data-ar="الانتظار">Wait test</th><th data-ar="حذف">Delete</th>
@@ -136,7 +137,7 @@ let arabic = new URLSearchParams(location.search).get('lang')==='ar';
 let borderline=false,source='example',exampleLitres=3,exampleAt=Date.now(),entry=null,packet=null,records=[];
 let bench={...sample,empty:'',full:'',cap:''},board=null,stream=null,connecting=false,ending=false,linkState='off',lastData=0,busy=false;
 const names = mode => ({usb:tr('USB sensor','مستشعر USB'),manual:tr('Manual','يدوي'),example:tr('Simulated','محاكاة')})[mode];
-const emptyVal='—';
+const emptyVal=()=>tr('Unavailable','غير متاح');
 const num = (x,d=2) => Number(x).toFixed(d);
 const litres = x => num(x)+tr(' L',' لتر');
 const bound = (x,a,b) => Number.isFinite(x)&&x>=a&&x<=b;
@@ -274,17 +275,18 @@ function update(){
  set('allowMsg',err===null?tr('Save a known reference below to check the error. The allowance is subtracted from the reading.','احفظ كمية مرجعية أدناه لفحص الخطأ. يُطرح الهامش من القراءة.'):tr('Use check sets the allowance to the largest saved error for this calibration, '+litres(err)+'. Future error may be larger.','يستخدم الفحص أكبر خطأ مسجّل لهذه المعايرة وهو '+litres(err)+'. قد يكون الخطأ اللاحق أكبر.'));
  $('light').hidden=source!=='usb';
  if(source==='usb')set('light',lightError?tr('USB feedback unavailable. Read the decision on screen.','تعذر إرسال الإشارة إلى اللوحة. اقرأ القرار على الشاشة.'):tr('Uno light L · Steady means the wait is covered. Blinking means shorten the wait or call now. Off means no current decision.','ضوء L ثابت عند إمكان الانتظار ويومض عند ضرورة تقليل الانتظار أو الاتصال. ينطفئ عند غياب قرار حديث.'));
- set('monitorGap',p?num(p.gap,1)+' cm':emptyVal);
+ set('monitorGap',p?num(p.gap,1)+' cm':emptyVal());
  set('readTime',p?local(p.at,true)+(p.spread!==null?tr(' · spread ',' · التفاوت ')+p.spread+' mm':''):tr('Awaiting reading','في انتظار القراءة'));
- set('litres',r?litres(r.vol):emptyVal);
- set('fillPct',r?Math.round(100*r.vol/r.cap)+tr('% of ','% من ')+litres(r.cap):tr('No estimate','لا يوجد تقدير'));
+ $('litres').toggleAttribute('data-empty',!r);
+ set('litres',r?litres(r.vol):tr('No estimate','لا يوجد تقدير'));
+ set('fillPct',r?Math.round(100*r.vol/r.cap)+tr('% of ','% من ')+litres(r.cap):'');
  const y=r?158-143*r.vol/r.cap:158;
  $('level').setAttribute('y',y);$('level').setAttribute('height',158-y);
  $('waterline').setAttribute('d',r&&r.vol>0?'M19 '+y+'h130':'');
  $('floor').setAttribute('d',r?'M19 '+(158-143*r.reserve/r.cap)+'h130':'');
  $('threshold').setAttribute('d',r&&r.threshold<=r.cap?'M19 '+(158-143*r.threshold/r.cap)+'h130':'');
- set('hit',r?(r.usable<=r.reserve?tr('Now','الآن'):local(r.hit)):emptyVal);
- set('by',r?(r.usable<=r.reserve?tr('Now','الآن'):r.slack<0?tr('Passed','انقضى الموعد'):local(r.by)):emptyVal);
+ set('hit',r?(r.usable<=r.reserve?tr('Now','الآن'):local(r.hit)):emptyVal());
+ set('by',r?(r.usable<=r.reserve?tr('Now','الآن'):r.slack<0?tr('Passed','انقضى الموعد'):local(r.by)):emptyVal());
  $('advice').className='advice'+(!r?' none':r.ok?'':' caution');
  $('save').disabled=$('copy').disabled=!r;
  set('summary',r?tr('To cover delivery and buffer now, the reading must reach '+litres(Math.ceil(r.needNow*100-1e-8)/100)+' including the reserve and allowance.','لضمان مدة التوصيل والهامش من الآن وفق التقدير، احتفظ بما لا يقل عن '+litres(Math.ceil(r.needNow*100-1e-8)/100)+' بما في ذلك الاحتياطي.'):
@@ -462,7 +464,7 @@ function drawRecords(){
  for(const r of records){
    r.compare=comparison(r,prev);prev=r;
    const row=node(tbody,'tr');
-   for(const cell of [names(r.source),local(r.at,true),num(r.gap,1)+' cm',litres(r.vol),r.known===null?emptyVal:litres(r.known),r.known===null?emptyVal:litres(Math.abs(r.known-r.vol)),callTime(r),r.ok?tr('Covered','يكفي'):tr('Short','عجز')])node(row,'td',cell);
+   for(const cell of [names(r.source),local(r.at,true),num(r.gap,1)+' cm',litres(r.vol),r.known===null?tr('Not entered','لم تُدخل'):litres(r.known),r.known===null?tr('No reference','لا توجد عينة مرجعية'):litres(Math.abs(r.known-r.vol)),callTime(r),r.ok?tr('Covered','يكفي'):tr('Short','عجز')])node(row,'td',cell);
    const del=node(node(row,'td'),'button',tr('Delete','حذف'));
    del.onclick=()=>{records=records.filter(x=>x!==r);feedback();drawRecords();update()};
  }
@@ -498,6 +500,8 @@ function language(){
    el.textContent=tr(el.dataset.en,el.dataset.ar);
  }
  set('lang',tr('العربية','English'));$('lang').lang=tr('ar','en');
+ for(const id of ['empty','full','manualGap'])$(id).placeholder=tr('cm','سم');
+ for(const id of ['cap','known'])$(id).placeholder=tr('L','لتر');
  $('token').placeholder=tr('Device token','رمز الجهاز');
  document.querySelector('.tabs').setAttribute('aria-label',tr('Reading source','مصدر القراءة'));
  set('result','');feedback();drawRecords();update();

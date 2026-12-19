@@ -6,15 +6,15 @@
 
 A grower in Liwa has AED 2 for electricity and needs 10 litres by 8 am. Can the farm wait for a more humid hour, or does a tanker need to leave now?
 
-Ghayth supports water planning from end to end in Arabic and English. A grower can choose when to collect water from the air, check what actually reached the tank and decide whether to request backup. The same balance helps plan morning irrigation.
+We built Ghayth to help growers in Al Dhafra decide when to run a water generator and when to call a tanker. Growers can plan the night in Arabic or English, check how much water reached the tank and use that reading to plan morning irrigation.
 
 <a href="https://www.youtube.com/watch?v=xrVvm5fr-qY"><img src="readme-video.jpg" width="100%" alt="Watch the Ghayth walkthrough on YouTube"></a>
 
-**[▶ Watch on YouTube · 6:36](https://www.youtube.com/watch?v=xrVvm5fr-qY)** · [Chapter player](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/guide.html?lang=en&v=26) · [Arabic captions](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/guide.html?lang=ar&v=26) · [Download the MP4](dist/media/walkthrough.mp4?raw=true)
+**[▶ Watch on YouTube · 6:36](https://www.youtube.com/watch?v=xrVvm5fr-qY)** · [Chapter player](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/guide.html?lang=en&v=27) · [Arabic captions](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/guide.html?lang=ar&v=27) · [Download the MP4](dist/media/walkthrough.mp4?raw=true)
 
 **[Try Ghayth](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/index.html?lang=en)** · [جرّب غيث بالعربية](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/index.html?lang=ar) · [User testing and screenshots](usability/README.md) · [Run locally](#run-locally) · [Changes since Milestone 3](#changes-since-milestone-3)
 
-The guest demo uses a saved forecast and needs no account or API key. If the preview host shows a notice, select **Open the page**. The walkthrough shows our assembled monitor. Its numerical examples use simulated readings, sample AI results and an illustrated WhatsApp exchange.
+The guest demo uses a saved forecast and needs no account or API key. If the preview host shows a notice, select **Open the page**. The walkthrough shows our tank monitor. We used simulated readings, sample AI results and an illustrated WhatsApp exchange for the examples.
 
 [Liwa forecast · 0:18](https://www.youtube.com/watch?v=xrVvm5fr-qY&t=18s) · [Bill review · 0:58](https://www.youtube.com/watch?v=xrVvm5fr-qY&t=58s) · [AI assistant · 1:45](https://www.youtube.com/watch?v=xrVvm5fr-qY&t=105s) · [Tank monitor · 3:34](https://www.youtube.com/watch?v=xrVvm5fr-qY&t=214s) · [Using a reading · 4:10](https://www.youtube.com/watch?v=xrVvm5fr-qY&t=250s) · [Night decision · 4:26](https://www.youtube.com/watch?v=xrVvm5fr-qY&t=266s)
 
@@ -22,7 +22,7 @@ The guest demo uses a saved forecast and needs no account or API key. If the pre
 
 **[Try the tank monitor](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/tank.html?lang=en)** · [جرّب مراقب الخزان](https://raw.githack.com/nathankahsay17-cloud/Ghayth/main/dist/tank.html?lang=ar) · [Wiring and calibration](docs/tank-monitor.md) · [Uno firmware](firmware/GhaythTank/GhaythTank.ino)
 
-<img src="docs/tank-monitor.webp" alt="Team Wasl’s Uno R3 compatible board wired to the two round transducers of the HC-SR04 module" width="420">
+<img src="docs/tank-monitor.webp" alt="Our tank monitor with an HC-SR04 ultrasonic sensor connected to an Uno R3 compatible board by four wires" width="420">
 
 **Our team assembled, programmed and calibrated this monitor for Ghayth.** The monitor gave good readings in our bench check. The parts cost an estimated **AED 48** for a board compatible with the Uno R3, an ultrasonic sensor and a set of jumper wires. Only four wires are needed. The sensor sits above the water. The grower can try the monitor with a USB cable and a computer, without replacing the tank or buying a subscription.
 
@@ -38,7 +38,7 @@ The grower can send a fresh USB reading to the farm account and copy it into the
 
 Open **Water scenarios** and select **Simulate a dry night**. The tank reaches its reserve at 8 am. Change delivery time from six hours to four. The latest call moves from **2 am to 4 am**.
 
-University professors and students tried the tanker planner. On a phone, the deadline was easy to miss. The latest call time now sits beside the delivery slider and changes as the user moves it.
+University professors and students who tried the planner found it easy to miss the call deadline on a phone. We put the deadline beside the delivery slider so growers can see it change as they adjust the delivery time.
 
 ## Is it worth mixing in well water?
 
